@@ -1,4 +1,4 @@
-Here you can find links to the pages how to add to your domotica server 
+Here you can find links to the pages how to add to your domotica server [why read here.](https://github.com/arjenhiemstra/ithowifi/wiki/use-cases) 
 
 currently MQTT, others (like the api wil get updated) 
 
@@ -14,3 +14,6 @@ currently MQTT, others (like the api wil get updated)
 
 Is your server/software not listed don't worry the MQTT and Webapi and the other software should have enough information to give you a good start. 
 if someone informs / supplies the needed guide we will put it here for others to read. 
+
+## Recommendation 
+We would recommend setting up an automation that monitors your humidity and adjust fan speed accordingly 
