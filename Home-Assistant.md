@@ -87,7 +87,7 @@ entities:
 ***
 when showering (rising humidity) increase fan speed 
 
-```javascript 
+```yaml
 -----Bathroom humidity and increasing fan speed
 - id: "fan up when showering"
   alias: fan UP when showering
@@ -112,4 +112,83 @@ when showering (rising humidity) increase fan speed
       data:
         speed: low
   mode: single
+```
+*** 
+to create a 3 button interface (scripts.yml) 
+```yaml
+#-----Mechanical ventilation presets
+mv_preset_low:
+  alias: MV preset low
+  icon: mdi:fan-speed-1
+  sequence:
+    - service: fan.set_speed
+      target:
+        entity_id: fan.nrg_itho_2128_fan
+      data:
+        speed: low
+
+mv_preset_medium:
+  alias: MV preset medium
+  icon: mdi:fan-speed-2
+  sequence:
+    - service: fan.set_speed
+      target:
+        entity_id: fan.nrg_itho_2128_fan
+      data:
+        speed: medium
+
+mv_preset_high:
+  alias: MV preset high
+  icon: mdi:fan-speed-3
+  sequence:
+    - service: fan.set_speed
+      target:
+        entity_id: fan.nrg_itho_2128_fan
+      data:
+        speed: high
+```
+the lovalace part 
+```yaml
+            - title: Mechanische ventilatie
+              type: entities
+              entities:
+                - entity: input_number.fan_itho_speed
+                  name: Fan
+                  icon: mdi:fan
+                - entity: sensor.fan_itho_state
+          
+            - type: horizontal-stack
+              cards:
+                - type: button
+                  show_name: false
+                  show_state: false
+                  icon_height: 75px
+                  entity: script.mv_preset_low
+                  tap_action:
+                    action: call-service
+                    service: script.turn_on
+                    service_data:
+                      entity_id: script.mv_preset_low
+
+                - type: button
+                  show_name: false
+                  show_state: false
+                  icon_height: 75px
+                  entity: script.mv_preset_medium
+                  tap_action:
+                    action: call-service
+                    service: script.turn_on
+                    service_data:
+                      entity_id: script.mv_preset_medium
+
+                - type: button
+                  show_name: false
+                  show_state: false
+                  icon_height: 75px
+                  entity: script.mv_preset_high
+                  tap_action:
+                    action: call-service
+                    service: script.turn_on
+                    service_data:
+                      entity_id: script.mv_preset_high
 ```
