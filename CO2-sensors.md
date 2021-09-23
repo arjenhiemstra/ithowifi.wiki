@@ -7,4 +7,5 @@ I am working/thinking about a custom CO2 setup sensor, or build your own, maybe 
 placement in a airflow path is important .. 
 And use your Domotica server to control the ITHO addon 
 
-
+currently see 
+https://github.com/arjenhiemstra/ithowifi/issues/3
