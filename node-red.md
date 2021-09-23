@@ -117,3 +117,33 @@ You get 2 nodes with flow down below that each listen to "state" and "sensor"
     }
 ]
 ```
+a function (node) contents to set values for node-red 
+
+```javascript
+var temp = msg.payload.temperature.value;
+var humi = msg.payload.humidity.value;
+var batt = msg.status.battery;
+var idx = msg.payload.idx;
+
+msg.payload = {}
+
+// Humidity Status
+if (humi < 31) {
+    humistat = "2";
+} else if (humi > 69) {
+    humistat = "3";
+} else if (humi > 34 && humi < 66 && temp > 21 && temp < 27) {
+    humistat = "1";
+} else {
+    humistat = "0";
+}
+
+msg.payload.idx = idx;
+msg.payload.nvalue = 0;
+msg.payload.svalue = temp.toString()+";"+humi.toString()+";"+humistat;
+if (typeof batt !== 'undefined' && batt !== null){
+msg.payload.Battery = Math.round(batt/9*100);
+}
+
+return msg;
+```
