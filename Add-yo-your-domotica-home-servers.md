@@ -5,6 +5,7 @@ currently MQTT, others (like the api wil get updated)
 - [node-red (flows)](https://github.com/arjenhiemstra/ithowifi/wiki/node-red)
 - [Domoticz](https://github.com/arjenhiemstra/ithowifi/wiki/Domoticz) 
 - [home-assistant (configuration)](https://github.com/arjenhiemstra/ithowifi/wiki/Home-Assistant)
+- [HomeBridge](https://github.com/arjenhiemstra/ithowifi/wiki/HomeBridge)
 - others ?
 
 - mqtt guide (for the unit) 
