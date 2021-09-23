@@ -1,0 +1,3 @@
+## please check your wifi reception before buying 
+basicly: stand next to the Itho unit, verify that only wifi connection is active on your device .. stream a video from a websource .. if you get lagging / buffering (interupted not constant playing videos) results its best to consult your IT guru/shop how to improve reception at that location. 
+_the addon does not demand a high bandwith, but it does need a stable connection _
