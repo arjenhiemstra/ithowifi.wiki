@@ -88,29 +88,28 @@ entities:
 when showering (rising humidity) increase fan speed 
 
 ```javascript 
-alias: fan UP when showering
-description: checks bathroom humidity
-trigger:
-  - type: humidity
-    platform: device
-    device_id: c5030e6f060aecbeec285871a8027e6d
-    entity_id: sensor.climate_bathroom_humidity
-    domain: sensor
-    above: 50
-condition: []
-action:
-  - service: input_number.set_value
-    target:
-      entity_id: input_number.fan_itho_speed
-    data:
-      value: 220
-  - wait_template: ''
-    timeout: '00:45:00'
-    continue_on_timeout: true
-  - service: input_number.set_value
-    target:
-      entity_id: input_number.fan_itho_speed
-    data:
-      value: 50
-mode: single
+-----Bathroom humidity and increasing fan speed
+- id: "fan up when showering"
+  alias: fan UP when showering
+  description: Bathroom humidity and increasing fan speed
+  trigger:
+    - platform: template   
+      value_template: "{{ is_state_attr('fan.nrg_itho_2128_fan', 'hum', '50') }}"
+      for: "00:10:00" # only triggers if humidity is >50% for 10 minutes or more
+  condition: []
+  action:
+    - service: fan.set_speed
+      target:
+        entity_id: fan.nrg_itho_2128_fan
+      data:
+        speed: high
+    - wait_template: ''
+      timeout: '00:15:00' # trigger low speed after 15 minutes
+      continue_on_timeout: true
+    - service: fan.set_speed
+      target:
+        entity_id: fan.nrg_itho_2128_fan
+      data:
+        speed: low
+  mode: single
 ```
