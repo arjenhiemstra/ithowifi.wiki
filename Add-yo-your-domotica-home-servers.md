@@ -7,4 +7,9 @@ currently MQTT, others (like the api wil get updated)
 - [home-assistant (configuration)](https://github.com/arjenhiemstra/ithowifi/wiki/Home-Assistant)
 - others ?
 
+- mqtt guide (for the unit) 
+- webapi (for the unit only) 
 
+
+Is your server/software not listed don't worry the MQTT and Webapi and the other software should have enough information to give you a good start. 
+if someone informs / supplies the needed guide we will put it here for others to read. 
