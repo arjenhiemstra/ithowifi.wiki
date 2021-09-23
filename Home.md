@@ -13,3 +13,41 @@ please note that the HW design van Itho Daalderop HVAC (also known as Mechanical
 * [How to add to your domotica (server) software](https://github.com/arjenhiemstra/ithowifi/wiki/Add-yo-your-domotica-home-servers)
 
 [Generic HVAC info (maintance/serving) ](https://github.com/arjenhiemstra/ithowifi/wiki/hvac-inlet-outlet-placement-and-maintance)
+
+*** 
+```
+in debug (if you can reach the webserver) you can find 
+Current firmware version: 2.1
+Hardware revision: 2
+
+
+      4319 N: System boot, last reset reason: 1
+      4392 N: WiFi: connection successful
+2021-02-11 14:05:18 N: WiFi info:
+2021-02-11 14:05:18 N: Mode:STA
+2021-02-11 14:05:18 N: Status:3
+2021-02-11 14:05:18 N: IP:10.xx.xx.xx
+2021-02-11 14:05:18 N: MQTT: connected, System config: on
+2021-02-11 14:05:18 N: Webserver: started
+2021-02-11 14:05:18 N: mDNS: started
+2021-02-11 14:05:18 N: Hostname: nrg-itho-218c
+2021-02-11 14:05:18 N: Setup: done
+```
+report issues with the following info (copy and paste to https://github.com/arjenhiemstra/ithowifi/issues) 
+please use multiple if you have a software(SW)/hardware(HW) issue 
+
+```
+subject "[hw/sw] short description"
+Issue description (short) :
+current Firmware version:
+current Hardware revision: (backside addon) 
+Type number itho [on sticker outside the box]:
+IP [static or dhcp]:
+MQTT enabled [yes/no]:
+HTTP API enabled [yes/no]:
+CC1101 RF module enabled[yes/no]:
+Reboot via webserver resolved it(temporaryly [yes/no]:
+Power cycle itho resolved this issue [yes/no]:
+```
+
+Please understand that wifi issues are not for us/me if you have connection issues please contact a IT shop to resolve this at your home. 
