@@ -13,8 +13,8 @@ oke mqtt works lets go do the add process
 - enable domoticz option 
 - fill in the idx 
 
-
-You can use node red to transform data from the Itho-add on to domoticz 
+***
+FYI You can use node red to transform data from the Itho-add on to domoticz 
 Listen to "itho/sensor" (mqtt in) outputs <br>
 `{"temp":24.9,"hum":43.0}` <br>
 Then transform to <br>
