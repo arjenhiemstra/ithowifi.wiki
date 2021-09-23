@@ -147,3 +147,5 @@ msg.payload.Battery = Math.round(batt/9*100);
 
 return msg;
 ```
+result 
+`{"idx":10,"nvalue":0,"svalue":"13.1;74;3","Battery":100}`
