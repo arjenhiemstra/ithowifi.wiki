@@ -84,3 +84,33 @@ entities:
   - entity: sensor.itho_<unit2>_temperature
   - entity: sensor.itho_<unit2>_humidity
 ```
+***
+when showering (rising humidity) increase fan speed 
+
+```javascript 
+alias: fan UP when showering
+description: checks bathroom humidity
+trigger:
+  - type: humidity
+    platform: device
+    device_id: c5030e6f060aecbeec285871a8027e6d
+    entity_id: sensor.climate_bathroom_humidity
+    domain: sensor
+    above: 50
+condition: []
+action:
+  - service: input_number.set_value
+    target:
+      entity_id: input_number.fan_itho_speed
+    data:
+      value: 220
+  - wait_template: ''
+    timeout: '00:45:00'
+    continue_on_timeout: true
+  - service: input_number.set_value
+    target:
+      entity_id: input_number.fan_itho_speed
+    data:
+      value: 50
+mode: single
+```
