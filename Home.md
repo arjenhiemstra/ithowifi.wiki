@@ -6,8 +6,9 @@ please note that the HW design van Itho Daalderop HVAC (also known as Mechanical
 
 * [supported units](https://github.com/arjenhiemstra/ithowifi/wiki/supported-units)
 
-* Howto install the HW add-on module 
+* [Howto install the HW add-on module](https://github.com/arjenhiemstra/ithowifi/wiki/Setup)
 * Howto install the HW (replacement) temperature/humidity sensor 
+
 * [About CO2 sensors](https://github.com/arjenhiemstra/ithowifi/wiki/CO2-sensors) 
 * [How to add to your domotica (server) software](https://github.com/arjenhiemstra/ithowifi/wiki/Add-yo-your-domotica-home-servers)
 
