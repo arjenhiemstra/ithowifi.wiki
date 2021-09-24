@@ -1,5 +1,6 @@
-Here you can find links to the pages how to add to your domotica server [why read here.](https://github.com/arjenhiemstra/ithowifi/wiki/use-cases) 
-
+Here you can find links to the pages how to add to your domotica server 
+[why read here](https://github.com/arjenhiemstra/ithowifi/wiki/use-cases) 
+[background](https://github.com/arjenhiemstra/ithowifi/wiki/Generic-HVAC-info-(maintance-serving))
 currently MQTT, others (like the api wil get updated) 
 
 - [node-red (flows)](https://github.com/arjenhiemstra/ithowifi/wiki/node-red)
