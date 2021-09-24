@@ -4,7 +4,7 @@ Welcome to the ithowifi wiki!
 
 please note that the HW design van Itho Daalderop HVAC (also known as Mechanical Ventilation ) system can only be controled via the "medium" or "standard" setting. 
 
-* supported units
+* [supported units](https://github.com/arjenhiemstra/ithowifi/wiki/supported-units)
 
 
 * Howto install the HW add-on module 
