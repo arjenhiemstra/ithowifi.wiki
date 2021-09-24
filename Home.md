@@ -8,15 +8,16 @@ please note that the HW design van Itho Daalderop HVAC (also known as Mechanical
 
 * Howto install the HW add-on module 
 * Howto install the HW (replacement) temperature/humidity sensor 
-* [About CO2 sensors] (https://github.com/arjenhiemstra/ithowifi/wiki/CO2-sensors) 
+* [About CO2 sensors](https://github.com/arjenhiemstra/ithowifi/wiki/CO2-sensors) 
 * [How to add to your domotica (server) software](https://github.com/arjenhiemstra/ithowifi/wiki/Add-yo-your-domotica-home-servers)
 
 ## other stuff 
 * [Generic HVAC info (maintance/serving) ](https://github.com/arjenhiemstra/ithowifi/wiki/hvac-inlet-outlet-placement-and-maintance)
-* known issues
+* Known issues
 *** 
+## reporting issues (howto)
 ```
-in debug (if you can reach the webserver) you can find 
+In debug (if you can reach the webserver) you can find 
 Current firmware version: 2.1
 Hardware revision: 2
 
@@ -33,7 +34,7 @@ Hardware revision: 2
 2021-02-11 14:05:18 N: Hostname: nrg-itho-218c
 2021-02-11 14:05:18 N: Setup: done
 ```
-report issues with the following info (copy and paste to https://github.com/arjenhiemstra/ithowifi/issues) 
+Report issues with the following info (copy and paste to https://github.com/arjenhiemstra/ithowifi/issues) 
 please use multiple if you have a software(SW)/hardware(HW) issue 
 
 ```
