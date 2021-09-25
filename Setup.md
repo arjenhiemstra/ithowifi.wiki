@@ -19,8 +19,8 @@ after completing this installation properly
 - you only add functionality (control via wifi) 
 - removing / restoring to "factory" is described [here](https://github.com/arjenhiemstra/ithowifi/wiki/back-to-itho-factory-status)
 
-## the issue itself
-There is no direct way (out of the box) that enables additional control(lers), in order to use the add-on one needs to send a specific command, following by the intended command. However we found a workaround I send this command (configurable) via the add-on in order to keep this setting enabled. 
+## The issue itself
+There is no direct way (out of the box) that enables additional control(lers), in order to use the add-on one needs to send a specific command, following by the intended command. However we found a workaround I send this command (configurable) via the Add-on in order to keep this setting enabled. 
 If the unit for whatever reason becomes unresponsive just turn it of wait (capicitors need to be depleted about a min) and plug it back in, please note that this is not needed on a regular interval. 
 Yes we could simulate a remote, bypassing the control part however you want feedback from the unit, don't you ? 
 
