@@ -1,10 +1,12 @@
 Welcome to the ithowifi wiki!
 
-**To buy** visit this page https://www.nrgwatch.nl/(Dutch) or [https://www.tindie.com](https://www.tindie.com/products/19680/)(english)
+**To buy** visit this page https://www.nrgwatch.nl/(Dutch) or [https://www.tindie.com](https://www.tindie.com/products/19680/)(english).
+
+This Wiki covers the installation and configuration of the add-on for both the CVE and non-CVE units, integration with home automation software and more. 
 
 Please note that the HW design van Itho Daalderop HVAC (also known as Mechanical Ventilation ) system can only be controled via the "medium" or "standard" setting. 
 
-* [supported units](https://github.com/arjenhiemstra/ithowifi/wiki/supported-units)
+* [Supported units](https://github.com/arjenhiemstra/ithowifi/wiki/Working-ITHO-alternative-units)
 
 * [Howto install the HW add-on module](https://github.com/arjenhiemstra/ithowifi/wiki/Setup)
 * Howto install the HW (replacement) temperature/humidity sensor 
