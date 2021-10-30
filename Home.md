@@ -12,7 +12,8 @@ Please note that the HW design van Itho Daalderop HVAC (also known as Mechanical
 * Howto install the HW (replacement) temperature/humidity sensor 
 
 * [About CO2 sensors](https://github.com/arjenhiemstra/ithowifi/wiki/CO2-sensors) 
-* [How to add to your domotica (server) software](https://github.com/arjenhiemstra/ithowifi/wiki/Add-yo-your-domotica-home-servers)
+* [Integration with home automation](https://github.com/arjenhiemstra/ithowifi/wiki/Integration-with-domotica---home-automation)
+like Home Assistant and Domoticz. 
 
 ## other stuff 
 * [Generic HVAC info (maintance/serving) ](https://github.com/arjenhiemstra/ithowifi/wiki/hvac-inlet-outlet-placement-and-maintance)
