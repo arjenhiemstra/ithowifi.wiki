@@ -6,12 +6,23 @@ This Wiki covers the installation and configuration of the add-on for both the C
 
 Please note that the HW design van Itho Daalderop HVAC (also known as Mechanical Ventilation ) system can only be controled via the "medium" or "standard" setting. 
 
-* [Supported units](https://github.com/arjenhiemstra/ithowifi/wiki/Working-ITHO-alternative-units)
+If you have [Supported unit](https://github.com/arjenhiemstra/ithowifi/wiki/Working-ITHO-alternative-units) and the right add-on, this allows you to control the Itho devices via the add-on webpage, HTTP API or MQTT. 
 
-* [Howto install the HW add-on module](https://github.com/arjenhiemstra/ithowifi/wiki/Setup)
+## Installation
+The add-on hardware and installation steps differs per unit type.  
+
+* [Addon for CVE](https://github.com/arjenhiemstra/ithowifi/wiki/Setup)
+This applies to the Itho Daalderop CVE-S and related units. 
+
+* [Addon for non-CVE](https://github.com/arjenhiemstra/ithowifi/wiki/Non-CVE-units-support)
+This applies to DemandFlow, QualityFlow and HRU-350 and supported WTW units. 
+
 * Howto install the HW (replacement) temperature/humidity sensor 
 
-* [About CO2 sensors](https://github.com/arjenhiemstra/ithowifi/wiki/CO2-sensors) 
+## Remotes and CO2 sensors
+* [About CO2 sensors](https://github.com/arjenhiemstra/ithowifi/wiki/CO2-sensors)
+
+## Integration
 * [Integration with home automation](https://github.com/arjenhiemstra/ithowifi/wiki/Integration-with-domotica---home-automation)
 like Home Assistant and Domoticz. 
 
