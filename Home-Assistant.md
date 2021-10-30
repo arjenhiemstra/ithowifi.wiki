@@ -1,18 +1,36 @@
-* 
-* mqtt home assistant setup 
+# Integration with Home Assistant using MQTT 
 
-# be-aware of the "medium" setting needs to be enabled (see main setup) 
+## Objective
+The objective is of set up is to control the CVE fan within Home Assistant and show relevant sensors. 
+The end-state could look like this for the CVE unit:
+![Picture of configured Home Assistant entity card](https://i.imgur.com/g7GMRpv.png)
 
-to get this: 
-![picture of configured home assistant entity card][Imgur](https://i.imgur.com/g7GMRpv.png)
+## Pre-requisite
+1) The "medium" setting needs to be enabled (see main setup) 
+2) MQTT broker must be running and reachable by the add-on
 
-# mqtt home assistant setup 
-**tested on HASS 2021.9.7**
+## Examples
+
+### MQTT home assistant setup for CO2 sensor (via Itho remote)
+If you have a remote that also shows the CO2 level, this can be visualized in Home Assistant. 
+```yaml
+ - platform: mqtt`
+    name: Itho <unit> CO2
+    state_topic: "itho/remotesinfo"
+    value_template: "{{ value_json.<unit>.co2 }}"
+    device_class: "carbon_dioxide"
+    unique_id: "itho_<unit>_co2"
+```
+
+Replace <unit> with the name given in the Add-on RF Remotes page. 
+
+### MQTT home assistant setup for CVE Fan
+**tested on Home Assistant 2021.9.7**
+The examples below use placeholders. 
 change <unit> and <unit2> to a name (no spaces) these can be the same or different
 change <description> to a description you would like (no spaces) 
 
-_recommendation is to copy paste the **all** yaml code to a editor and use a replace <unit> with your desired name to before copy and paste into the correct locations to keep the consistancy _
-
+_recommendation is to copy paste the **all** yaml code to a editor and use a replace <unit> with your desired name to before copy and paste into the correct locations to keep the consistency _
 
 configuration.yaml
  
@@ -45,7 +63,7 @@ sensor:
 
 ***
 
-you can put the following in a seperate automation.yml or add the correct (2x spaces/spacinging) for directly into configuration.yml 
+you can put the following in a separate automation.yml or add the correct (2x spaces/spacing) directly to configuration.yml 
 
 ```yaml
 - alias: "Set fan slider itho<description>"
@@ -74,7 +92,7 @@ you can put the following in a seperate automation.yml or add the correct (2x sp
 
 ***
 
-the entity card yaml for Loveace 
+The entity card yaml for Loveace 
 
 ```yaml
 type: entities
