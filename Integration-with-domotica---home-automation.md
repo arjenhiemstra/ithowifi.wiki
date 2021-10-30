@@ -9,7 +9,7 @@ currently MQTT, others (like the api wil get updated)
 - [HomeBridge](https://github.com/arjenhiemstra/ithowifi/wiki/HomeBridge)
 - others ?
 
-- mqtt guide (for the unit) 
+- [MQTT](hhttps://github.com/arjenhiemstra/ithowifi/wiki/MQTT-integration) (for the unit) 
 - webapi (for the unit only) 
 
 
