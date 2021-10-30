@@ -6,7 +6,9 @@ This Wiki covers the installation and configuration of the add-on for both the C
 
 Please note that the HW design van Itho Daalderop HVAC (also known as Mechanical Ventilation ) system can only be controled via the "medium" or "standard" setting. 
 
-If you have [Supported unit](https://github.com/arjenhiemstra/ithowifi/wiki/Working-ITHO-alternative-units) and the right add-on, this allows you to control the Itho devices via the add-on webpage, HTTP API or MQTT. 
+If you have a [supported unit](https://github.com/arjenhiemstra/ithowifi/wiki/Working-ITHO-alternative-units) and the right add-on, this allows you to control the Itho devices via the add-on webpage, HTTP API or MQTT. 
+
+Note: the add-on hardware and software is the result of reverse engineering and endless hours of testing and debugging. It is not endorsed or supported by Itho Daalderop. 
 
 ## Installation
 The add-on hardware and installation steps differs per unit type.  
