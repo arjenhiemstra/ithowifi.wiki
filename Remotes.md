@@ -18,7 +18,8 @@ A button press on the button marked with "A" sends the command "medium".
 Since firmware version 2.0.4 the buttons of this remote are working. The RF performance seems to be improved a lot with firmware version 2.0.5 so it I included it in the supported list again.
 
 **Remotes known to be partly working**
--
+itho RFT-RV (status of itho fan not visible on remote, values of the remote are available within the add-on)
+itho RFT-CO2 (status of itho fan not visible on remote, values of the remote are available within the add-on)
 
 **Remotes known to be not working**
 -
@@ -32,12 +33,12 @@ Since firmware version 2.0.4 the buttons of this remote are working. The RF perf
 5. Go to: http://[nrg-itho-A1B2]/edit (username/pwd both admin)
 6. Edit remotes.json and replace an empty slot ie.:
 ```Javascript
- {"index":0,"id":[0,0,0,0,0,0,0,0],"name":"remote"} 
+ {"index":0,"id":[0,0,0],"name":"remote"} 
 ```
 with the remote ID ie.:
 ```Javascript
 {"index":0,
-"id":[106,153,102,170,166,102,169,170],
+"id":[106,153,102],
 "name":"remote"}
 ```
 7. Save the file and reboot the add-on
