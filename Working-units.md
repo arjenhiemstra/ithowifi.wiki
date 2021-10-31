@@ -7,5 +7,5 @@
 
 Older (before 2010?) itho models do not have the needed interface (2x4 pinheader) but a single strip if pins. These models are not compatible.
 
-## location pin header(s) on different brands
+## location pin header(s) on different brands / models
 Most important, look for the 2x4 pin interface on your main ITHO PCB (encircled in red on the fifth image). If this interface is present it is likely the module will work.
