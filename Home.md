@@ -4,7 +4,7 @@ Welcome to the ithowifi wiki!
 
 This Wiki covers the installation and configuration of the add-on for both the CVE and non-CVE units, integration with home automation software and more. 
 
-Please note that the HW design van Itho Daalderop HVAC (also known as Mechanical Ventilation ) system can only be controled via the "medium" or "standard" setting. 
+The add-on covers various [use-cases](https://github.com/arjenhiemstra/ithowifi/wiki/use-cases) so consider these first before obtaining it. 
 
 If you have a [supported unit](https://github.com/arjenhiemstra/ithowifi/wiki/Working-ITHO-alternative-units) and the right add-on, this allows you to control the Itho devices via the add-on webpage, HTTP API or MQTT. 
 
