@@ -102,5 +102,15 @@ Om dit “constant” te houden is er een workaround
 •	Activeer nu in “RF Remotes” menu van de NRG add-on de knop “learn/leave mode”  en op de remote 2 knopen die diagonaal tegenover elkaar liggen (bv links onder & rechts boven) 
 Zie https://github.com/arjenhiemstra/ithowifi/tree/master/remotes voor een uitgebreidere uitleg. 
 
-## Uninstall
-Removing / restoring to "factory" is described [here](https://github.com/arjenhiemstra/ithowifi/wiki/back-to-itho-factory-status)
+## Uninstall of add-on
+Removing / restoring to "factory" settings.
+
+If you are sending the unit back to (re)seller take the following steps. 
+
+Just as in the [HW setup guide](https://github.com/arjenhiemstra/ithowifi/wiki/hw-setup)
+* Open up the unit 
+* Remove the add-on 
+* Unlearn the remote [guide for each remote](https://github.com/arjenhiemstra/ithowifi/wiki/remotes)
+* Before powering up the Itho unit, be sure you know what button(s) to press to "join" the specific remote to the unit. 
+
+Don't forget to remove the temp/humidity sensor / replace with stock if you have stock version.
