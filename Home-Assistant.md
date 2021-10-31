@@ -14,7 +14,7 @@ The end-state could look like this for the CVE unit:
 ### MQTT home assistant setup for CO2 sensor (via Itho remote)
 If you have a remote that also shows the CO2 level, this can be visualized in Home Assistant. 
 ```yaml
- - platform: mqtt`
+ - platform: mqtt
     name: Itho <unit> CO2
     state_topic: "itho/remotesinfo"
     value_template: "{{ value_json.<unit>.co2 }}"
@@ -30,9 +30,9 @@ The examples below use placeholders.
 change <unit> and <unit2> to a name (no spaces) these can be the same or different
 change <description> to a description you would like (no spaces) 
 
-_recommendation is to copy paste the **all** yaml code to a editor and use a replace <unit> with your desired name to before copy and paste into the correct locations to keep the consistency _
+_recommendation is to copy paste the **all** yaml code to a editor and replace <unit> with your actual unit name before copy and paste into the correct locations to keep the consistency _
 
-configuration.yaml
+configuration.yaml for CVE units
  
 ***
 ```yaml
@@ -62,8 +62,6 @@ sensor:
 ```
 
 ***
-
-you can put the following in a separate automation.yml or add the correct (2x spaces/spacing) directly to configuration.yml 
 
 ```yaml
 - alias: "Set fan slider itho<description>"
