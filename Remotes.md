@@ -8,11 +8,11 @@ Some remotes support CO2 level driven ventilation. This allows you to subsequent
 
 **Remotes known to be working**
 
-RFT Remote W (536-0124):
-![alt text](https://github.com/arjenhiemstra/ithowifi/blob/master/remotes/remote1.png "RFT Remote W (536-0124)")
+RFT Remote W (536-0124):  
+<img src="https://github.com/arjenhiemstra/ithowifi/blob/master/remotes/remote1.png" width="50%" height="50%"/>
 
-RFT AUTO C02 (536-0150):
-![alt text](https://github.com/arjenhiemstra/ithowifi/blob/master/remotes/remote2.png "RFT AUTO C02 (536-0150)")
+RFT AUTO C02 (536-0150):  
+<img src="https://github.com/arjenhiemstra/ithowifi/blob/master/remotes/remote2.png" width="50%" height="50%"/>  
 A button press on the button marked with "A" sends the command "medium".
 
 Since firmware version 2.0.4 the buttons of this remote are working. The RF performance seems to be improved a lot with firmware version 2.0.5 so it I included it in the supported list again.
@@ -30,7 +30,16 @@ Since firmware version 2.0.4 the buttons of this remote are working. The RF perf
 3. Press 4 buttons at the same time to send a leave command (or try any other button)
 4. In the web interface there will be a debug message (blue box on the top), the remote ID (and command type is shown), copy that ID. (press the button multiple times to have a little bit more time to copy an ID)
 5. Go to: http://[nrg-itho-A1B2]/edit (username/pwd both admin)
-6. Edit remotes.json and replace an empty slot ie.: {"index":0,"id":[0,0,0,0,0,0,0,0],"name":"remote"} with the remote ID ie.: {"index":0,"id":[106,153,102,170,166,102,169,170],"name":"remote"}
+6. Edit remotes.json and replace an empty slot ie.:
+```Javascript
+ {"index":0,"id":[0,0,0,0,0,0,0,0],"name":"remote"} 
+```
+with the remote ID ie.:
+```Javascript
+{"index":0,
+"id":[106,153,102,170,166,102,169,170],
+"name":"remote"}
+```
 7. Save the file and reboot the add-on
 8. Remote commands should be working now
 
