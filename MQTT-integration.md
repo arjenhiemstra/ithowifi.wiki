@@ -66,7 +66,16 @@ Example:
 
 
 ### itho/lastcmd (Read last command)
-TODO
+This shows the last issued command and its source. 
+
+```Javascript
+{
+"source":"web interface",
+"command":"speed:120",
+"timestamp":1634333790
+}
+
+```
 
 ### itho/ithostatus (Read Itho status)
 
