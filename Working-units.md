@@ -9,3 +9,5 @@ Older (before 2010?) itho models do not have the needed interface (2x4 pinheader
 
 ## location pin header(s) on different brands / models
 Most important, look for the 2x4 pin interface on your main ITHO PCB (encircled in red on the fifth image). If this interface is present it is likely the module will work.
+
+![](https://github.com/arjenhiemstra/ithowifi/blob/master/images/wiki/pinout_itho.png)
