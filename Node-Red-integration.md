@@ -1,10 +1,16 @@
-# remember sending commands can only be done on "standard" or "medium" setting
+## Pre-requisites
+* Node-Red must be installed
+* MQTT broker but be installed
+* The unit must be in "standard" or "medium" setting as per Itho design.  
+
+## Steps
+
 Import the node-red flow  
 
-If mqtt on the unit is setup correctly you can listen with the flowing flow to the messages 
-You need to have configured/setup node red to listen to your mqtt server 
+If MQTT on the unit is setup correctly you can listen with the flowing flow to the messages 
+You need to have configured/setup node red to listen to your MQTT server 
 
-ps you can also user "itho/#" # is the wildcard for mqtt traffic 
+You can also use "itho/#" where # is the wildcard for MQTT traffic so it captures all topics defined under "MQTT" in the add-on webpage, e.g. itho/ithostatus, itho/remotesinfo. 
 
 You get 2 nodes with flow down below that each listen to "state" and "sensor" 
 
@@ -117,9 +123,9 @@ You get 2 nodes with flow down below that each listen to "state" and "sensor"
     }
 ]
 ```
-a function (node) contents to set values for node-red 
+a function (node) contents to set values for Node-red 
 
-```javascript
+```Javascript
 var temp = msg.payload.temperature.value;
 var humi = msg.payload.humidity.value;
 var batt = msg.status.battery;
@@ -147,5 +153,12 @@ msg.payload.Battery = Math.round(batt/9*100);
 
 return msg;
 ```
-result 
-`{"idx":10,"nvalue":0,"svalue":"13.1;74;3","Battery":100}`
+The result of the above payload is: 
+```Javascript
+{
+  "idx":10,
+  "nvalue":0,
+  "svalue":"13.1;74;3",
+  "Battery":100
+}
+```
