@@ -10,7 +10,9 @@ Most systems for home automation support MQTT and this makes it a great way to g
 To control the unit via MQTT, the following key & values can be used in the JSON payload of the itho/cmd topic.  
 
 | Key   |      Value      |  Description |
-|----------|:-------------:|------:|
+|----------|:-------------:|:------|
+| username | max 20 chars long | Username as configured under "System settings" add-on menu|
+| password | max 20 chars long | Password as configured under "System settings" add-on menu |
 | speed |  0-254 | Speed range|
 | timer |    0-65535   |   only effective with "command" or "speed" key/param present, could overrule timer value of timer1, timer2, timer3. Highest speed setting on the queue will be active for the duration of the timer.|
 | vremote | low, medium, high, timer1, timer2, timer3, join, leave |   Comments to follow |
@@ -21,7 +23,7 @@ To control the unit via MQTT, the following key & values can be used in the JSON
 To control the unit via MQTT, the following key & values can be used in the JSON payload. 
 
 | Key   |      Value      |  Description |
-|----------|:-------------:|------:|
+|----------|:-------------:|:------|
 | vremote | low, medium, high, timer1, timer2, timer3, join, leave |   Comments to follow |
 | clearqueue | true |   Clear all timers on the queue, scheduled to run after all other commands have been processed. Speed will fallback to last value before items got enqueued |
 | command | low, medium, high, timer1, timer2, timer3, clearqueue | Resulting speed/timer settings are configurable. Value without timer sets the base/fallback speed of the fan. Timers will be queued on highest speed setting first for the duration of the timer.|
