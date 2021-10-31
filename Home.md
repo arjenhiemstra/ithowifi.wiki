@@ -26,12 +26,15 @@ This applies to DemandFlow, QualityFlow and HRU-350 and supported WTW units.
 
 ## Integration
 Once the CVE or non-CVE add-on is installed, automation is a logical next step. 
-[Integration with home automation](https://github.com/arjenhiemstra/ithowifi/wiki/Integration-with-domotica---home-automation)
-like Home Assistant, Node-Red and Domoticz is covered here. 
+Use either the [Web API](https://github.com/arjenhiemstra/ithowifi/wiki/Web-API) or [MQTT](https://github.com/arjenhiemstra/ithowifi/wiki/MQTT-integration) for this. 
 
-## reporting issues (howto)
-```
+Guidance for modern home automation systems Home Assistant, Node-Red, HomeBridge and Domoticz is covered [here](https://github.com/arjenhiemstra/ithowifi/wiki/Integration-with-domotica---home-automation)
+
+## Reporting issues via GitHub Issues. 
 In Debug left menu (if you can reach the webserver) you can find relevant info relevant for troubleshooting. 
+To report bugs, you must have a GitHub account. 
+
+```
 Current firmware version: 2.1
 Hardware revision: 2
 
@@ -56,12 +59,10 @@ Issue description (short) :
 Current Firmware version:
 Current Hardware revision: (backside addon) 
 Type number Itho [on sticker outside the box]:
-IP [static or dhcp]:
+IP [static or DHCP]:
 MQTT enabled [yes/no]:
 HTTP API enabled [yes/no]:
 CC1101 RF module enabled [yes/no]:
 Restart via webserver resolved it (temporary) [yes/no]:
 Power cycle Itho resolved this issue [yes/no]:
 ```
-
-Please understand that Wifi issues are not for us/me if you have connection issues please contact a IT shop to resolve this at your home. 
