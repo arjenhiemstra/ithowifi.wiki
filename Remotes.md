@@ -18,6 +18,7 @@ A button press on the button marked with "A" sends the command "medium".
 Since firmware version 2.0.4 the buttons of this remote are working. The RF performance seems to be improved a lot with firmware version 2.0.5 so it I included it in the supported list again.
 
 **Remotes known to be partly working**
+
 itho RFT-RV (status of itho fan not visible on remote, values of the remote are available within the add-on)
 itho RFT-CO2 (status of itho fan not visible on remote, values of the remote are available within the add-on)
 
