@@ -20,6 +20,7 @@ Since firmware version 2.0.4 the buttons of this remote are working. The RF perf
 **Remotes known to be partly working**
 
 itho RFT-RV (status of itho fan not visible on remote, values of the remote are available within the add-on)
+
 itho RFT-CO2 (status of itho fan not visible on remote, values of the remote are available within the add-on)
 
 **Remotes known to be not working**
