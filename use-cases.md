@@ -16,6 +16,6 @@ A use case for home automation is monitoring humidity (e.g. via built-in sensors
 ### CO2 driven ventilation
 The CO2 level in rooms fluctuates based on natural air flow, number of people in a room and is an indicator of air quality. 
 The level is measured in ppm (parts per million) and is a supported feature of the [Itho CO2 sensor and control unit](https://www.ithodaalderop.nl/nl-NL/professional/product/04-00045) which can be used to control the HRU-350 WTW unit. 
-The HRU-350 uses a threshold of 1500ppm to consider it bad air quality and turns on ventilation if the measured and reported CO2 level is about to exceed the threshold. 
-The add-on allows one to adjust the thresholds via the web page (read the warnings!) or control via MQTT/API the speed / mode if you want to follow a different pattern. 
+The HRU-350 considers 500-1500ppm range good CO2 quality and 1501 to 2000 as bad. It turns on ventilation if the measured and reported CO2 level is about to exceed the threshold. 
+The add-on allows one to adjust the thresholds via the "Itho Settings" menu item (read the warnings!) or control via [MQTT](https://github.com/arjenhiemstra/ithowifi/wiki/MQTT-integration)/[Web API](https://github.com/arjenhiemstra/ithowifi/wiki/Web-API) the speed / mode if you want to follow a different pattern. 
 
