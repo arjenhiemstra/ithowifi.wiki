@@ -1,8 +1,15 @@
-Dutch post https://gathering.tweakers.net/forum/list_message/66023320#66023320
+# Homebridge configuration
 
-it uses the plugin https://www.npmjs.com/package/homebridge-http-switch
+## Pre-requisites
+* Homebridge configured
+* Homebridge HTTP Switch plug-in (
+(https://www.npmjs.com/package/homebridge-http-switch)
 
-```
+## Configuration
+
+Example configuration for CVE units only. Replace 192.168.x.x with the IP-address of the add-on
+
+```JavaScript
 {
             "accessory": "HTTP-SWITCH",
             "name": "Meta Itho Ventilatie",
@@ -14,3 +21,7 @@ it uses the plugin https://www.npmjs.com/package/homebridge-http-switch
             "statusPattern": "220"
         }
 ```
+
+### Discussion (Dutch)
+See https://gathering.tweakers.net/forum/list_message/66023320#66023320
+
