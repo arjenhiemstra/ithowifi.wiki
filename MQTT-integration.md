@@ -1,6 +1,6 @@
 # MQTT usage
 
-MQTT is a standardised protocol for message exchange between systems using a publisher / subscriber model. 
+MQTT is a standardised protocol for message exchange between systems using a publisher / subscriber model with a central broker. 
 Most systems for home automation support MQTT and this makes it a great way to get sensor data and perform fan control.
 
 For the add-on the following topics exists:
@@ -16,10 +16,7 @@ To control the unit via MQTT.
 | vremote | low, medium, high, timer1, timer2, timer3, join, leave |   Comments to follow |
 | clearqueue | true |   Clear all timers on the queue, scheduled to run after all other commands have been processed. Speed will fallback to last value before items got enqueued |
 | command | low, medium, high, timer1, timer2, timer3, clearqueue | Resulting speed/timer settings are configurable. Value without timer sets the base/fallback speed of the fan. Timers will be queued on highest speed setting first for the duration of the timer. |
-	
-Example: 
 
-     
 ### non-CVE-unit
 To control the unit via MQTT.
 
@@ -34,7 +31,7 @@ Example:
 
 ## Reading data from the add-on
 
-### itho/remotesinfo
+### itho/remotesinfo (Read remotes info)
 Each remote shows up with the name as a key field and the value is a dictionary of attributes with e.g. CO2 and lastcmd. 
 
 Example:
@@ -49,10 +46,27 @@ Example:
 }
 ```
 
-### itho/lastcmd
+### itho/cmd (Change device settings)
+This topic is used to send commands to the add-on. A common use case is to have this integrated with home automation software like Home Assistant or Domoticz. 
+Example to set speed to medium: 
+```Javascript
+{
+   "command":"medium"
+}
+```
+
+Example to set speed for the CVE units to 150 for 15 minutes:
+```Javascript
+{
+   "speed":"150",
+   "timer":"15"
+}
+```
+
+### itho/lastcmd (Read last command)
 TODO
 
-### itho/ithostatus
+### itho/ithostatus (Read Itho status)
 
 This topic returns a dictionary object with key and value pair for each entries shown on the Itho status page. 
 
