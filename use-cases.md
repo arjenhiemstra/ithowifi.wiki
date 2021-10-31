@@ -1,4 +1,4 @@
-## Use cases for this add-on
+# Use cases for this add-on
 
 ## Manufacturer support
 Itho Daalderop is the manufacturer of the CVE and HRU/QualityFlow/DemandFlow devices and does not provide native support to control the devices via an app, web page and restricts control via its remotes. This means it was impossible to integrate it with existing home automation solution or control parameters unless you are an authorised service technician. 
@@ -7,7 +7,7 @@ Itho Daalderop is the manufacturer of the CVE and HRU/QualityFlow/DemandFlow dev
 On a Dutch forum (https://gathering.tweakers.net/) there where several people that where building there custom integration, trying to make it work with the ITHO unit(s) Arjen Hiemstra developed this add-on based on that information, and expanded it. 
 The add-on is not endorsed by Itho and not supported by service technicians or covered under Itho warrantee. 
 
-## Use cases 
+## Use cases and automation
 
 ### Humidity driven ventilation
 Humidity ideally sits between 40% and 60% for best indoor climate and natural ventilation is not always possible for all-rooms. 
