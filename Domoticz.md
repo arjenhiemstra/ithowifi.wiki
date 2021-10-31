@@ -6,13 +6,13 @@
 * Domoticz connected to the MQTT broker 
 
 ## Integration steps
-- add a virtual (mqtt) sensor  via the hardware setup in Domoticz you need 2 note the IDX for both 
+- Add a virtual (MQTT) sensor  via the hardware setup in Domoticz you need to note the IDX for both 
 > - fan speed --> switch --> dimmer  (in mqtt: itho/state) 
-> - temperature / humidity  (in mqtt: itho/sensor)  only applicable if the sensor is enabled 
-- then goto the add-on webpage 
-- and select on the left menu "mqtt" 
-- enable Domoticz option 
-- fill in the idx 
+> - temperature / humidity  (in MQTT: itho/sensor)  only applicable if the sensor is enabled 
+- Go to the add-on webpage 
+- Select on the left menu "mqtt" 
+- Enable Domoticz option 
+- Fill in the idx 
 
 ### Using Node-Red
 
@@ -26,7 +26,7 @@ Then transform to
 ```javascript
 {"idx":<idx-number>,"svalue":"24,9"}
 ```
-What you can send to MQTT (MQTT out)node what connects to Domoticz in 
+What you can send to MQTT (MQTT out) node what connects to Domoticz in 
 
 ```javascript
 output = '{"idx":79,"svalue":"'+ msg.payload.temp +'"}'
