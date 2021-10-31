@@ -1,31 +1,42 @@
-# remember only when the unit is in "standard" or "medium" mode your domotics server can control the add-on
+# Integration with Domoticz
 
-To add the nrg-itho-addon to the Domoticz server you need to 
-- setup MQTT (find a guide for domoticz) and make sure it works, when in doubt use node-red 
+## Pre-requisite
+* The CVE/non-CVE unit must be in "standard" or "medium" mode before your Domoticz server can control the add-on
+* An MQTT broker (e.g. Mosquitto) the running and available for the add-on to connect to
+* Domoticz connected to the MQTT broker 
 
-
-oke mqtt works lets go do the add process 
-- add a virtual (mqtt) sensor  via the hardware setup in domoticz you need 2 note the IDX for both 
+## Integration steps
+- add a virtual (mqtt) sensor  via the hardware setup in Domoticz you need 2 note the IDX for both 
 > - fan speed --> switch --> dimmer  (in mqtt: itho/state) 
-> - temperature / humidity  (in mqtt: itho/sensor)  only applicable if you of course have the sensor enabled 
+> - temperature / humidity  (in mqtt: itho/sensor)  only applicable if the sensor is enabled 
 - then goto the add-on webpage 
 - and select on the left menu "mqtt" 
-- enable domoticz option 
+- enable Domoticz option 
 - fill in the idx 
 
+### Using Node-Red
+
 ***
-FYI You can use node red to transform data from the Itho-add on to domoticz 
-Listen to "itho/sensor" (mqtt in) outputs <br>
-`{"temp":24.9,"hum":43.0}` <br>
-Then transform to <br>
-'{"idx":<idx-number>,"svalue":"24,9"}` <br>
-What you can send to mqtt (mqtt out)node what connects to domoticz in 
+FYI You can use Node-red to transform data from the Itho-add on to Domoticz 
+Listen to "itho/sensor" (MQTT in) outputs <br>
+```javascript
+{"temp":24.9,"hum":43.0}
+```
+Then transform to
+```javascript
+{"idx":<idx-number>,"svalue":"24,9"}
+```
+What you can send to MQTT (MQTT out)node what connects to Domoticz in 
 
 ```javascript
 output = '{"idx":79,"svalue":"'+ msg.payload.temp +'"}'
 msg.payload = output
 return msg;
 ```
+
+### Automation
+Example to change speed when there is an increase in humidity, triggered by showering in the bathroom 
+
 *** 
 dzvents code 
 ```
