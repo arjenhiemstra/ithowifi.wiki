@@ -1,6 +1,6 @@
 Welcome to the ithowifi wiki!
 
-**To buy** visit this page https://www.nrgwatch.nl/ (Dutch) or [https://www.tindie.com](https://www.tindie.com/products/19680/)(english).
+**To buy** visit this page https://www.nrgwatch.nl/ (Dutch) or [https://www.tindie.com](https://www.tindie.com/products/19680/)(English).
 
 This Wiki covers the installation and configuration of the add-on for both the CVE and non-CVE units, integration with home automation software and more. 
 
@@ -22,16 +22,14 @@ This applies to DemandFlow, QualityFlow and HRU-350 and supported WTW units.
 * Howto install the HW (replacement) temperature/humidity sensor 
 
 ## Remotes and CO2 sensors
+* [Supported remotes](https://github.com/arjenhiemstra/ithowifi/wiki/Remotes)
 * [About CO2 sensors](https://github.com/arjenhiemstra/ithowifi/wiki/CO2-sensors)
+
 
 ## Integration
 * [Integration with home automation](https://github.com/arjenhiemstra/ithowifi/wiki/Integration-with-domotica---home-automation)
 like Home Assistant and Domoticz. 
 
-## other stuff 
-* [Generic HVAC info (maintance/serving) ](https://github.com/arjenhiemstra/ithowifi/wiki/hvac-inlet-outlet-placement-and-maintance)
-* Known issues
-*** 
 ## reporting issues (howto)
 ```
 In debug (if you can reach the webserver) you can find 
