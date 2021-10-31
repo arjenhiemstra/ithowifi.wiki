@@ -3,11 +3,11 @@
 MQTT is a standardised protocol for message exchange between systems using a publisher / subscriber model with a central broker. 
 Most systems for home automation support MQTT and this makes it a great way to get sensor data and perform fan control.
 
-For the add-on the following topics exists:
 
-## Control of the add-on
+
+## MQTT control parameters
 ### CVE-unit
-To control the unit via MQTT.
+To control the unit via MQTT, the following key & values can be used in the JSON payload of the itho/cmd topic.  
 
 | Key   |      Value      |  Description |
 |----------|:-------------:|------:|
@@ -18,7 +18,7 @@ To control the unit via MQTT.
 | command | low, medium, high, timer1, timer2, timer3, clearqueue | Resulting speed/timer settings are configurable. Value without timer sets the base/fallback speed of the fan. Timers will be queued on highest speed setting first for the duration of the timer. |
 
 ### non-CVE-unit
-To control the unit via MQTT.
+To control the unit via MQTT, the following key & values can be used in the JSON payload. 
 
 | Key   |      Value      |  Description |
 |----------|:-------------:|------:|
@@ -26,8 +26,25 @@ To control the unit via MQTT.
 | clearqueue | true |   Clear all timers on the queue, scheduled to run after all other commands have been processed. Speed will fallback to last value before items got enqueued |
 | command | low, medium, high, timer1, timer2, timer3, clearqueue | Resulting speed/timer settings are configurable. Value without timer sets the base/fallback speed of the fan. Timers will be queued on highest speed setting first for the duration of the timer.|
 
-Example: 
+## MQTT topics and messages
 
+### itho/cmd (Change device settings)
+This topic is used to send commands to the add-on. A common use case is to have this integrated with home automation software like Home Assistant or Domoticz. The relevant commands vary between the non-CVE and CVE unit, see the above table for relevant options. 
+
+Example to set speed to high: 
+```Javascript
+{
+   "command":"high"
+}
+```
+
+Example to set speed for the CVE units to 150 for 15 minutes:
+```Javascript
+{
+   "speed":"150",
+   "timer":"15"
+}
+```
 
 ## Reading data from the add-on
 
@@ -46,22 +63,7 @@ Example:
 }
 ```
 
-### itho/cmd (Change device settings)
-This topic is used to send commands to the add-on. A common use case is to have this integrated with home automation software like Home Assistant or Domoticz. 
-Example to set speed to medium: 
-```Javascript
-{
-   "command":"medium"
-}
-```
 
-Example to set speed for the CVE units to 150 for 15 minutes:
-```Javascript
-{
-   "speed":"150",
-   "timer":"15"
-}
-```
 
 ### itho/lastcmd (Read last command)
 TODO
