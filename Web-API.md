@@ -17,8 +17,10 @@ Values outside specified values/ranges will be ignored or 0 in case of an overfl
 | speed |  0-254 | Speed range|
 | timer |    0-65535 | Only effective with "command" or "speed" key/param present, could overrule timer value of timer1, timer2, timer3. Highest speed setting on the queue will be active for the duration of the timer.|
 | vremote | low, medium, high, timer1, timer2, timer3, join, leave |   Comments to follow |
-| clearqueue | true | Clear all timers on the queue, scheduled to run after all other commands have been processed. Speed will fallback to last value before items got enqueued |
 | command | low, medium, high, timer1, timer2, timer3, clearqueue | Resulting speed/timer settings are configurable. Value without timer sets the base/fallback speed of the fan. Timers will be queued on highest speed setting first for the duration of the timer. |
+|get|currentspeed|Current speed in 0..254 range|
+|get|ithostatus|Itho status attributes|
+|get| remotesinfo|Remotes info|
 
 ## Examples
 Replace 192.168.4.1 with your actual IP
@@ -34,4 +36,7 @@ http://192.168.4.1/api.html?vremote=timer2
 
 4) Set vremote to timer2 and provide username itho and password 'mysecret'.  
 http://192.168.4.1/api.html?vremote=timer2&username=itho&password=mysecret
+
+5) Get current speed (CVE only)    
+http://192.168.4.1/api.html?get=currentspeed
 
