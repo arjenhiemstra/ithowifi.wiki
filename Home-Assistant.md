@@ -2,17 +2,30 @@
 
 ## Objective
 The objective is of set up is to control the CVE fan within Home Assistant and show relevant sensors. 
-The end-state could look like this for the CVE unit:
+An example of the CVE unit with humidity and other sensors looks like this:  
 ![Picture of configured Home Assistant entity card](https://i.imgur.com/g7GMRpv.png)
 
 ## Pre-requisite
 1) The "medium" setting needs to be enabled (see main setup) 
 2) MQTT broker must be running and reachable by the add-on
+3) MQTT must be activated in "MQTT" page on the Web interface
+4) "Home Assistant MQTT Discovery" must be checked
+
+Recommendation is to leave all MQTT defaults as-is and only enter IP-address, username & password. 
+
+## Auto-discovery
+With MQTT discovery turned on, the add-on should show up under Configuration -> Devices.
+Search for "Itho" and you should see 1 device. 
+After clicking on it, you should see the fan registered as entity. 
+Under "Device info" click on "MQTT Info" to see the received MQTT messages.  
+
 
 ## Examples
 
+If you want to read the ithostatus MQTT messages, consider using these examples. 
+
 ### MQTT home assistant setup for CO2 sensor (via Itho remote)
-If you have a remote that also shows the CO2 level, this can be visualized in Home Assistant. 
+If you have a remote that also shows the CO2 level, this can be visualised in Home Assistant. 
 ```yaml
  - platform: mqtt
     name: Itho <unit> CO2
