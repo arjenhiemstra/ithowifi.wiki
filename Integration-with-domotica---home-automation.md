@@ -10,4 +10,4 @@ There are [several use-cases](https://github.com/arjenhiemstra/ithowifi/wiki/use
 For other systems not listed here, these use the MQTT topics or Web API to interact with the add-on: 
 
 - [MQTT](https://github.com/arjenhiemstra/ithowifi/wiki/MQTT-integration) (for the unit) 
-- Web API (for the unit only) 
+- [Web API](https://github.com/arjenhiemstra/ithowifi/wiki/Web-API) (for the unit only) 
