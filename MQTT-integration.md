@@ -1,13 +1,13 @@
 # MQTT usage
 
 MQTT is a standardised protocol for message exchange between systems using a publisher / subscriber model with a central broker. 
-Most systems for home automation support MQTT and this makes it a great way to get sensor data and perform fan control.
-
-
+Most systems for home automation support MQTT and this makes it a great way to get sensor data and perform fan control.  
+If Domoticz MQTT support is on, the state topic is domoticz/in and the command topic is domoticz/out. No other topics are available.
 
 ## MQTT control parameters
 ### CVE-unit
 To control the unit via MQTT, the following key & values can be used in the JSON payload of the itho/cmd topic.  
+If Domoticz MQTT support is on the command topic is domoticz/out; in this case commands that originate from other than configured IDX, need to contain the key/value pair "dtype":"ithofan" in order to get processed. 
 
 | Key   |      Value      |  Description |
 |----------|:-------------:|:------|
@@ -49,7 +49,7 @@ Example to set speed for the CVE units to 150 for 15 minutes:
 ```
 
 ## Reading data from the add-on
-
+If Domoticz MQTT support is on, the state topic is domoticz/in and below topics are not available.
 ### itho/remotesinfo (Read remotes info)
 Each remote shows up with the name as a key field and the value is a dictionary of attributes with e.g. CO2 and lastcmd. 
 
