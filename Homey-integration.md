@@ -1,5 +1,4 @@
 This page covers the integration via MQTT to Homey
-(more translations to follow)
 
 ## Installation
 1. Install homey app for MQTT client and MQTT Hub
@@ -35,7 +34,8 @@ This page covers the integration via MQTT to Homey
   }
 }
 ```
-6. You now should have 2 sensors and a dimmer for the fan speed
+6. You now should have a humidity and temperature sensor and a dimmer for the fan speed (CVE only). 
+Skip the sensor creation if you don't have a sensor that supports it. 
 
 ### Example flows by Pierre Vissers
 
