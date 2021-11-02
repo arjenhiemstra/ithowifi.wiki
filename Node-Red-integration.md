@@ -1,11 +1,11 @@
 ## Pre-requisites
-* Node-Red is installed
-* MQTT broker is installed
+* Node-RED is installed and configured
+* MQTT broker (e.g. Mosquitto) is installed
 * The CVE unit must be in "standard" or "medium" setting as per Itho design.  
 
 ## Steps
 
-Import the Node-Red flow  
+Import the Node-RED flow  
 
 You can also use "itho/#" where # is the wildcard for MQTT traffic so it captures all topics defined under "MQTT" in the add-on webpage, e.g. itho/ithostatus, itho/remotesinfo. 
 
@@ -120,8 +120,8 @@ You get 2 nodes with flow down below that each listen to "state" and "sensor"
     }
 ]
 ```
-### Set values for Node-Red
-A function (node) contents to set values for Node-red 
+### Set values for Node-RED
+A function (node) contents to set values for Node-RED 
 
 ```Javascript
 var temp = msg.payload.temperature.value;
