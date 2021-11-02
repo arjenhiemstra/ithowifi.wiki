@@ -2,10 +2,11 @@ This page covers the integration via MQTT to Homey
 
 ## Installation
 1. Install homey app for MQTT client and MQTT Hub
-2. Add a new device of "MQTT Hub Type FAN". Capabilities are not relevant.
-3. Click on the device
-4. Go to settings
-5. Copy / paste the code below
+2. Install homey app for MQTT broker or use an existing one (e.g. Mosquitto running already on the network) 
+3. Add a new device of "MQTT Hub" type "FAN". Capabilities are not relevant.
+4. Click on the device
+5. Go to settings
+6. Copy / paste the code below
 ```Javascript
 {
   "dim": {
@@ -34,7 +35,7 @@ This page covers the integration via MQTT to Homey
   }
 }
 ```
-6. You now should have a humidity and temperature sensor and a dimmer for the fan speed (CVE only). 
+7. You now should have a humidity and temperature sensor and a dimmer for the fan speed (CVE only). 
 Skip the sensor creation if you don't have a sensor that supports it. 
 
 ### Example flows by Pierre Vissers
