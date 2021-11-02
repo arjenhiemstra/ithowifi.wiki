@@ -3,7 +3,7 @@ Here you can find links to the pages how to integrate the add-on with your domot
 There are [several use-cases](https://github.com/arjenhiemstra/ithowifi/wiki/use-cases) supported. 
 
 - [Home Assistant](https://github.com/arjenhiemstra/ithowifi/wiki/Home-Assistant)
-- [Node-red](https://github.com/arjenhiemstra/ithowifi/wiki/Node-Red-integration)
+- [Node-RED](https://github.com/arjenhiemstra/ithowifi/wiki/Node-Red-integration)
 - [Domoticz](https://github.com/arjenhiemstra/ithowifi/wiki/Domoticz) 
 - [HomeBridge](https://github.com/arjenhiemstra/ithowifi/wiki/HomeBridge)
 - [Homey](https://github.com/arjenhiemstra/ithowifi/wiki/Homey-integration)
