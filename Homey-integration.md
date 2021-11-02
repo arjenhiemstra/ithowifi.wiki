@@ -2,12 +2,12 @@ This page covers the integration via MQTT to Homey
 
 ## Requirements
 **1. Working MQTT integration**  
-app mqtt broker (or externe broker service in the cloud)  
+app mqtt broker (or external broker service in the cloud)  
 app mqtt client
 
 **2. Virtual device creation
-
-daarnaast dient er virtueel apparaat aangemaakt te worden met de virtual devices app uit de homey store en deze als aan/uit instellen. (deze is benoemd met itho in de flows)
+A virtual device should be created using the virtual devices app from the Homey store. It has to be configured as on/off. 
+This one is referred to as "itho" in the subsequent flows. 
 
 ## Connect commands to a virtual device
 
