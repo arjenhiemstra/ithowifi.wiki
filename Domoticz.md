@@ -3,7 +3,12 @@
 ## Pre-requisite
 * The CVE/non-CVE unit must be in "standard" or "medium" mode before your Domoticz server can control the add-on
 * An MQTT broker (e.g. Mosquitto) the running and available for the add-on to connect to
-* Domoticz connected to the MQTT broker 
+* Domoticz connected to the MQTT broker
+* Domoticz MQTT must be enabled in the add-on web interface under "MQTT". 
+
+### Domoticz and MQTT
+If Domoticz MQTT support is on, the state topic is domoticz/in and the command topic is domoticz/out. No other topics are available.
+If Domoticz MQTT support is on the command topic is domoticz/out; in this case commands that originate from other than configured IDX, need to contain the key/value pair "dtype":"ithofan" in order to get processed. 
 
 ## Integration steps
 - Add a virtual (MQTT) sensor  via the hardware setup in Domoticz you need to note the IDX for both 
