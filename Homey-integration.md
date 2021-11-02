@@ -1,26 +1,43 @@
 This page covers the integration via MQTT to Homey
 (more translations to follow)
 
-## Requirements
-**1. Working MQTT integration**  
-app mqtt broker (or external broker service in the cloud)  
-app mqtt client
+## Installation
+1. Install homey app for MQTT client and MQTT Hub
+2. Add a new device of "MQTT Hub Type FAN". Capabilities are not relevant.
+3. Click on the device
+4. Go to settings
+5. Copy / paste the code below
+```Javascript
+{
+  "dim": {
+    "capability": "dim",
+    "stateTopic": "itho/state",
+    "setTopic": "itho/cmd",
+    "valueTemplate": "round((value / 255) * 100)",
+    "outputTemplate": "round((value / 100) * 255)",
+    "displayName": "Dim level" 
+  },
+  "measure_temperature": {
+    "capability": "measure_temperature",
+    "stateTopic": "itho/ithostatus",
+    "setTopic": "",
+    "valueTemplate": "$.temp",
+    "outputTemplate": "",
+    "displayName": "Temperature"
+  },
+  "measure_humidity": {
+    "capability": "measure_humidity",
+    "stateTopic": "itho/ithostatus",
+    "setTopic": "",
+    "valueTemplate": "$.hum",
+    "outputTemplate": "",
+    "displayName": "Humidity"
+  }
+}
+```
+6. You now should have 2 sensors and a dimmer for the fan speed
 
-**2. Virtual device creation**  
-A virtual device should be created using the virtual devices app from the Homey store. It has to be configured as on/off. 
-This one is referred to as "itho" in the subsequent flows. 
-
-## Connect commands to a virtual device
-
-De eerste 2 zijn om de commando’s te koppelen aan een virtueel device met aan/uit mogelijkheid en deze status ook weer te geven aan de button in homey. dit is eigelijk de basis en maakt andere koppelingen simpeler.
-
-https://homey.app/en-us/flow/LTEyvl/   
-Shared Flow | Homey 1   
-
-https://homey.app/en-us/flow/yB9zvl/   
-Shared Flow | Homey 1   
-
-### Examples by Pierre Vissers
+### Example flows by Pierre Vissers
 
 1. Set ventilation to high based on Aquara humidity sensor.  
 https://homey.app/en-us/flow/R_dzvl/
