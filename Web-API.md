@@ -26,17 +26,17 @@ Values outside specified values/ranges will be ignored or 0 in case of an overfl
 ## Examples
 Replace 192.168.4.1 with your actual IP
 
-1) Set mode to medium.  
+1) Set mode to medium (CVE and non-CVE).  
 http://192.168.4.1/api.html?command=medium  
 
 2) Set speed to 150 for 15 minutes (CVE only)  
 http://192.168.4.1/api.html?speed=150&timer=15
 
-3) Set vremote to timer2.  
+3) Set virtual remote to timer2 (CVE and non-CVE).  
 http://192.168.4.1/api.html?vremote=timer2
 
-4) Set vremote to timer2 and provide username itho and password 'mysecret'.  
-http://192.168.4.1/api.html?vremote=timer2&username=itho&password=mysecret
+4) Set virtual remote to timer1 and provide username itho and password 'mysecret'.  
+http://192.168.4.1/api.html?vremote=timer1&username=itho&password=mysecret
 
 5) Get current speed (CVE only)    
 http://192.168.4.1/api.html?get=currentspeed
