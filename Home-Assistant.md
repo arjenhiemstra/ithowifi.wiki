@@ -8,10 +8,31 @@ An example of the CVE unit with humidity and other sensors looks like this:
 ## Pre-requisite
 1) The "medium" setting needs to be enabled (see main setup) 
 2) MQTT broker must be running and reachable by the add-on
+3) MQTT must be activated in Home Assistant. 
 3) MQTT must be activated in "MQTT" page on the Web interface
-4) "Home Assistant MQTT Discovery" must be checked
-
 Recommendation is to leave all MQTT defaults as-is and only enter IP-address, username & password. 
+Username and password must match the one used for Home Assistant and created via mosquitto_passwd.
+
+Note: MQTT brokers can run without credentials but it's recommended as best practise to secure it. 
+
+### MQTT enabling in Home Assistant
+1) Install a broker (e.g. mosquitto) [manually](https://randomnerdtutorials.com/how-to-install-mosquitto-broker-on-raspberry-pi/) or via [Home Assistant Add-ons](https://github.com/home-assistant/addons/blob/master/mosquitto/README.md). 
+
+2) Enable it in Home Assistant by adding the following to configuration.yaml
+```YAML
+# Example configuration.yaml entry which assumes MQTT_USERNAME and mysecretpassword are the credentials for the MQTT broker and created via mosquitto_passwd
+
+mqtt:
+  broker: "IP_ADDRESS_BROKER"
+  username: "MQTT_USERNAME"
+  password: !secret MQTT_PASSWORD
+```
+
+Create or edit secrets.yaml and add:
+```YAML
+MQTT_PASSWORD: mysecretpassword
+```
+3) Restart and verify that there is no connection error. 
 
 ## Auto-discovery
 With MQTT discovery turned on, the add-on should show up under Configuration -> Devices.
