@@ -58,13 +58,28 @@ If you have a remote that also shows the CO2 level, this can be visualised in Ho
 
 Replace <unit> with the name given in the Add-on RF Remotes page. 
 
+### MQTT home assistant setup for non-CVE Fan
+For non-CVE (HRU etc) the device is always on. The only part via auto discovery for non-CVE is switch modes. 
+
+To show the actual mode, you can create a sensor that reads the last command issued via the add-on. 
+This is not reliable as the mode can be changed manually. 
+
+```YAML
+  - platform: mqtt
+    name: Itho Actual mode
+    state_topic: "itho/lastcmd"
+    value_template: "{{ value_json.command }}"
+    unique_id: itho_hru_actual_mode
+```
+Once added to Lovelace it shows the mode, e.g. medium or low. 
+
 ### MQTT home assistant setup for CVE Fan
 **tested on Home Assistant 2021.9.7**
 The examples below use placeholders. 
 change <unit> and <unit2> to a name (no spaces) these can be the same or different
 change <description> to a description you would like (no spaces) 
 
-_recommendation is to copy paste the **all** yaml code to a editor and replace <unit> with your actual unit name before copy and paste into the correct locations to keep the consistency _
+_Recommendation is to copy paste the **all** YAML code to a editor and replace <unit> with your actual unit name before copy and paste into the correct locations to keep the consistency _
 
 configuration.yaml for CVE units
  
@@ -124,7 +139,7 @@ sensor:
 
 ***
 
-The entity card yaml for Loveace 
+The entity card YAML for Loveace, this can be added via the UI already.  
 
 ```yaml
 type: entities
@@ -135,7 +150,7 @@ entities:
   - entity: sensor.itho_<unit2>_humidity
 ```
 ***
-when showering (rising humidity) increase fan speed 
+When showering (rising humidity) increase fan speed 
 
 ```yaml
 -----Bathroom humidity and increasing fan speed
@@ -164,7 +179,7 @@ when showering (rising humidity) increase fan speed
   mode: single
 ```
 *** 
-to create a 3 button interface (scripts.yml) 
+To create a 3 button interface (scripts.yml) 
 ```yaml
 #-----Mechanical ventilation presets
 mv_preset_low:
