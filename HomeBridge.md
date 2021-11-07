@@ -2,12 +2,12 @@
 
 ## Pre-requisites
 * Homebridge configured
-* Homebridge HTTP Switch plug-in (
-(https://www.npmjs.com/package/homebridge-http-switch)
+* Homebridge HTTP Switch plug-in [NPM package](https://www.npmjs.com/package/homebridge-http-switch)
 
 ## Configuration
 
-Example configuration for CVE units only. Replace 192.168.x.x with the IP-address of the add-on
+Example configuration for CVE units only. Replace 192.168.x.x with the IP-address of the add-on. 
+This allows switching between high and medium mode only. 
 
 ```JavaScript
 {
