@@ -1,24 +1,25 @@
 # Integration with Home Assistant using MQTT 
 
 ## Objective
-The objective is of set up is to control the CVE fan within Home Assistant and show relevant sensors. 
+The objective is of set up is to control the (non-)CVE fan within Home Assistant and show relevant sensors. 
 An example of the CVE unit with humidity and other sensors looks like this:  
 ![Picture of configured Home Assistant entity card](https://i.imgur.com/g7GMRpv.png)
 
 ## Pre-requisite
-1) The "medium" setting needs to be enabled (see main setup) 
+1) The "medium" setting needs to be enabled (see main setup for CVE) 
 2) MQTT broker must be running and reachable by the add-on
-3) MQTT must be activated in Home Assistant. 
-3) MQTT must be activated in "MQTT" page on the Web interface
+3) MQTT must be activated in Home Assistant in configuration.yaml. 
+3) MQTT must be activated in "MQTT" page on the add-on Web interface
 Recommendation is to leave all MQTT defaults as-is and only enter IP-address, username & password. 
-Username and password must match the one used for Home Assistant and created via mosquitto_passwd.
+Username and password must match the one used for Home Assistant. 
 
-Note: MQTT brokers can run without credentials but it's recommended as best practise to secure it. 
+Note: MQTT brokers can run without credentials but it's recommended as a best practise to secure it. 
 
 ### MQTT enabling in Home Assistant
 1) Install a broker (e.g. mosquitto) [manually](https://randomnerdtutorials.com/how-to-install-mosquitto-broker-on-raspberry-pi/) or via [Home Assistant Add-ons](https://github.com/home-assistant/addons/blob/master/mosquitto/README.md). 
+MQTT broker configuration is out of scope for this project. 
 
-2) Enable it in Home Assistant by adding the following to configuration.yaml
+2) Enable MQTT in Home Assistant by adding the following to configuration.yaml
 ```YAML
 # Example configuration.yaml entry which assumes MQTT_USERNAME and mysecretpassword are the credentials for the MQTT broker and created via mosquitto_passwd
 
@@ -32,22 +33,120 @@ Create or edit secrets.yaml and add:
 ```YAML
 MQTT_PASSWORD: mysecretpassword
 ```
-3) Restart and verify that there is no connection error. 
+3) Restart Home Assistant and verify that there is no connection error by checking the logs (Configuration / Logs). 
 
-## Auto-discovery
-With MQTT discovery turned on, the add-on should show up under Configuration -> Devices.
+## Adding device to Home Assistant
+Integration with Home Assistant can be done via different options. 
+
+### Option 1: Auto-discovery (CVE only)
+With MQTT Auto-discovery turned on in the "MQTT" menu of the add-on, the add-on should show up under Configuration -> Devices as a fan.
 Search for "Itho" and you should see 1 device. 
 After clicking on it, you should see the fan registered as entity. 
-Under "Device info" click on "MQTT Info" to see the received MQTT messages.  
+Under "Device info" click on "MQTT Info" to see the received MQTT messages. 
 
+### Option 2: Manual configuration (CVE only)
+To manually add the fan, edit configuration.yaml and restart Home Assistant when done
+***
+```yaml
+# Itho daalderop MV www.nrgwatch.nl
+fan:
+    - platform: mqtt
+      name: Fan
+      uniq_id: "itho_fan"
+      command_topic: "itho/cmd"
+      speed_command_topic: "itho/cmd"
+      state_topic: "itho/state"
+      speed_state_topic: "itho/state"
+      state_value_template: >
+        {% if value_json == 0 -%}0{%- elif value_json > 0 -%}254{%- endif %}
+      speed_value_template: "{{value.json}}"
+      payload_off: "0"
+      payload_on: "254"
+      payload_low_speed: "65"
+      payload_medium_speed: "127"
+      payload_high_speed: "254"
+      
+input_number: 
+  itho_fan_nr:
+    name: ITHO Fan
+    icon: mdi:fan
+    initial: 5
+    min: 5
+    max: 250
+    step: 5
+```
 
-## Examples
+### Option 3: Manual configuration (non-CVE only)
+Auto-discovery for non-CVE (E.g. Demandflow/QualityFlow/HRU-350) today does not work. 
+Edit configuration.yaml and add the following: 
 
-If you want to read the ithostatus MQTT messages, consider using these examples. 
+```YAML
+fan:
+  - platform: mqtt
+    name: "HRU 350"
+    uniq_id: "Itho_Fan"
+    state_topic: "itho/lwt"
+    state_value_template: "{% if value == 'online' %}ON{% else %}OFF{% endif %}" 
+    command_topic: "itho/cmd"
+    preset_mode_state_topic: "itho/ithostatus"
+    preset_mode_value_template: >
+        {% set am = value_json.Actual_Mode | int %}
+          {% if am == 1 %}
+            low
+          {% elif am == 2 %}
+            medium 
+          {% elif am == 3 %}
+            high
+          {% elif am == 24 %}
+            auto
+          {% else %}
+            {{ am }}
+          {% endif %}
+    preset_mode_command_topic: "itho/cmd"
+    preset_modes:
+       - "low"
+       - "medium"
+       - "high"
+       - "auto"
+       - "timer1"
+       - "timer2"
+       - "timer3"
+```
 
-### MQTT home assistant setup for CO2 sensor (via Itho remote)
+## Sensors in Home Assistant
+The above configuration only makes the fan available as entity. 
+Additional sensors might be available to report CO2 (via Remote), Humidity percentage and temperature. 
+
+### Temperature sensor
+Add following to sensor configuration (e.g. sensors.yaml or configuration.yaml):
+```YAML
+sensor: 
+  - platform: mqtt
+    name: "ITHO Temperature"
+    state_topic: "itho/ithostatus"
+    unit_of_measurement: "°C"
+    value_template: "{{ value_json.temp }}"
+    device_class: "temperature"
+    uniq_id: "itho_temp"
+```
+### Humidity sensor
+To display humidity (if supported by the unit), add following to sensor configuration (e.g. sensors.yaml or configuration.yaml):
+```YAML
+sensor: 
+  - platform: mqtt
+    name: "ITHO Humidity"
+    state_topic: "itho/ithostatus"
+    unit_of_measurement: "%"
+    value_template: "{{ value_json.hum }}"
+    device_class: "humidity"
+    uniq_id: "itho_hum"
+```
+
+### CO2 sensor
+MQTT home assistant setup for CO2 sensor (via Itho remote)
 If you have a remote that also shows the CO2 level, this can be visualised in Home Assistant. 
 ```yaml
+sensor: 
  - platform: mqtt
     name: Itho <unit> CO2
     state_topic: "itho/remotesinfo"
@@ -55,117 +154,36 @@ If you have a remote that also shows the CO2 level, this can be visualised in Ho
     device_class: "carbon_dioxide"
     unique_id: "itho_<unit>_co2"
 ```
-
 Replace <unit> with the name given in the Add-on RF Remotes page. 
 
-### MQTT home assistant setup for non-CVE Fan
-For non-CVE (HRU etc) the device is always on. The only part via auto discovery for non-CVE is switch modes. 
-
-To show the actual mode, you can create a sensor that reads the last command issued via the add-on. 
-This is not reliable as the mode can be changed manually. 
-
-```YAML
-  - platform: mqtt
-    name: Itho Actual mode
-    state_topic: "itho/lastcmd"
-    value_template: "{{ value_json.command }}"
-    unique_id: itho_hru_actual_mode
-```
-Once added to Lovelace it shows the mode, e.g. medium or low. 
-
-### MQTT home assistant setup for CVE Fan
-**tested on Home Assistant 2021.9.7**
-The examples below use placeholders. 
-change <unit> and <unit2> to a name (no spaces) these can be the same or different
-change <description> to a description you would like (no spaces) 
-
-_Recommendation is to copy paste the **all** YAML code to a editor and replace <unit> with your actual unit name before copy and paste into the correct locations to keep the consistency _
-
-configuration.yaml for CVE units
- 
-***
-```yaml
-input_number: 
-  itho<unit>_fan:
-    name: ITHO <description> Fan
-    icon: mdi:fan
-    initial: 1
-    min: 0
-    max: 254
-    step: 1
-
-sensor:
-  - platform: mqtt
-    name: "ITHO status <unit2> Fan"
-    state_topic: "itho<unit>/state"
-  - platform: mqtt
-    name: "ITHO <unit2> Temperature "
-    state_topic: "itho<unit>/sensor"
-    unit_of_measurement: "°C"
-    value_template: "{{ value_json.temp }}"
-  - platform: mqtt
-    name: "ITHO <unit2> Humidity"
-    state_topic: "itho<unit>/sensor"
-    unit_of_measurement: "%"
-    value_template: "{{ value_json.hum }}"
-```
-
-***
-
-```yaml
-- alias: "Set fan slider itho<description>"
-  trigger:
-    platform: mqtt
-    topic: 'itho<unit>/state'
-  action:
-    service: input_number.set_value
-    data:
-      entity_id: input_number.itho<unit>_fan
-      value: "{{ trigger.payload }}"
-- alias: "Fan slider itho<description> moved"
-  trigger:
-    platform: state
-    entity_id: input_number.itho<unit>_fan
-  condition:
-    condition: template
-    value_template: "{{ states('sensor.itho_status_<unit2>_fan') | int != states('input_number.itho<unit>_fan') | int }}"
-  action:
-    service: mqtt.publish
-    data:
-      topic: 'itho<unit>/cmd'
-      retain: true
-      payload: "{{ states('input_number.itho<unit>_fan') | int }}"
-```
-
-***
-
+## Show in UI (Lovelace)
 The entity card YAML for Loveace, this can be added via the UI already.  
+To add the Entities card to your user interface, click the Lovelace menu (three dots at the top right of the screen) and then Edit Dashboard. Click the “Add Card” button in the bottom right corner and select Entities from the card picker.
+You can filter for them by typing 'itho'. 
 
-```yaml
-type: entities
-entities:
-  - entity: sensor.itho_status_<unit2>_fan
-  - entity: input_number.itho<unit>_fan
-  - entity: sensor.itho_<unit2>_temperature
-  - entity: sensor.itho_<unit2>_humidity
-```
-***
-When showering (rising humidity) increase fan speed 
+## Automation examples 
+
+
+## Examples
+Some examples for integrating the fan and other data with Home Assistant 
+
+### 1. Increase fan speed when humidity increases (e.g. showering)
+This assumes that the Itho unit has a built-in humidity sensor 
 
 ```yaml
 -----Bathroom humidity and increasing fan speed
-- id: "fan up when showering"
+- id: "Fan up when showering"
   alias: fan UP when showering
   description: Bathroom humidity and increasing fan speed
   trigger:
     - platform: template   
-      value_template: "{{ is_state_attr('fan.nrg_itho_2128_fan', 'hum', '50') }}"
+      value_template: "{{ is_state_attr('fan.itho_fan', 'hum', '50') }}"
       for: "00:10:00" # only triggers if humidity is >50% for 10 minutes or more
   condition: []
   action:
     - service: fan.set_speed
       target:
-        entity_id: fan.nrg_itho_2128_fan
+        entity_id: fan.itho_fan
       data:
         speed: high
     - wait_template: ''
@@ -173,11 +191,77 @@ When showering (rising humidity) increase fan speed
       continue_on_timeout: true
     - service: fan.set_speed
       target:
-        entity_id: fan.nrg_itho_2128_fan
+        entity_id: fan.itho_fan
       data:
         speed: low
   mode: single
 ```
+
+### 3. Set preset to high for high humidity (non-CVE)
+Non-CVE without Demandflow/Qualityflow don't have a built-in humidity sensor. This example uses a separate humidity sensor.
+It sets fan to high if humidity is 70% or higher for 10 minutes. If it drops between 60% set preset to low. 
+
+- id: '1636121777685'
+  alias: Itho - Bathroom
+  description: ''
+  trigger:
+  - platform: numeric_state
+    entity_id: sensor.bathroom_hum
+    above: '70'
+    for:
+      hours: 0
+      minutes: 10
+      seconds: 0
+      milliseconds: 0
+  condition: []
+  action:
+  - service: fan.set_preset_mode
+    data:
+      preset_mode: high
+    target:
+      entity_id: fan.itho_fan
+  - wait_for_trigger:
+    - platform: numeric_state
+      entity_id: sensor.bathroom_hum
+      below: '60'
+  - service: fan.set_preset_mode
+    target:
+      entity_id: fan.itho_fan
+    data:
+      preset_mode: low
+  mode: single
+```
+
+### 2. TODO: Why is this needed?
+
+```yaml
+- alias: "Set fan slider Itho F"
+  trigger:
+    platform: mqtt
+    topic: 'itho/state'
+  action:
+    service: input_number.set_value
+    data:
+      entity_id: input_number.itho_fan_nr
+      value: "{{ trigger.payload }}"
+- alias: "Fan slider itho<description> moved"
+  trigger:
+    platform: state
+    entity_id: input_number.itho_fan_nr
+  condition:
+    condition: template
+    value_template: "{{ states('sensor.itho_status_<unit2>_fan') | int != states('input_number.itho_0b08_fan') | int }}"
+  action:
+    service: mqtt.publish
+    data:
+      topic: 'itho/cmd'
+      retain: true
+      payload: "{{ states('input_number.itho_fan') | int }}"
+```
+
+When showering (rising humidity) increase fan speed 
+
+
 *** 
 To create a 3 button interface (scripts.yml) 
 ```yaml
@@ -188,7 +272,7 @@ mv_preset_low:
   sequence:
     - service: fan.set_speed
       target:
-        entity_id: fan.nrg_itho_2128_fan
+        entity_id: fan.itho_fan
       data:
         speed: low
 
@@ -198,7 +282,7 @@ mv_preset_medium:
   sequence:
     - service: fan.set_speed
       target:
-        entity_id: fan.nrg_itho_2128_fan
+        entity_id: fan.itho_fan
       data:
         speed: medium
 
@@ -208,11 +292,11 @@ mv_preset_high:
   sequence:
     - service: fan.set_speed
       target:
-        entity_id: fan.nrg_itho_2128_fan
+        entity_id: fan.itho_fan
       data:
         speed: high
 ```
-the lovalace part 
+The Lovelace part for using the buttons on the UI
 ```yaml
             - title: Mechanische ventilatie
               type: entities
