@@ -1,7 +1,8 @@
 # Integration with Home Assistant using MQTT 
 
 ## Objective
-The objective is of set up is to control the (non-)CVE fan within Home Assistant and show relevant sensors. 
+The objective is to control the (non-)CVE fan within Home Assistant and show relevant sensors. 
+
 An example of the CVE unit with humidity and other sensors looks like this:  
 ![Picture of configured Home Assistant entity card](https://i.imgur.com/g7GMRpv.png)
 
@@ -9,17 +10,17 @@ An example of the CVE unit with humidity and other sensors looks like this:
 1) The "medium" setting needs to be enabled (see main setup for CVE) 
 2) MQTT broker must be running and reachable by the add-on
 3) MQTT must be activated in Home Assistant in configuration.yaml. 
-3) MQTT must be activated in "MQTT" page on the add-on Web interface
+4) MQTT must be activated in "MQTT" page on the add-on Web interface
 Recommendation is to leave all MQTT defaults as-is and only enter IP-address, username & password. 
-Username and password must match the one used for Home Assistant. 
+Username and password must match the one used for MQTT broker, add-on and Home Assistant. 
 
-Note: MQTT brokers can run without credentials but it's recommended as a best practise to secure it. 
+Note: MQTT brokers can run without credentials but it's recommended as a best practise to secure it even on the local network.  
 
 ### MQTT enabling in Home Assistant
 1) Install a broker (e.g. mosquitto) [manually](https://randomnerdtutorials.com/how-to-install-mosquitto-broker-on-raspberry-pi/) or via [Home Assistant Add-ons](https://github.com/home-assistant/addons/blob/master/mosquitto/README.md). 
-MQTT broker configuration is out of scope for this project. 
+MQTT broker configuration is out of scope for this project as this is covered in many tutorials already. 
 
-2) Enable MQTT in Home Assistant by adding the following to configuration.yaml
+2) Configure MQTT in Home Assistant by adding the following to configuration.yaml
 ```YAML
 # Example configuration.yaml entry which assumes MQTT_USERNAME and mysecretpassword are the credentials for the MQTT broker and created via mosquitto_passwd
 
@@ -33,10 +34,10 @@ Create or edit secrets.yaml and add:
 ```YAML
 MQTT_PASSWORD: mysecretpassword
 ```
-3) Restart Home Assistant and verify that there is no connection error by checking the logs (Configuration / Logs). 
+3) Restart Home Assistant and verify there is no connection error by checking the logs (Configuration / Logs). 
 
 ## Adding device to Home Assistant
-Integration with Home Assistant can be done via different options. 
+Integrating the add-on with Home Assistant can be done via different options. 
 
 ### Option 1: Auto-discovery (CVE only)
 With MQTT Auto-discovery turned on in the "MQTT" menu of the add-on, the add-on should show up under Configuration -> Devices as a fan.
@@ -45,7 +46,7 @@ After clicking on it, you should see the fan registered as entity.
 Under "Device info" click on "MQTT Info" to see the received MQTT messages. 
 
 ### Option 2: Manual configuration (CVE only)
-To manually add the fan, edit configuration.yaml and restart Home Assistant when done
+To manually add the fan, edit configuration.yaml and restart Home Assistant when done. 
 ***
 ```yaml
 # Itho daalderop MV www.nrgwatch.nl
@@ -77,8 +78,8 @@ input_number:
 ```
 
 ### Option 3: Manual configuration (non-CVE only)
-Auto-discovery for non-CVE (E.g. Demandflow/QualityFlow/HRU-350) today does not work. 
-Edit configuration.yaml and add the following: 
+Auto-discovery for non-CVE (E.g. Demandflow/QualityFlow/HRU-350) today does not work as there is no fan speed 
+Edit configuration.yaml and add the following, adjust where needed. 
 
 ```YAML
 fan:
@@ -157,7 +158,7 @@ sensor:
 Replace <unit> with the name given in the Add-on RF Remotes page. 
 
 ## Show in UI (Lovelace)
-The entity card YAML for Loveace, this can be added via the UI already.  
+While it is possible to add the sensors and fan via YAML to the dashboard, doing this via the UI is easier. 
 To add the Entities card to your user interface, click the Lovelace menu (three dots at the top right of the screen) and then Edit Dashboard. Click the “Add Card” button in the bottom right corner and select Entities from the card picker.
 You can filter for them by typing 'itho'. 
 
