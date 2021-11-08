@@ -11,10 +11,12 @@ An example of the CVE unit with humidity and other sensors looks like this:
 2) MQTT broker must be running and reachable by the add-on
 3) MQTT must be activated in Home Assistant in configuration.yaml. 
 4) MQTT must be activated in "MQTT" page on the add-on Web interface
+Applies to pre-2.3 versions only: change "State topic" to itho/state and "Itho Status topic" to itho/ithostatus
+
 Recommendation is to leave all MQTT defaults as-is and only enter IP-address, username & password. 
 Username and password must match the one used for MQTT broker, add-on and Home Assistant. 
 
-Note: MQTT brokers can run without credentials but it's recommended as a best practise to secure it even on the local network.  
+Note: MQTT brokers can run without credentials but it's recommended as a best practice to secure it even on the local network.  
 
 ### MQTT enabling in Home Assistant
 1) Install a broker (e.g. mosquitto) [manually](https://randomnerdtutorials.com/how-to-install-mosquitto-broker-on-raspberry-pi/) or via [Home Assistant Add-ons](https://github.com/home-assistant/addons/blob/master/mosquitto/README.md). 
