@@ -53,7 +53,7 @@ To manually add the fan, edit configuration.yaml and restart Home Assistant when
 fan:
     - platform: mqtt
       name: Fan
-      uniq_id: "itho_fan"
+      unique_id: "itho_fan"
       command_topic: "itho/cmd"
       speed_command_topic: "itho/cmd"
       state_topic: "itho/state"
@@ -85,7 +85,7 @@ Edit configuration.yaml and add the following, adjust where needed.
 fan:
   - platform: mqtt
     name: "HRU 350"
-    uniq_id: "Itho_Fan"
+    unique_id: "Itho_Fan"
     state_topic: "itho/lwt"
     state_value_template: "{% if value == 'online' %}ON{% else %}OFF{% endif %}" 
     command_topic: "itho/cmd"
@@ -128,7 +128,7 @@ sensor:
     unit_of_measurement: "°C"
     value_template: "{{ value_json.temp }}"
     device_class: "temperature"
-    uniq_id: "itho_temp"
+    unique_id: "itho_temp"
 ```
 ### Humidity sensor
 To display humidity (if supported by the unit), add following to sensor configuration (e.g. sensors.yaml or configuration.yaml):
@@ -140,7 +140,7 @@ sensor:
     unit_of_measurement: "%"
     value_template: "{{ value_json.hum }}"
     device_class: "humidity"
-    uniq_id: "itho_hum"
+    unique_id: "itho_hum"
 ```
 
 ### CO2 sensor
@@ -169,7 +169,7 @@ You can filter for them by typing 'itho'.
 Some examples for integrating the fan and other data with Home Assistant 
 
 ### 1. Increase fan speed when humidity increases (e.g. showering)
-This assumes that the Itho unit has a built-in humidity sensor 
+This assumes that the CVE Itho unit has a built-in humidity sensor 
 
 ```yaml
 -----Bathroom humidity and increasing fan speed
@@ -200,7 +200,7 @@ This assumes that the Itho unit has a built-in humidity sensor
 
 ### 3. Set preset to high for high humidity (non-CVE)
 Non-CVE without Demandflow/Qualityflow don't have a built-in humidity sensor. This example uses a separate humidity sensor.
-It sets fan to high if humidity is 70% or higher for 10 minutes. If it drops between 60% set preset to low. 
+It sets fan to high if humidity is 70% or higher for 10 minutes. If humidity decreases to 60% or lower, set preset to low. 
 
 - id: '1636121777685'
   alias: Itho - Bathroom
