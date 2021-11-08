@@ -11,7 +11,7 @@ The CO<sub>2</sub>  level in ppm is available as item 'CO2' in the 'ithostatus' 
 This message can be retrieved via the web-api or MQTT.
 
 Alternatively, the sensor can be paired to the add-on and that presents the CO<sub>2</sub>  level as item 'CO2' in the 'remotesinfo' message.  
-This message can also be retrieved via the web-api or MQTT.  
+This message can be retrieved via the web-api or MQTT.  
 The sensor's LED's now do not give information, since the add-on does not send information to the sensor.
 
 ## Other CO<sub>2</sub>  sensors
