@@ -8,7 +8,8 @@ For pairing this external sensor to the Itho unit see the manual https://ithodaa
 
 When paired to the Itho unit, the sensor indicates ventilation speed and CO<sub>2</sub>  warnings with LED's.  
 The CO<sub>2</sub>  level in ppm is available as item 'CO2level (ppm)' in the 'ithostatus' message.  
-This message can be retrieved via the web-api or MQTT.
+This message can be retrieved via the web-api or MQTT.  
+To get the value from the JSON object (e.g. in Node-Red)  use the format msg.payload["CO2level (ppm)"].
 
 Alternatively, the sensor can be paired to the add-on and that presents the CO<sub>2</sub>  level as item 'CO2' in the 'remotesinfo' message.  
 This message can be retrieved via the web-api or MQTT.  
