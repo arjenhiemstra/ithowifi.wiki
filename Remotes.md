@@ -4,24 +4,24 @@
 * Add-on with supported RF receiver, e.g. non-CVE with CC1101 RF Module.
 
 ## Use-cases
-Some remotes support CO2 level driven ventilation. This allows you to subsequently read the CO2 value of the individual remotes via MQTT in your home automation system (e.g. Home Assistant and Domoticz).  
 
 **Remotes known to be working**
 
-RFT Remote W (536-0124):  
+RFT Remote W (RFT bediening stand 1,2,3,T) (536-0124):  
 <img src="https://github.com/arjenhiemstra/ithowifi/blob/master/remotes/remote1.png" width="50%" height="50%"/>
 
-RFT AUTO C02 (536-0150):  
-<img src="https://github.com/arjenhiemstra/ithowifi/blob/master/remotes/remote2.png" width="50%" height="50%"/>  
-A button press on the button marked with "A" sends the command "medium".
 
+RFT Remote AUTO (RFT bediening stand 1,A,3,T) (536-0150):  
+<img src="https://github.com/arjenhiemstra/ithowifi/blob/master/remotes/remote2.png" width="50%" height="50%"/>  
+A button press on the button marked with "A" sends the command "medium".  
+This remote is also known by the old name 'RFT AUTO CO2', where CO2 is misleading since the remote does not provide CO2 data.  
 Since firmware version 2.0.4 the buttons of this remote are working. The RF performance seems to be improved a lot with firmware version 2.0.5 so it I included it in the supported list again.
 
 **Remotes known to be partly working**
 
 itho RFT-RV (status of itho fan not visible on remote, values of the remote are available within the add-on)
 
-itho RFT-CO2 (status of itho fan not visible on remote, values of the remote are available within the add-on)
+itho RFT-CO2 see [Itho RTF CO2 sensor](https://github.com/arjenhiemstra/ithowifi/wiki/CO2-sensors#itho-rtf-co2--sensor) (status of itho fan not visible on remote, values of the remote are available within the add-on)
 
 **Remotes known to be not working**
 -
