@@ -9,11 +9,12 @@ For pairing this external sensor to the Itho unit see the manual https://ithodaa
 When paired to the Itho unit, the sensor indicates ventilation speed and CO<sub>2</sub>  warnings with LED's.  
 The CO<sub>2</sub>  level in ppm is available as item 'CO2level (ppm)' in the 'ithostatus' message.  
 This message can be retrieved via the web-api or MQTT.  
-To get the value from the JSON object (e.g. in Node-Red)  use the format msg.payload["CO2level (ppm)"].
+To get the value from the JSON object (e.g. in Node-Red)  use the format msg.payload["CO2level (ppm)"]. This is because of the embedded space.
 
-Alternatively, the sensor can be paired to the add-on and that presents the CO<sub>2</sub>  level as item 'CO2' in the 'remotesinfo' message.  
+Alternatively, the sensor can be paired to the add-on and that presents the CO<sub>2</sub> level as item 'CO2' in the 'remotesinfo' message.  
 This message can be retrieved via the web-api or MQTT.  
-The sensor's LED's now do not give information, since the add-on does not send information to the sensor.
+The sensor's LED's now do not give information from the Itho unit, since the add-on does not send information to the sensor.  
+THe status sensor however still lights orange when the CO<sub>2</sub> level is too high, > 2000 ppm.
 
 ## Other CO<sub>2</sub>  sensors
 For ongoing discussion on using CO<sub>2</sub>  sensors and their measurements, see [Integration of Itho Daalderop CO2 + Relative Humidity sensor? ](https://github.com/arjenhiemstra/ithowifi/issues/3) issue on Github
