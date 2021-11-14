@@ -14,8 +14,8 @@ To get the value from the JSON object (e.g. in Node-Red)  use the format msg.pay
 
 Alternatively, the sensor can be paired to the add-on and that presents the CO<sub>2</sub> level as item 'CO2' in the 'remotesinfo' message.  
 This message can be retrieved via the web-api or MQTT.  
-The Ito unit does not respond to changes in CO<sub>2</sub> level.
-The sensor's LED's now do not give information from the Itho unit, since the add-on does not send information to the sensor.  
+The Itho unit now does not respond to changes in CO<sub>2</sub> level.
+Also the sensor's LED's do not give information from the Itho unit, since the add-on does not send information to the sensor.  
 THe status sensor however still lights orange when the CO<sub>2</sub> level is too high, > 2000 ppm.
 
 ## Other CO<sub>2</sub>  sensors
