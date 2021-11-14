@@ -16,7 +16,7 @@ Alternatively, the sensor can be paired to the add-on and that presents the CO<s
 This message can be retrieved via the web-api or MQTT.  
 The Itho unit now does not respond to changes in CO<sub>2</sub> level.
 Also the sensor's LED's do not give information from the Itho unit, since the add-on does not send information to the sensor.  
-THe status sensor however still lights orange when the CO<sub>2</sub> level is too high, > 2000 ppm.
+The status sensor however still lights orange when the CO<sub>2</sub> level is too high, > 2000 ppm.
 
 ## Other CO<sub>2</sub>  sensors
 For ongoing discussion on using CO<sub>2</sub>  sensors and their measurements, see [Integration of Itho Daalderop CO2 + Relative Humidity sensor? ](https://github.com/arjenhiemstra/ithowifi/issues/3) issue on Github
