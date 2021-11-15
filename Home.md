@@ -51,3 +51,9 @@ Once the CVE or non-CVE add-on is installed, automation is a logical next step.
 Use either the [Web API](https://github.com/arjenhiemstra/ithowifi/wiki/Web-API) or [MQTT](https://github.com/arjenhiemstra/ithowifi/wiki/MQTT-integration) for the basics. 
 
 Guidance for modern home automation systems Home Assistant, Node-RED, HomeBridge and Domoticz is covered [here](https://github.com/arjenhiemstra/ithowifi/wiki/Integration-with-domotica---home-automation)
+
+### Issues?
+See here how to [report issues](https://github.com/arjenhiemstra/ithowifi/wiki/Reporting-issues) via GitHub.
+
+On Gathering of Tweakers (Dutch only) forum, there is active thread with users of the add-on. 
+See here: https://gathering.tweakers.net/forum/list_messages/1976492/0
