@@ -10,6 +10,24 @@ If you have a [supported unit](https://github.com/arjenhiemstra/ithowifi/wiki/Wo
 
 Note: the add-on hardware and software is the result of reverse engineering and endless hours of testing and debugging. It is not endorsed or supported by Itho Daalderop. 
 
+## Supported devices
+The following Itho devices are supported or have been tested by the community. 
+
+| Device   |Type|     Add-on      |  Comments |
+|----------|:---------|:-------------:|:------|
+|CVE ECO 2|Fan|CVE|This unit is also sold by the brand 'Heatrae Sadia' in the UK|
+|CVE ECO RFT SE/SP *|Fan|CVE||
+|CVE-S eco fan RFT|Fan|CVE||
+|CVE-S S CO2|Fan|CVE|CO2 sensor not usable with this add-on|
+|HRU 200 ECO|Fan|CVE|Also sold as 'Elektrodesign EHR 140 Akor BP' and 'Heatrae Sadia Advance Plus'|
+|DemandFlow|Fan|  non-CVE |  |
+|QualityFlow|Fan|  non-CVE |  |
+|HRU-350 |Heat Exchanger|  non-CVE | WTW  |
+|HRU ECO |Heat Exchanger| non-CVE | WTW |
+|WPU 5G |Heat pump| non-CVE | Experimental support only |
+
+
+
 ## Installation
 The add-on hardware and installation steps differs per unit type.  
 
@@ -21,7 +39,7 @@ This applies to DemandFlow, QualityFlow and HRU-350 and supported WTW units.
 
 * [Addon for WPU Heat Pump](https://github.com/arjenhiemstra/ithowifi/wiki/Itho-WPU-Heat-pump-support)  
 This uses the non-CVE add-on but applies to Itho Daalderop WPU Heat Pump like 5G.
-This is today **expiremental** and is limited to reading status values only. 
+This is today **expirimental** and is limited to reading status values only. 
 
 ## Remotes and CO2 sensors
 * [Supported remotes](https://github.com/arjenhiemstra/ithowifi/wiki/Remotes)
@@ -33,40 +51,3 @@ Once the CVE or non-CVE add-on is installed, automation is a logical next step.
 Use either the [Web API](https://github.com/arjenhiemstra/ithowifi/wiki/Web-API) or [MQTT](https://github.com/arjenhiemstra/ithowifi/wiki/MQTT-integration) for the basics. 
 
 Guidance for modern home automation systems Home Assistant, Node-RED, HomeBridge and Domoticz is covered [here](https://github.com/arjenhiemstra/ithowifi/wiki/Integration-with-domotica---home-automation)
-
-## Reporting issues via GitHub Issues. 
-In Debug left menu (if you can reach the webserver) you can find relevant info relevant for troubleshooting. 
-To report bugs, you must have a GitHub account. 
-
-```
-Current firmware version: 2.1
-Hardware revision: 2
-
-4319 N: System boot, last reset reason: 1
-4392 N: WiFi: connection successful
-2021-02-11 14:05:18 N: WiFi info:
-2021-02-11 14:05:18 N: Mode:STA
-2021-02-11 14:05:18 N: Status:3
-2021-02-11 14:05:18 N: IP:10.xx.xx.xx
-2021-02-11 14:05:18 N: MQTT: connected, System config: on
-2021-02-11 14:05:18 N: Webserver: started
-2021-02-11 14:05:18 N: mDNS: started
-2021-02-11 14:05:18 N: Hostname: nrg-itho-218c
-2021-02-11 14:05:18 N: Setup: done
-```
-Report issues with the following info (copy and paste to https://github.com/arjenhiemstra/ithowifi/issues) 
-, please use multiple if you have a software(SW)/hardware(HW) issue 
-
-```
-Subject "[hw/sw] short description"
-Issue description (short) :
-Current Firmware version:
-Current Hardware revision: (backside addon) 
-Type number Itho [on sticker outside the box]:
-IP [static or DHCP]:
-MQTT enabled [yes/no]:
-HTTP API enabled [yes/no]:
-CC1101 RF module enabled [yes/no]:
-Restart via webserver resolved it (temporary) [yes/no]:
-Power cycle Itho resolved this issue [yes/no]:
-```
