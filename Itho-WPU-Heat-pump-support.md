@@ -20,14 +20,15 @@ Do not rely yet on the built-in updater as the WPU firmware is still experimenta
 ### Unsupported
 For now:
 1) Read settings (min, max, current)
-2) Write settings
-Changing settings can be dangerous and could damage the device. 
-3) Control of temperature and heating preference
+2) Write settings  
+Changing settings can be dangerous and could damage the device.  
+3) Control of temperature and heating preference   
 Use the existing Itho Spider for this or current thermostat. 
 
 ## Home assistant integration
 Example config for sensors measuring pressure, temperature in boiler, room, CV supply and return, status and kWh. 
 It is possible to calculate via Home Assistant the daily kWh usage. 
+The Power Used sensor can be used with the Energy dashboard too. 
 
 ```YAML
   - platform: mqtt
