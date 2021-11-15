@@ -19,6 +19,10 @@ This applies to the Itho Daalderop CVE-S and related units.
 * [Addon for non-CVE](https://github.com/arjenhiemstra/ithowifi/wiki/Non-CVE-units-support)  
 This applies to DemandFlow, QualityFlow and HRU-350 and supported WTW units. 
 
+* [Addon for WPU Heat Pump](https://github.com/arjenhiemstra/ithowifi/wiki/Itho-WPU-Heat-pump-support)  
+This uses the non-CVE add-on but applies to Itho Daalderop WPU Heat Pump like 5G.
+This is today **expiremental** and is limited to reading status values only. 
+
 ## Remotes and CO2 sensors
 * [Supported remotes](https://github.com/arjenhiemstra/ithowifi/wiki/Remotes)
 * [About CO2 sensors](https://github.com/arjenhiemstra/ithowifi/wiki/CO2-sensors)
@@ -26,9 +30,9 @@ This applies to DemandFlow, QualityFlow and HRU-350 and supported WTW units.
 
 ## Integration
 Once the CVE or non-CVE add-on is installed, automation is a logical next step. 
-Use either the [Web API](https://github.com/arjenhiemstra/ithowifi/wiki/Web-API) or [MQTT](https://github.com/arjenhiemstra/ithowifi/wiki/MQTT-integration) for this. 
+Use either the [Web API](https://github.com/arjenhiemstra/ithowifi/wiki/Web-API) or [MQTT](https://github.com/arjenhiemstra/ithowifi/wiki/MQTT-integration) for the basics. 
 
-Guidance for modern home automation systems Home Assistant, Node-Red, HomeBridge and Domoticz is covered [here](https://github.com/arjenhiemstra/ithowifi/wiki/Integration-with-domotica---home-automation)
+Guidance for modern home automation systems Home Assistant, Node-RED, HomeBridge and Domoticz is covered [here](https://github.com/arjenhiemstra/ithowifi/wiki/Integration-with-domotica---home-automation)
 
 ## Reporting issues via GitHub Issues. 
 In Debug left menu (if you can reach the webserver) you can find relevant info relevant for troubleshooting. 
