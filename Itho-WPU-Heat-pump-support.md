@@ -2,9 +2,15 @@
 This is still in beta and descriptions are subject to change
 
 ## Requirements
-1) A supported Itho heat pump, e.g. WPU 5G
-2) Non-CVE add-on
+1) A supported Itho heat pump, e.g. WPU 5G 5.5kW. 
+Other versions may work but have not been tested yet. 
+2) Non-CVE add-on obtained from [NRG Watch](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)
 3) Latest firmware for add-on
+Do not rely yet on the built-in updater as the WPU firmware is still experimental
+
+### Installation
+1) Connect the non-CVE add-on via a straight UTP cable (e.g. CAT5E/CAT6) to the service socket on the head-pump
+2) Perform further configuration via the web page of the add-on: join existing WiFi network, MQTT. 
 
 ## Functionality: 
 ### Supported
@@ -13,14 +19,17 @@ This is still in beta and descriptions are subject to change
 
 ### Unsupported
 For now:
-1) Read settings
+1) Read settings (min, max, current)
 2) Write settings
+Changing settings can be dangerous and could damage the device. 
+3) Control of temperature and heating preference
+Use the existing Itho Spider for this or current thermostat. 
 
 ## Home assistant integration
-Example config for sensors measuring pressure, temperature, status and kWh. 
+Example config for sensors measuring pressure, temperature in boiler, room, CV supply and return, status and kWh. 
+It is possible to calculate via Home Assistant the daily kWh usage. 
 
 ```YAML
-
   - platform: mqtt
     name: Itho WPU CV Pressure
     state_topic: "itho/ithostatus"
@@ -85,7 +94,7 @@ Example config for sensors measuring pressure, temperature, status and kWh.
     unit_of_measurement: "°C"
 
   - platform: mqtt
-    name: Itho WPU Requested temp
+    name: Itho WPU Requested room temp
     state_topic: "itho/ithostatus"
     value_template: "{{ value_json['gevr room temp'] }}"
     unique_id: "itho_wpu_cv_req_temp"
@@ -130,3 +139,14 @@ Example config for sensors measuring pressure, temperature, status and kWh.
     device_class: "temperature"
     unit_of_measurement: "°C"
 ```
+
+To report on daily usage in kWh, configure the utility meter in configuration.yaml
+```YAML
+utility_meter:
+  energy_wpu:
+    source: sensor.itho_wpu_total_power_used
+    cycle: daily
+    name: Daily WPU power use
+```
+
+This is generated daily and it can take a day before the calculation is available. 
