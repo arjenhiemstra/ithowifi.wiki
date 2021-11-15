@@ -4,27 +4,29 @@ Welcome to the ithowifi wiki!
 
 This Wiki covers the installation and configuration of the add-on for both the CVE and non-CVE units, integration with home automation software and more. 
 
-The add-on covers various [use-cases](https://github.com/arjenhiemstra/ithowifi/wiki/use-cases) so consider these first before obtaining it. 
-
-If you have a [supported unit](https://github.com/arjenhiemstra/ithowifi/wiki/Working-ITHO-alternative-units) and the right add-on, this allows you to control the Itho devices via the add-on webpage, HTTP API or MQTT. 
-
 Note: the add-on hardware and software is the result of reverse engineering and endless hours of testing and debugging. It is not endorsed or supported by Itho Daalderop. 
 
-## Supported devices
-The following Itho devices are supported or have been tested by the community. 
+The add-on covers various [use-cases](https://github.com/arjenhiemstra/ithowifi/wiki/use-cases) so consider these first before obtaining it. 
 
-| Device   |Type|     Add-on      |  Comments |
-|----------|:---------|:-------------:|:------|
-|CVE ECO 2|Fan|CVE|This unit is also sold by the brand 'Heatrae Sadia' in the UK|
-|CVE ECO RFT SE/SP *|Fan|CVE||
-|CVE-S eco fan RFT|Fan|CVE||
-|CVE-S S CO2|Fan|CVE|CO2 sensor not usable with this add-on|
-|HRU 200 ECO|Fan|CVE|Also sold as 'Elektrodesign EHR 140 Akor BP' and 'Heatrae Sadia Advance Plus'|
-|DemandFlow|Fan|  non-CVE |  |
-|QualityFlow|Fan|  non-CVE |  |
-|HRU-350 |Heat Exchanger|  non-CVE | WTW  |
-|HRU ECO |Heat Exchanger| non-CVE | WTW |
-|WPU 5G |Heat pump| non-CVE | Experimental support only |
+### With or without CC1101 module?
+When ordering add-on, you need to decide on CC1101 or not. 
+The add-on works fine with add-on but if you want to link existing remotes, you can use the CC1101 transceiver to pair the existing remotes and read its commands and - if applicable - CO2 values. 
+
+## Supported devices
+The following Itho devices are supported or have been tested by the community. Use this table to select the right add-on. 
+
+| Device   |Type         |     Add-on      |  Comments |
+|----------|:------------|:---------------:|:----------|
+|CVE ECO 2|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|This unit is also sold by the brand 'Heatrae Sadia' in the UK|
+|CVE ECO RFT SE/SP *|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)||
+|CVE-S eco fan RFT|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)||
+|CVE-S S CO2|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|CO2 sensor not usable with this add-on|
+|HRU 200 ECO|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|Also sold as 'Elektrodesign EHR 140 Akor BP' and 'Heatrae Sadia Advance Plus'|
+|DemandFlow|Fan| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |  |
+|QualityFlow|Fan|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |  |
+|HRU-350 |Heat Exchanger|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) | WTW  |
+|HRU ECO |Heat Exchanger| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) | WTW |
+|WPU 5G |Heat pump| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)| Experimental support only |
 
 
 
