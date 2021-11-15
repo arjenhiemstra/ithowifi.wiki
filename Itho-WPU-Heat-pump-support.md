@@ -1,21 +1,24 @@
 ## Status
-This is still in beta and descriptions are subject to change
+This is still in beta and descriptions are subject to change. 
 
 ## Requirements
-1) A supported Itho heat pump, e.g. WPU 5G 5.5kW. 
-Other versions may work but have not been tested yet. 
+1) A supported Itho heat pump, e.g. WPU 5G 5.5kW.  
+Other versions / generations may work but have not been tested yet. 
+It seems 4th generation is giving some problems, t.b.c. 
 2) Non-CVE add-on obtained from [NRG Watch](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)
-3) Latest firmware for add-on
-Do not rely yet on the built-in updater as the WPU firmware is still experimental
+3) Latest firmware for add-on [here](https://github.com/arjenhiemstra/ithowifi/issues/49) and look for most recent firmware.  
+Do not rely yet on the built-in updater as the WPU firmware is still **experimental**
 
 ### Installation
-1) Connect the non-CVE add-on via a straight UTP cable (e.g. CAT5E/CAT6) to the service socket on the head-pump
-2) Perform further configuration via the web page of the add-on: join existing WiFi network, MQTT. 
+1) Connect the non-CVE add-on via a straight UTP cable (e.g. CAT5E/CAT6) to the black service socket on the head-pump.  
+Do not connect a UTP cable from the WPU unit to your laptop! 
+2) Perform further configuration via the web page of the add-on: join existing WiFi network, MQTT as per non-CVE guide. 
 
 ## Functionality: 
 ### Supported
 1) View total kWh until now per action
 2) View current status for each parameter
+3) View device type / version (Under debug)
 
 ### Unsupported
 For now:
@@ -24,11 +27,12 @@ For now:
 Changing settings can be dangerous and could damage the device.  
 3) Control of temperature and heating preference   
 Use the existing Itho Spider for this or current thermostat. 
+4) Anything related to fan speed on the add-on web page. 
 
 ## Home assistant integration
-Example config for sensors measuring pressure, temperature in boiler, room, CV supply and return, status and kWh. 
-It is possible to calculate via Home Assistant the daily kWh usage. 
-The Power Used sensor can be used with the Energy dashboard too. 
+Example config for sensors measuring pressure, temperature in boiler, room, CV supply and return, status and kWh total to date. 
+It is possible to calculate via Home Assistant the daily kWh usage.   
+The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sensors to meet your own requirements. 
 
 ```YAML
   - platform: mqtt
