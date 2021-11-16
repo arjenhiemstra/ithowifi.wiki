@@ -1,3 +1,10 @@
+# Types of remotes
+The Itho RFT remotes communicate by radio (868MHz) to the Itho unit and to the add-on.  
+When paired to the Itho unit, remote information is available in the ithostatus message.  
+When paired to the add-on, some information is available in the remotesinfo message.  
+
+The add-on itself can be paired to the Itho unit as a 'virtual'remote, see the system settings of the web page.
+
 # Connecting remotes
 
 ## Pre-requisites
@@ -17,11 +24,10 @@ A button press on the button marked with "A" sends the command "medium".
 This remote is also known by the old name 'RFT AUTO CO2', where CO2 is misleading since the remote does not provide CO2 data.  
 Since firmware version 2.0.4 the buttons of this remote are working. The RF performance seems to be improved a lot with firmware version 2.0.5 so it I included it in the supported list again.
 
-**Remotes known to be partly working**
+Itho RFT-RV typenr 04-00046 (status of itho fan visible on remote, values of the remote are also available within the add-on).
+If paired to the add-on, the remotesinfo message shows battery status.
 
-itho RFT-RV (status of itho fan not visible on remote, values of the remote are available within the add-on)
-
-itho RFT-CO2 see [Itho RTF CO2 sensor](https://github.com/arjenhiemstra/ithowifi/wiki/CO2-sensors#itho-rtf-co2--sensor) (status of itho fan not visible on remote, values of the remote are available within the add-on)
+Itho RFT-CO2 typenr 04-00045 see [Itho RTF CO2 sensor](https://github.com/arjenhiemstra/ithowifi/wiki/CO2-sensors#itho-rtf-co2--sensor) (status of itho fan visible on remote, values of the remote are also available within the add-on)
 
 **Remotes known to be not working**
 -
