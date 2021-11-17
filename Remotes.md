@@ -1,11 +1,11 @@
 # Types of remotes
 The Itho RFT remotes communicate by radio (868MHz) to the Itho unit and to the add-on (if equipped with the CC1101 module and RF support enabled).  
-When paired to the Itho unit, remote information is available in the ithostatus message.  
-When paired to the add-on, some information is available in the remotesinfo message.  
+When paired to the Itho unit, 'remote' information is available in the ithostatus message.  
+When paired to the add-on, some 'remote' information is available in the remotesinfo message.  
 
 The add-on itself (with active CC1101) can be paired to the Itho unit as a 'virtual'remote, see the system settings of the web page.
 
-The add-on communicates with the ITHO unit directly via the I2C bus or indirectly as virtual remote.
+The add-on communicates with the Itho unit directly via the I2C bus or indirectly (by radio) as virtual remote.
 
 # Connecting remotes
 
@@ -26,10 +26,13 @@ A button press on the button marked with "A" sends the command "medium".
 This remote is also known by the old name 'RFT AUTO CO2', where CO2 is misleading since the remote does not provide CO2 data.  
 Since firmware version 2.0.4 the buttons of this remote are working. The RF performance seems to be improved a lot with firmware version 2.0.5 so it I included it in the supported list again.
 
-Itho RFT-RV typenr 04-00046 (status of itho fan visible on remote, values of the remote are also available within the add-on).
-If paired to the add-on, the remotesinfo message shows battery status.
+Itho RFT-RV typenr 04-00046:  
+when paired to the Itho unit, speed is visible on the remote, values of the remote are also available within the add-on.  
+When paired to the add-on, speed is not visible, the remotesinfo message shows battery status.
 
-Itho RFT-CO2 typenr 04-00045 see [Itho RTF CO2 sensor](https://github.com/arjenhiemstra/ithowifi/wiki/CO2-sensors#itho-rtf-co2--sensor) (status of itho fan visible on remote, values of the remote are also available within the add-on)
+Itho RFT-CO2 typenr 04-00045 see [Itho RTF CO2 sensor](https://github.com/arjenhiemstra/ithowifi/wiki/CO2-sensors#itho-rtf-co2--sensor):  
+when paired to the Itho unit, speed is visible on remote, values of the remote are also available within the add-on.  
+When paired to the add-on, speed is not visible.
 
 **Remotes known to be not working**
 -
