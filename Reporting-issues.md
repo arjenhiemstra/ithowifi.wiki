@@ -25,12 +25,12 @@ Report issues with the following info (copy and paste to https://github.com/arje
 Subject "[hw/sw] short description"
 Issue description (short) :
 Current Firmware version:
-Current Hardware revision: (backside addon) 
-Type number Itho [on sticker outside the box]:
+Current Hardware revision (backside addon) : 
+Type/model number Itho (on sticker outside the box):
 IP [static or DHCP]:
-MQTT enabled [yes/no]:
-HTTP API enabled [yes/no]:
+MQTT in use [yes/no]:
+HTTP API in use [yes/no]:
 CC1101 RF module enabled [yes/no]:
-Restart via webserver resolved it (temporary) [yes/no]:
-Power cycle Itho resolved this issue [yes/no]:
+Restart resovles issue (temporary) [yes/no]:
+Power cycle Itho resolves issue (temporary) [yes/no]:
 ```
