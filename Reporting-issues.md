@@ -31,7 +31,7 @@ IP [static or DHCP]:
 MQTT in use [yes/no]:
 HTTP API in use [yes/no]:
 CC1101 RF module enabled [yes/no]:
-Restart resovles issue (temporary) [yes/no]:
+Restart through webinterface resolves issue (temporary) [yes/no]: 
 Power cycle Itho resolves issue (temporary) [yes/no]:
 In case of wifi issues, wifi access point make and model:
 ```
