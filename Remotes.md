@@ -1,9 +1,11 @@
 # Types of remotes
-The Itho RFT remotes communicate by radio (868MHz) to the Itho unit and to the add-on.  
+The Itho RFT remotes communicate by radio (868MHz) to the Itho unit and to the add-on (if equipped with the CC1101 module and RF support enabled).  
 When paired to the Itho unit, remote information is available in the ithostatus message.  
 When paired to the add-on, some information is available in the remotesinfo message.  
 
-The add-on itself can be paired to the Itho unit as a 'virtual'remote, see the system settings of the web page.
+The add-on itself (with active CC1101) can be paired to the Itho unit as a 'virtual'remote, see the system settings of the web page.
+
+The add-on communicates with the ITHO unit directly via the I2C bus or indirectly as virtual remote.
 
 # Connecting remotes
 
