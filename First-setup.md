@@ -1,4 +1,4 @@
-# Set up of the add-on
+# Setup of the add-on
 
 ## Pre-requisites
 
