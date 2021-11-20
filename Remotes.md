@@ -1,11 +1,11 @@
 # Types of remotes
-The Itho RFT remotes communicate by radio (868MHz) to the Itho unit and to the add-on (if equipped with the CC1101 module and RF support enabled).  
+The Itho RFT remotes communicate by radio (868MHz) to the Itho unit and to the add-on (if equipped with the CC1101 module and with RF support enabled).  
 When paired to the Itho unit, 'remote' information is available in the ithostatus message.  
 When paired to the add-on, some 'remote' information is available in the remotesinfo message.  
 
-The add-on itself (with active CC1101) can be paired to the Itho unit as a 'virtual'remote, see the system settings of the web page.
+The add-on itself can be paired to the Itho unit as a 'virtual remote', similar in functionality to a physical RFT remote, but without an actual RF signal. The virtual remote is emulated directly towards the Itho firmware through the internal I2C bus. Joining a virtual remote adheres to the same logic as real remotes. Pairing needs to be done within 2 minutes after power-on of the Itho unit by sending a 'join' command from the add-on to the Itho unit automatically (as set on the System settings webpage) or manual with the 'Join' button on the Debug webpage. Sending a leave will unlearn all remotes from the Itho unit.  
 
-The add-on communicates with the Itho unit directly via the I2C bus or indirectly (by radio) as virtual remote.
+The add-on can also act as a continuous speed controller (only for CVE units and the HRU200). The add-on then communicates with the Itho unit via the I2C bus, sending speed commands which control the unit between 0 and 254 (minimum speed dependent on itho settings). This control is only possible if the Itho unit is in auto or medium setting. Auto or medium mode can be enforced with the virtual remote enabled by switching on the ‘force medium’ setting on the add-on System settings page.
 
 # Connecting remotes
 
