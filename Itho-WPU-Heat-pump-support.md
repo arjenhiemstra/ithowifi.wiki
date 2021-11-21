@@ -29,7 +29,7 @@ Use the existing Itho Spider for this or current thermostat.
 2) Anything related to fan speed on the add-on web page. 
 
 ## Home assistant integration
-Example config for sensors measuring pressure, temperature in boiler, room, CV supply and return, status and kWh total to date. 
+Example config for sensors measuring pressure, temperature in boiler, room, CV supply and return temp, status, boiler mode (e.g. Eco / Comfort) and kWh total to date. 
 It is possible to calculate via Home Assistant the daily kWh usage.   
 The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sensors to meet your own requirements. 
 
@@ -147,6 +147,19 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
     state_class: "measurement"
     device_class: "temperature"
     unit_of_measurement: "°C"
+
+  - platform: mqtt
+    name: Itho WPU Thermostat mode
+    state_topic: "itho/ithostatus"
+    value_template: >
+          {% if value_json['Eco selected on thermostat']  == 1 %}Eco{% endif %}
+          {% if value_json['Comfort selected on thermostat'] == 1 %}Comfort{% endif %}
+          {% if value_json['Boiler boost from thermostat'] == 1 %}Boost{% endif %}
+          {% if value_json['Venting from thermostat']  == 1 %}Venting{% endif %}
+          {% if value_json['Rate low from thermostat'] == 1 %}Low{% endif %}
+          {% if value_json['Boiler block from thermostat'] == 1 %}Off{% endif %}
+    unique_id: "itho_wpu_thermostat_mode"
+    state_class: "measurement"
 ```
 
 To report on daily usage in kWh, configure the utility meter in configuration.yaml
