@@ -37,10 +37,11 @@ It is possible to calculate via Home Assistant the daily kWh usage.
 The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sensors to meet your own requirements. 
 
 ```YAML
+
   - platform: mqtt
     name: Itho WPU CV Pressure
     state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['CV pressure'] }}"
+    value_template: "{{ value_json['Pressure sensor (Bar)'] }}"
     unique_id: "itho_wpu_bar"
     state_class: "measurement"
     device_class: "pressure"
@@ -49,14 +50,14 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
   - platform: mqtt
     name: Itho WPU Flow rate (l/h)
     state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['flow sensor'] }}"
+    value_template: "{{ value_json['CV return (°C)'] }}"
     unique_id: "itho_wpu_flowrate"
     state_class: "measurement"
 
   - platform: mqtt
     name: Itho WPU CV Return
     state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['CV return temp'] }}"
+    value_template: "{{ value_json['CV return (°C)'] }}"
     unique_id: "itho_wpu_cv_return"
     state_class: "measurement"
     device_class: "temperature"
@@ -66,7 +67,7 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
     name: Itho WPU Status
     state_topic: "itho/ithostatus"
     value_template:  >
-          {% set st = value_json.status| int %}
+          {% set st = value_json.State| int %}
           {% if st == 0 %}
           init
           {% elif st == 1 %}
@@ -85,7 +86,7 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
   - platform: mqtt
     name: Itho WPU Boiler temp
     state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['boiler temp below'] }}"
+    value_template: "{{ value_json['Boiler low (°C)'] }}"
     unique_id: "itho_wpu_boiler_temp"
     state_class: "measurement"
     device_class: "temperature"
@@ -94,16 +95,16 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
   - platform: mqtt
     name: Itho WPU CV Supply
     state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['CV supply temp'] }}"
+    value_template: "{{ value_json['CV supply (°C)'] }}"
     unique_id: "itho_wpu_cv_supply"
     state_class: "measurement"
     device_class: "temperature"
     unit_of_measurement: "°C"
 
   - platform: mqtt
-    name: Itho WPU Requested room temp
+    name: Itho WPU Requested temp
     state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['gevr room temp'] }}"
+    value_template: "{{ value_json['Gevr temp (°C)'] }}"
     unique_id: "itho_wpu_cv_req_temp"
     state_class: "measurement"
     device_class: "temperature"
@@ -112,7 +113,7 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
   - platform: mqtt
     name: Itho WPU Temp from source
     state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['temp from source'] }}"
+    value_template: "{{ value_json['From source (°C)'] }}"
     unique_id: "itho_wpu_temp_from_source"
     state_class: "measurement"
     device_class: "temperature"
@@ -121,7 +122,7 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
   - platform: mqtt
     name: Itho WPU Temp to source
     state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['temp to source'] }}"
+    value_template: "{{ value_json['To source (°C)'] }}"
     unique_id: "itho_wpu_temp_to_source"
     state_class: "measurement"
     device_class: "temperature"
@@ -131,7 +132,11 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
     name: Itho WPU Total Power Used
     state_topic: "itho/ithostatus"
     value_template: >
-      {{ value_json['E-consumption during standby']| float + value_json['E-consumption during DHW']| float + value_json['E-consumption during heating']| float + value_json['E-consumption during cooling']| float }}
+      {% if is_number(value_json['E-consumption during standby (kWh)']) %}
+      {{ (value_json['E-consumption during standby (kWh)']| float + value_json['E-consumption during DHW (kWh)']| float + value_json['E-consumption during heating (kWh)']| float + value_json['E-consumption during cooling (kWh)']| float) | float }}
+      {% else %}
+      None
+      {% endif %}
     unique_id: "itho_wpu_total_energy"
     state_class: "total"
     device_class: "energy"
@@ -140,7 +145,7 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
   - platform: mqtt
     name: Itho WPU Current Room temp
     state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['room temp'] }}"
+    value_template: "{{ value_json['Room temp (°C)'] }}"
     unique_id: "itho_wpu_roomtemp"
     state_class: "measurement"
     device_class: "temperature"
