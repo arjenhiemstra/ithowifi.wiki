@@ -18,18 +18,15 @@ Do not connect a UTP cable from the WPU unit to your laptop!
 ### Supported
 1) View total kWh until now per status.  
 There is no total counter of kWh usage so the kWh counters have to be added up for correct reporting. 
-
 2) View current status for each parameter
 3) View device type / version (Under debug)
+4) View (selection of) parameters. 
 
 ### Unsupported
-For now:
-1) Read settings (min, max, current)
-2) Write settings  
-Changing settings can be dangerous and could damage the device.  
-3) Control of temperature and heating preference   
+For now: 
+1) Control of temperature and heating preference   
 Use the existing Itho Spider for this or current thermostat. 
-4) Anything related to fan speed on the add-on web page. 
+2) Anything related to fan speed on the add-on web page. 
 
 ## Home assistant integration
 Example config for sensors measuring pressure, temperature in boiler, room, CV supply and return, status and kWh total to date. 
