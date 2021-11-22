@@ -10,7 +10,7 @@ The add-on covers various [use-cases](https://github.com/arjenhiemstra/ithowifi/
 
 ### With or without CC1101 module?
 When ordering add-on, you need to decide on CC1101 or not. 
-The add-on works fine with add-on but if you want to link existing remotes, you can use the CC1101 transceiver to pair the existing remotes and read its commands and - if applicable - CO2 values. 
+The add-on works fine without CC1101 but if you want to link existing remotes and monitor their status, you can use the CC1101 transceiver to pair the existing remotes and read its commands and - if applicable - CO2 values (itho RFT-CO2) and Humidity/Temperature values (itho RFT-RV). 
 
 ## Supported devices
 The following Itho devices are supported or have been tested by the community. Use this table to select the right add-on. 
