@@ -33,7 +33,7 @@ The following Itho devices are supported or have been tested by the community. U
 ## Installation
 The add-on hardware and installation steps differs per unit type.  
 
-* [Addon for CVE](https://github.com/arjenhiemstra/ithowifi/wiki/Setup)  
+* [Addon for CVE](https://github.com/arjenhiemstra/ithowifi/wiki/First-setup)  
 This applies to the Itho Daalderop CVE-S and related units. 
 
 * [Addon for non-CVE](https://github.com/arjenhiemstra/ithowifi/wiki/Non-CVE-units-support)  
