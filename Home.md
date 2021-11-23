@@ -16,18 +16,18 @@ The add-on works fine without CC1101 but if you want to link existing remotes an
 The following Itho devices are supported or have been tested by the community. Use this table to select the right add-on. 
 
 | Device   |Type         |     Add-on      |  Comments |
-|----------|:------------|:---------------:|:----------|
-|CVE ECO 2|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|This unit is also sold by the brand 'Heatrae Sadia' in the UK|
+|----------|:------------|:---------------|:----------|
+|CVE ECO 2|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|This unit is also sold by the <br /> brand 'Heatrae Sadia' in the UK|
 |CVE ECO RFT SE/SP *|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)||
 |CVE-S eco fan RFT|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)||
-|CVE-S S CO2|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|CO2 sensor only usable when extra long headers are used on the add-on|
-|HRU 200 ECO|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|Also sold as 'Elektrodesign EHR 140 Akor BP' and 'Heatrae Sadia Advance Plus'|
+|CVE-S S CO2|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|CO2 sensor only usable when extra long <br /> headers are used on the add-on|
+|HRU 200 ECO|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|Also sold as 'Elektrodesign EHR 140 Akor BP' <br /> and 'Heatrae Sadia Advance Plus'|
 |DemandFlow|Fan| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |  |
 |QualityFlow|Fan|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |  |
 |HRU-350 |Heat Exchanger|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) | WTW  |
 |HRU ECO |Heat Exchanger| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) | WTW |
-|WPU 5G |Heat pump| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)| Experimental support only |
-
+|WPU 5G |Heat pump| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Display values only |
+|AutoTemp |Floor heating distributor| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)| display values only |
 
 
 ## Installation
