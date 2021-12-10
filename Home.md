@@ -23,12 +23,12 @@ The following Itho devices are supported or have been tested by the community. U
 |CVE-S OPTIMA package <br />(with built-in CO2 sensor)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|CO2 sensor only usable when extra long <br /> headers are used on the add-on|
 |CVE-S OPTIMA package <br />(with external CO2 sensor)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|Te readout the CO2 sensor <br />the CC1101 module is needed|
 |HRU 200 ECO|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|Also sold as 'Elektrodesign EHR 140 Akor BP' <br /> and 'Heatrae Sadia Advance Plus'|
-|DemandFlow|Fan| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |  |
-|QualityFlow|Fan|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |  |
+|DemandFlow|Fan| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Readout values and change settings only  |
+|QualityFlow|Fan|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Readout values and change settings only  |
 |HRU-350 |Heat Exchanger|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) | WTW  |
 |HRU ECO |Heat Exchanger| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) | WTW |
-|WPU 5G |Heat pump| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Display values only |
-|AutoTemp |Floor heating distributor| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)| display values only |
+|WPU 5G |Heat pump| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Readout values and change settings only|
+|AutoTemp |Floor heating distributor| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Readout values and change settings only |
 
 
 ## Installation
