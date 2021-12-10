@@ -21,7 +21,7 @@ The following Itho devices are supported or have been tested by the community. U
 |CVE ECO RFT (SE/SP, HE/HP)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)||
 |CVE-S ECO (SE/SP, HE/HP)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)||
 |CVE-S OPTIMA package <br />(with built-in CO2 sensor)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|CO2 sensor only usable when extra long <br /> headers are used on the add-on|
-|CVE-S OPTIMA package <br />(with external CO2 sensor)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|Te readout the CO2 sensor <br />the CC1101 module is needed|
+|CVE-S OPTIMA package <br />(with external CO2 sensor)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|To readout the CO2 sensor the CC1101 <br />module is needed|
 |HRU 200 ECO|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|Also sold as 'Elektrodesign EHR 140 Akor BP' <br /> and 'Heatrae Sadia Advance Plus'|
 |DemandFlow|Fan| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Readout values and change settings only  |
 |QualityFlow|Fan|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Readout values and change settings only  |
