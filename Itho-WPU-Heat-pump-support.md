@@ -33,12 +33,14 @@ Example config for sensors measuring pressure, temperature in boiler, room, CV s
 It is possible to calculate via Home Assistant the daily kWh usage.   
 The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sensors to meet your own requirements. 
 
+The below works with the current 2.3.5 version
+
 ```YAML
 
   - platform: mqtt
     name: Itho WPU CV Pressure
-    state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['Pressure sensor (Bar)'] }}"
+    state_topic: "ithowpu/ithostatus"
+    value_template: "{{ value_json['CV pressure (Bar)'] }}"
     unique_id: "itho_wpu_bar"
     state_class: "measurement"
     device_class: "pressure"
@@ -46,15 +48,15 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
 
   - platform: mqtt
     name: Itho WPU Flow rate (l/h)
-    state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['CV return (°C)'] }}"
+    state_topic: "ithowpu/ithostatus"
+    value_template: "{{ value_json['Flow sensor (lt_hr)'] }}"
     unique_id: "itho_wpu_flowrate"
     state_class: "measurement"
 
   - platform: mqtt
     name: Itho WPU CV Return
-    state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['CV return (°C)'] }}"
+    state_topic: "ithowpu/ithostatus"
+    value_template: "{{ value_json['CV return temp (°C)'] }}"
     unique_id: "itho_wpu_cv_return"
     state_class: "measurement"
     device_class: "temperature"
@@ -62,9 +64,9 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
 
   - platform: mqtt
     name: Itho WPU Status
-    state_topic: "itho/ithostatus"
+    state_topic: "ithowpu/ithostatus"
     value_template:  >
-          {% set st = value_json.State| int %}
+          {% set st = value_json.Status| int %}
           {% if st == 0 %}
           init
           {% elif st == 1 %}
@@ -82,8 +84,8 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
 
   - platform: mqtt
     name: Itho WPU Boiler temp
-    state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['Boiler low (°C)'] }}"
+    state_topic: "ithowpu/ithostatus"
+    value_template: "{{ value_json['Boiler temp up (°C)'] }}"
     unique_id: "itho_wpu_boiler_temp"
     state_class: "measurement"
     device_class: "temperature"
@@ -91,8 +93,8 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
   
   - platform: mqtt
     name: Itho WPU CV Supply
-    state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['CV supply (°C)'] }}"
+    state_topic: "ithowpu/ithostatus"
+    value_template: "{{ value_json['CV supply temp (°C)'] }}"
     unique_id: "itho_wpu_cv_supply"
     state_class: "measurement"
     device_class: "temperature"
@@ -100,8 +102,8 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
 
   - platform: mqtt
     name: Itho WPU Requested temp
-    state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['Gevr temp (°C)'] }}"
+    state_topic: "ithowpu/ithostatus"
+    value_template: "{{ value_json['Requested room temp (°Csp)'] }}"
     unique_id: "itho_wpu_cv_req_temp"
     state_class: "measurement"
     device_class: "temperature"
@@ -109,8 +111,8 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
 
   - platform: mqtt
     name: Itho WPU Temp from source
-    state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['From source (°C)'] }}"
+    state_topic: "ithowpu/ithostatus"
+    value_template: "{{ value_json['Temp from source (°C)'] }}"
     unique_id: "itho_wpu_temp_from_source"
     state_class: "measurement"
     device_class: "temperature"
@@ -118,8 +120,8 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
 
   - platform: mqtt
     name: Itho WPU Temp to source
-    state_topic: "itho/ithostatus"
-    value_template: "{{ value_json['To source (°C)'] }}"
+    state_topic: "ithowpu/ithostatus"
+    value_template: "{{ value_json['Temp to source (°C)'] }}"
     unique_id: "itho_wpu_temp_to_source"
     state_class: "measurement"
     device_class: "temperature"
@@ -127,10 +129,10 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
     
   - platform: mqtt
     name: Itho WPU Total Power Used
-    state_topic: "itho/ithostatus"
+    state_topic: "ithowpu/ithostatus"
     value_template: >
-      {% if is_number(value_json['E-consumption during standby (kWh)']) %}
-      {{ (value_json['E-consumption during standby (kWh)']| float + value_json['E-consumption during DHW (kWh)']| float + value_json['E-consumption during heating (kWh)']| float + value_json['E-consumption during cooling (kWh)']| float) | float }}
+      {% if is_number(value_json['E-consumption during stand-by (kWh)']) %}
+      {{ (value_json['E-consumption during stand-by (kWh)']| float + value_json['E-consumption during DHW (kWh)']| float + value_json['E-consumption during heating (kWh)']| float + value_json['E-consumption during cooling (kWh)']| float) | float }}
       {% else %}
       None
       {% endif %}
@@ -141,7 +143,7 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
   
   - platform: mqtt
     name: Itho WPU Current Room temp
-    state_topic: "itho/ithostatus"
+    state_topic: "ithowpu/ithostatus"
     value_template: "{{ value_json['Room temp (°C)'] }}"
     unique_id: "itho_wpu_roomtemp"
     state_class: "measurement"
@@ -149,17 +151,32 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
     unit_of_measurement: "°C"
 
   - platform: mqtt
+    name: Itho WPU CV pump percent
+    state_topic: "ithowpu/ithostatus"
+    value_template: "{{ value_json['Cv pump (%)'] }}"
+    unique_id: "itho_wpu_cv_pump"
+    state_class: "measurement"
+    unit_of_measurement: '%'
+
+  - platform: mqtt
+    name: Itho WPU Source pump percent
+    state_topic: "ithowpu/ithostatus"
+    value_template: "{{ value_json['Well pump (%)'] }}"
+    unique_id: "itho_wpu_well_pump"
+    state_class: "measurement"
+    unit_of_measurement: '%'
+
+  - platform: mqtt
     name: Itho WPU Thermostat mode
-    state_topic: "itho/ithostatus"
+    state_topic: "ithowpu/ithostatus"
     value_template: >
-          {% if value_json['Eco selected on thermostat']  == 1 %}Eco{% endif %}
+          {% if value_json['ECO selected on thermostat']  == 1 %}Eco{% endif %}
           {% if value_json['Comfort selected on thermostat'] == 1 %}Comfort{% endif %}
           {% if value_json['Boiler boost from thermostat'] == 1 %}Boost{% endif %}
           {% if value_json['Venting from thermostat']  == 1 %}Venting{% endif %}
-          {% if value_json['Rate low from thermostat'] == 1 %}Low{% endif %}
-          {% if value_json['Boiler block from thermostat'] == 1 %}Off{% endif %}
+          {% if value_json['Tariff low from thermostat'] == 1 %}Low{% endif %}
+          {% if value_json['Boiler blocked from thermostat'] == 1 %}Off{% endif %}
     unique_id: "itho_wpu_thermostat_mode"
-    state_class: "measurement"
 ```
 
 To report on daily usage in kWh, configure the utility meter in configuration.yaml
