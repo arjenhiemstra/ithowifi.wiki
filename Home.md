@@ -42,7 +42,6 @@ This applies to DemandFlow, QualityFlow and HRU-350 and supported WTW units.
 
 * [Addon for WPU Heat Pump](https://github.com/arjenhiemstra/ithowifi/wiki/Itho-WPU-Heat-pump-support)  
 This uses the non-CVE add-on but applies to Itho Daalderop WPU Heat Pump like 5G.
-This is today **expirimental** and is limited to reading status values only. 
 
 ## Remotes and CO2 sensors
 * [Supported remotes](https://github.com/arjenhiemstra/ithowifi/wiki/Remotes)
