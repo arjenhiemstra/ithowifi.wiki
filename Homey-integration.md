@@ -35,7 +35,8 @@ This page covers the integration via MQTT to Homey
   }
 }
 ```
-7. You now should have a humidity and temperature sensor and a dimmer for the fan speed (CVE only). 
+7. Restart your Homey device
+8. You now should have a humidity and temperature sensor and a dimmer for the fan speed (CVE only). 
 Skip the sensor creation if you don't have a sensor that supports it. 
 
 ### Example flows by Pierre Vissers
