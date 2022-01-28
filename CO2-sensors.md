@@ -27,6 +27,7 @@ The I2C to PWM protocol is overruled by the CO2 sensor. Virtual remote commands 
 
 Some more info can be found on this tweakers.net forum post:
 [https://gathering.tweakers.net/forum/list_message/69403538#69403538](https://gathering.tweakers.net/forum/list_message/69403538#69403538)
+(note: edit4 in this post is not relevant anymore for current hardware revisions)
 
 ## Other CO<sub>2</sub>  sensors
 
