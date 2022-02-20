@@ -30,11 +30,12 @@ The following Itho devices are supported or have been tested by the community. U
 |WPU 5G |Heat pump| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Readout values and change settings only|
 |AutoTemp |Floor heating distributor| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Readout values and change settings only |
 
-##Non working devices
+## Non working devices
 The main print below is from a CVE ECO 2E article number 545-5020 version 110-0010-002 and doesn't have the 2x4 pins connector so the CVE addon won't work.
-<img src="https://user-images.githubusercontent.com/59142034/154858780-b83e54ac-863a-4370-8a33-5181f959c3c0.jpg" alt="Main Print 1" width="400" height="250"><br>
-<img src="https://user-images.githubusercontent.com/59142034/154858785-08e90b36-b8ce-4c72-8bf4-f939704f546b.jpg" alt="Main Print 2" width="400" height="250"><br>
-<img src="https://user-images.githubusercontent.com/59142034/154858786-3b5fde61-0b63-4479-bf10-be6bb084c763.jpg" alt="Main Print 3" width="400" height="250"><br>
+
+<img src="https://user-images.githubusercontent.com/59142034/154858780-b83e54ac-863a-4370-8a33-5181f959c3c0.jpg" alt="Main Print 1" width="350" height="500">
+<img src="https://user-images.githubusercontent.com/59142034/154858785-08e90b36-b8ce-4c72-8bf4-f939704f546b.jpg" alt="Main Print 2" width="350" height="500">
+<img src="https://user-images.githubusercontent.com/59142034/154858786-3b5fde61-0b63-4479-bf10-be6bb084c763.jpg" alt="Main Print 3" width="350" height="500">
 
 ## Installation
 The add-on hardware and installation steps differs per unit type.  
