@@ -32,9 +32,9 @@ The following Itho devices are supported or have been tested by the community. U
 
 ##Non working devices
 The main print below is from a CVE ECO 2E article number 545-5020 version 110-0010-002 and doesn't have the 2x4 pins connector so the CVE addon won't work.
-![Main Print 1](https://user-images.githubusercontent.com/59142034/154858780-b83e54ac-863a-4370-8a33-5181f959c3c0.jpg)
-![Main print 2](https://user-images.githubusercontent.com/59142034/154858785-08e90b36-b8ce-4c72-8bf4-f939704f546b.jpg)
-![Main Print 3](https://user-images.githubusercontent.com/59142034/154858786-3b5fde61-0b63-4479-bf10-be6bb084c763.jpg)
+<img src="https://user-images.githubusercontent.com/59142034/154858780-b83e54ac-863a-4370-8a33-5181f959c3c0.jpg" alt="Main Print 1" width="400" height="250"><br>
+<img src="https://user-images.githubusercontent.com/59142034/154858785-08e90b36-b8ce-4c72-8bf4-f939704f546b.jpg" alt="Main Print 2" width="400" height="250"><br>
+<img src="https://user-images.githubusercontent.com/59142034/154858786-3b5fde61-0b63-4479-bf10-be6bb084c763.jpg" alt="Main Print 3" width="400" height="250"><br>
 
 ## Installation
 The add-on hardware and installation steps differs per unit type.  
