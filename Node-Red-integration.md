@@ -160,7 +160,7 @@ The result of the above payload is:
   "Battery":100
 }
 ```
-## Example of bathroom hunidity monitoring
+## Example of bathroom humidity monitoring
 This script communicates with the add-on through the api.
 
 ![image](https://user-images.githubusercontent.com/35116372/156183375-69b7c5e2-120c-428c-8ee2-a34fbe29b8c3.png)
