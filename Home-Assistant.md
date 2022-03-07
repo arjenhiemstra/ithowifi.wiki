@@ -73,7 +73,7 @@ fan:
 
 ### Option 3: Manual configuration (non-CVE only)
 Auto-discovery for non-CVE (E.g. Demandflow/QualityFlow/HRU-350) today does not work as there is no fan speed 
-Edit configuration.yaml and add the following, adjust where needed. 
+Edit configuration.yaml and add the following, adjust where needed. Uncomment the preset_mode_command_template if you want to control the device via virtual remotes. 
 
 ```YAML
 fan:
@@ -84,6 +84,7 @@ fan:
     state_value_template: "{% if value == 'online' %}ON{% else %}OFF{% endif %}" 
     command_topic: "itho/cmd"
     preset_mode_state_topic: "itho/ithostatus"
+    # preset_mode_command_template: "{ vremote: '{{ value }}'}"
     preset_mode_value_template: >
         {% set am = value_json.Actual_Mode | int %}
           {% if am == 1 %}
@@ -194,18 +195,18 @@ This assumes that the CVE Itho unit has a built-in humidity sensor
 
 ### 3. Set preset to high for high humidity (non-CVE)
 Non-CVE without Demandflow/Qualityflow don't have a built-in humidity sensor. This example uses a separate humidity sensor.
-It sets fan to high if humidity is 70% or higher for 10 minutes. If humidity decreases to 60% or lower, set preset to low. 
+It sets fan to high if humidity is 70% or higher for 5 minutes. If humidity decreases to 60% or lower, set preset to low. 
 
 - id: '1636121777685'
   alias: Itho - Bathroom
-  description: ''
+  description: 'Humidity controlled fan speed'
   trigger:
   - platform: numeric_state
     entity_id: sensor.bathroom_hum
     above: '70'
     for:
       hours: 0
-      minutes: 10
+      minutes: 5
       seconds: 0
       milliseconds: 0
   condition: []
