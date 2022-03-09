@@ -5,7 +5,7 @@ This page covers the integration via MQTT to Homey
 2. Install homey app for MQTT broker or use an existing one (e.g. Mosquitto running already on the network) 
 3. Add a new device of "MQTT Hub" type "FAN". Capabilities are not relevant.
 4. Click on the device
-5. Go to settings
+5. Go to settings -> ‘Advanced settings’ -> ‘Topics’
 6. Copy / paste the code below
 ```Javascript
 {
