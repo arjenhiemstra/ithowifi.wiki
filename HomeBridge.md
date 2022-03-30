@@ -1,5 +1,7 @@
 # Homebridge configuration
 
+To integrate with Apple's HomeKit use the following set up. 
+
 ## Pre-requisites
 * Homebridge configured
 * Homebridge HTTP Switch plug-in [NPM package](https://www.npmjs.com/package/homebridge-http-switch)
