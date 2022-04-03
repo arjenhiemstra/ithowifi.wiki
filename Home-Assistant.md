@@ -75,6 +75,8 @@ fan:
 Auto-discovery for non-CVE (E.g. Demandflow/QualityFlow/HRU-350) today does not work as there is no fan speed 
 Edit configuration.yaml and add the following, adjust where needed. Uncomment the preset_mode_command_template if you want to control the device via virtual remotes. 
 
+The config below assumes Normalize keys is Off in the module’s System settings page. 
+
 ```YAML
 fan:
   - platform: mqtt
