@@ -86,7 +86,7 @@ fan:
     preset_mode_state_topic: "itho/ithostatus"
     # preset_mode_command_template: "{ vremote: '{{ value }}'}"
     preset_mode_value_template: >
-        {% set am = value_json.Actual_Mode | int %}
+        {% set am = value_json["Actual Mode"] | int %}
           {% if am == 1 %}
             low
           {% elif am == 2 %}
