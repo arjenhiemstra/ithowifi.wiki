@@ -72,10 +72,12 @@ fan:
 ```
 
 ### Option 3: Manual configuration (non-CVE only)
-Auto-discovery for non-CVE (E.g. Demandflow/QualityFlow/HRU-350) today does not work as there is no fan speed 
-Edit configuration.yaml and add the following, adjust where needed. Uncomment the preset_mode_command_template if you want to control the device via virtual remotes. 
+Auto-discovery for non-CVE (E.g. Demandflow/QualityFlow/HRU-350) today does not work as there is no fan speed.
+Edit configuration.yaml and add the following, adjust where needed. Uncomment the preset_mode_command_template if you want to control the device via virtual remotes. This is useful when you don't have the CC1101 module. 
 
-The config below assumes Normalize keys is Off in the module’s System settings page. 
+The config below assumes:
+* Normalize keys is Off in the module’s System settings page
+* Home Assistant MQTT Discovery is Off in the module's MQTT settings page.
 
 ```YAML
 fan:
