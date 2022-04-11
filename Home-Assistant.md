@@ -73,41 +73,45 @@ fan:
 
 ### Option 3: Manual configuration (non-CVE only)
 Auto-discovery for non-CVE (E.g. Demandflow/QualityFlow/HRU-350) today does not work as there is no fan speed.
-Edit configuration.yaml and add the following, adjust where needed. Uncomment the preset_mode_command_template if you want to control the device via virtual remotes. This is useful when you don't have the CC1101 module. 
+Edit configuration.yaml and add the following and adjust where needed. Comment the preset_mode_command_template if you want to control the device via an RF remotes. This is useful when you don't have the CC1101 module. This example uses a virtual remote. 
 
 The config below assumes:
 * Normalize keys is Off in the module’s System settings page
 * Home Assistant MQTT Discovery is Off in the module's MQTT settings page.
 
 ```YAML
-fan:
   - platform: mqtt
-    name: "HRU 350"
-    unique_id: "Itho_Fan"
-    state_topic: "itho/lwt"
+    name: "Itho HRU 350 "
+    unique_id: "Itho_hru_Fan"
+    state_topic: "ithohru/lwt"
     state_value_template: "{% if value == 'online' %}ON{% else %}OFF{% endif %}" 
-    command_topic: "itho/cmd"
-    preset_mode_state_topic: "itho/ithostatus"
-    # preset_mode_command_template: "{ vremote: '{{ value }}'}"
+    command_topic: "ithohru/cmd"
+    preset_mode_state_topic: "ithohru/ithostatus"
+    preset_mode_command_template: "{ vremote: '{{ value }}'}"
     preset_mode_value_template: >
-        {% set am = value_json["Actual Mode"] | int %}
+        {% set am = value_json['Actual Mode'] | int %}
           {% if am == 1 %}
             low
           {% elif am == 2 %}
             medium 
           {% elif am == 3 %}
             high
+          {% elif am == 13 %}
+             timer
           {% elif am == 24 %}
             auto
+          {% elif am == 25 %}
+            autonight
           {% else %}
             {{ am }}
           {% endif %}
-    preset_mode_command_topic: "itho/cmd"
+    preset_mode_command_topic: "ithohru/cmd"
     preset_modes:
        - "low"
        - "medium"
        - "high"
        - "auto"
+       - "autonight"
        - "timer1"
        - "timer2"
        - "timer3"
