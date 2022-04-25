@@ -185,19 +185,19 @@ This assumes that the CVE Itho unit has a built-in humidity sensor
       for: "00:10:00" # only triggers if humidity is >50% for 10 minutes or more
   condition: []
   action:
-    - service: fan.set_speed
+    - service: fan.set_percentage
       target:
         entity_id: fan.itho_fan
       data:
-        speed: high
+        percentage: 100
     - wait_template: ''
       timeout: '00:15:00' # trigger low speed after 15 minutes
       continue_on_timeout: true
-    - service: fan.set_speed
+    - service: fan.set_percentage
       target:
         entity_id: fan.itho_fan
       data:
-        speed: low
+        percentage: 33
   mode: single
 ```
 
@@ -274,31 +274,31 @@ mv_preset_low:
   alias: MV preset low
   icon: mdi:fan-speed-1
   sequence:
-    - service: fan.set_speed
+    - service: fan.set_percentage
       target:
         entity_id: fan.itho_fan
       data:
-        speed: low
+        percentage: 33
 
 mv_preset_medium:
   alias: MV preset medium
   icon: mdi:fan-speed-2
   sequence:
-    - service: fan.set_speed
+    - service: fan.set_percentage
       target:
         entity_id: fan.itho_fan
       data:
-        speed: medium
+        percentage: 50
 
 mv_preset_high:
   alias: MV preset high
   icon: mdi:fan-speed-3
   sequence:
-    - service: fan.set_speed
+    - service: fan.set_percentage
       target:
         entity_id: fan.itho_fan
       data:
-        speed: high
+        percentage: 100
 ```
 The Lovelace part for using the buttons on the UI
 ```yaml
