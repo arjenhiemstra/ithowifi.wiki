@@ -26,7 +26,7 @@ Values outside specified values/ranges will be ignored or 0 in case of an overfl
 ## Examples
 Replace 192.168.4.1 with your actual IP
 
-1) Set mode to medium (CVE and non-CVE).  
+1) Set mode to medium (CVE only).  
 http://192.168.4.1/api.html?command=medium  
 
 2) Set speed to 150 for 15 minutes (CVE only)  
