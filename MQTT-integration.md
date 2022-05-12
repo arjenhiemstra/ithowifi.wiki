@@ -26,9 +26,8 @@ To control the unit via MQTT, the following key & values can be used in the JSON
 
 | Key   |      Value      |  Description |
 |----------|:-------------:|:------|
-| vremote | low, medium, high, timer1, timer2, timer3, join, leave |   Comments to follow |
+| vremote | low, medium, high, timer1, timer2, timer3, join, leave |   Sends the command to the device |
 | clearqueue | true |   Clear all timers on the queue, scheduled to run after all other commands have been processed. Speed will fallback to last value before items got enqueued |
-| command | low, medium, high, timer1, timer2, timer3, clearqueue | Resulting speed/timer settings are configurable. Value without timer sets the base/fallback speed of the fan. Timers will be queued on highest speed setting first for the duration of the timer.|
 
 ## MQTT topics and messages
 
@@ -38,7 +37,7 @@ This topic is used to send commands to the add-on. A common use case is to have 
 Example to set speed to high: 
 ```Javascript
 {
-   "command":"high"
+   "vremote":"high"
 }
 ```
 
