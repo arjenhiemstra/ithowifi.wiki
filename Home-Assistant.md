@@ -80,15 +80,16 @@ The config below assumes:
 * Home Assistant MQTT Discovery is Off in the module's MQTT settings page.
 
 ```YAML
-  - platform: mqtt
-    name: "Itho HRU 350 "
-    unique_id: "Itho_hru_Fan"
-    state_topic: "ithohru/lwt"
-    state_value_template: "{% if value == 'online' %}ON{% else %}OFF{% endif %}" 
-    command_topic: "ithohru/cmd"
-    preset_mode_state_topic: "ithohru/ithostatus"
-    preset_mode_command_template: "{ vremote: '{{ value }}'}"
-    preset_mode_value_template: >
+mqtt:
+    fan:
+     - name: "Itho HRU 350 "
+       unique_id: "Itho_hru_Fan"
+       state_topic: "ithohru/lwt"
+       state_value_template: "{% if value == 'online' %}ON{% else %}OFF{% endif %}" 
+       command_topic: "ithohru/cmd"
+       preset_mode_state_topic: "ithohru/ithostatus"
+       preset_mode_command_template: "{ vremote: '{{ value }}'}"
+       preset_mode_value_template: >
         {% set am = value_json['Actual Mode'] | int %}
           {% if am == 1 %}
             low
@@ -105,16 +106,16 @@ The config below assumes:
           {% else %}
             {{ am }}
           {% endif %}
-    preset_mode_command_topic: "ithohru/cmd"
-    preset_modes:
-       - "low"
-       - "medium"
-       - "high"
-       - "auto"
-       - "autonight"
-       - "timer1"
-       - "timer2"
-       - "timer3"
+       preset_mode_command_topic: "ithohru/cmd"
+       preset_modes:
+        - "low"
+        - "medium"
+        - "high"
+        - "auto"
+        - "autonight"
+        - "timer1"
+        - "timer2"
+        - "timer3"
 ```
 
 ## Sensors in Home Assistant
@@ -124,9 +125,9 @@ Additional sensors might be available to report CO2 (via Remote), Humidity perce
 ### Temperature sensor
 Add following to sensor configuration (e.g. sensors.yaml or configuration.yaml):
 ```YAML
-sensor: 
-  - platform: mqtt
-    name: "ITHO Temperature"
+mqtt:
+ sensor:
+  - name: "ITHO Temperature"
     state_topic: "itho/ithostatus"
     unit_of_measurement: "°C"
     value_template: "{{ value_json.temp }}"
@@ -136,9 +137,9 @@ sensor:
 ### Humidity sensor
 To display humidity (if supported by the unit), add following to sensor configuration (e.g. sensors.yaml or configuration.yaml):
 ```YAML
-sensor: 
-  - platform: mqtt
-    name: "ITHO Humidity"
+mqtt:
+ sensor: 
+  - name: "ITHO Humidity"
     state_topic: "itho/ithostatus"
     unit_of_measurement: "%"
     value_template: "{{ value_json.hum }}"
@@ -150,9 +151,9 @@ sensor:
 MQTT home assistant setup for CO2 sensor (via Itho remote)
 If you have a remote that also shows the CO2 level, this can be visualised in Home Assistant. 
 ```yaml
-sensor: 
- - platform: mqtt
-    name: Itho <unit> CO2
+mqtt:
+ sensor: 
+  - name: Itho <unit> CO2
     state_topic: "itho/remotesinfo"
     value_template: "{{ value_json.<unit>.co2 }}"
     device_class: "carbon_dioxide"
