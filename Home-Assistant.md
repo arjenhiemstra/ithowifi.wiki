@@ -203,38 +203,42 @@ This assumes that the CVE Itho unit has a built-in humidity sensor
 ```
 
 ### 3. Set preset to high for high humidity (non-CVE)
-Non-CVE without Demandflow/Qualityflow don't have a built-in humidity sensor. This example uses a separate humidity sensor.
-It sets fan to high if humidity is 70% or higher for 5 minutes. If humidity decreases to 60% or lower, set preset to low. 
+Non-CVE without Demandflow/Qualityflow don't have a built-in humidity sensor. This example uses a separate humidity sensor sensor.badkamer_humidity
 
-- id: '1636121777685'
-  alias: Itho - Bathroom
-  description: 'Humidity controlled fan speed'
-  trigger:
+It sets fan to high if humidity is 70% or higher for 1 minute. If humidity decreases to 60% or lower for 3 minutes, set preset to auto. The timeout ensures it goes to auto after 2 hours regardless of the current humidity. 
+
+```YAML
+alias: Itho - Badkamer
+description: ''
+trigger:
   - platform: numeric_state
-    entity_id: sensor.bathroom_hum
     above: '70'
     for:
       hours: 0
-      minutes: 5
+      minutes: 1
       seconds: 0
-      milliseconds: 0
-  condition: []
-  action:
+    entity_id: sensor.badkamer_humidity
+action:
   - service: fan.set_preset_mode
     data:
       preset_mode: high
     target:
-      entity_id: fan.itho_fan
+      entity_id: fan.itho_hru_350
   - wait_for_trigger:
-    - platform: numeric_state
-      entity_id: sensor.bathroom_hum
-      below: '60'
+      - platform: numeric_state
+        below: '60'
+        for:
+          hours: 0
+          minutes: 3
+          seconds: 0
+        entity_id: sensor.badkamer2_humidity
+    timeout: '00:02:00'
   - service: fan.set_preset_mode
-    target:
-      entity_id: fan.itho_fan
     data:
-      preset_mode: low
-  mode: single
+      preset_mode: auto
+    target:
+      entity_id: fan.itho_hru_350
+mode: single
 ```
 
 ### 2. TODO: Why is this needed?
