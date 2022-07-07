@@ -36,15 +36,26 @@ Example configuration for CVE units and HRU200 only.
     "offValue": "0"
 },
 {
-    "type": "humiditySensor",
-    "name": "Itho Humidity",
+    "type": "airQualitySensor",
+    "name": "Central Air Quality Sensor",
     "accessory": "mqttthing",
     "topics": {
+        "getAirQuality": {
+            "topic": "itho/ithostatus",
+            "apply": "let ppm = JSON.parse(message)['CO2level (ppm)']; if(ppm < 350) return 'EXCELLENT'; if(ppm < 1000) return 'GOOD'; if(ppm < 2500) return 'FAIR'; if (ppm < 5000) return 'INFERIOR'; return 'POOR';"
+        },
         "getCurrentRelativeHumidity": {
             "topic": "itho/ithostatus",
             "apply": "return JSON.parse(message).hum"
+        },
+        "getCurrentTemperature": {
+            "topic": "itho/ithostatus",
+            "apply": "return JSON.parse(message).temp"
+        },
+        "getCarbonDioxideLevel": {
+            "topic": "itho/ithostatus",
+            "apply": "return JSON.parse(message)['CO2level (ppm)']"
         }
-    }
 }
 ```
 
