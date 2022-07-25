@@ -125,9 +125,9 @@ Additional sensors might be available to report CO2 (via Remote), Humidity perce
 ### Temperature sensor
 Add following to sensor configuration (e.g. sensors.yaml or configuration.yaml):
 ```YAML
-mqtt:
- sensor:
-  - name: "ITHO Temperature"
+sensor:
+  - platform: mqtt
+    name: "ITHO Temperature"
     state_topic: "itho/ithostatus"
     unit_of_measurement: "°C"
     value_template: "{{ value_json.temp }}"
@@ -137,9 +137,8 @@ mqtt:
 ### Humidity sensor
 To display humidity (if supported by the unit), add following to sensor configuration (e.g. sensors.yaml or configuration.yaml):
 ```YAML
-mqtt:
- sensor: 
-  - name: "ITHO Humidity"
+  - platform: mqtt
+    name: "ITHO Humidity"
     state_topic: "itho/ithostatus"
     unit_of_measurement: "%"
     value_template: "{{ value_json.hum }}"
