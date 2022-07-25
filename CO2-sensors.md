@@ -18,9 +18,9 @@ The Itho unit now does not respond to changes in CO<sub>2</sub> level.
 Also the sensor's LED's do not give information from the Itho unit, since the add-on does not send information to the sensor.  
 The status sensor however still lights orange when the CO<sub>2</sub> level is too high, > 2000 ppm.
 
-## Itho with built-in CO<sub>2</sub>  sensor (CVE-S optima)
+## Itho with built-in CO<sub>2</sub>  sensor (CVE-S optima inside)
 
-For CVE units with built-in CO2 sensor (optima versions) a longer header is needed to be able to stack the CO2 sensor board on top of the add-on. 
+For CVE units with built-in CO2 sensor (optima inside) a longer header is needed to be able to stack the CO2 sensor board on top of the add-on. 
 If you would like to order the add-on with these longer headers, please mention it during check out. 
 
 The I2C to PWM protocol is overruled by the CO2 sensor. Virtual remote commands work as expected. 
