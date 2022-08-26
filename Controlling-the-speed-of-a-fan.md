@@ -1,0 +1,29 @@
+### Two ways to control the speed
+There are two ways to influence the speed of itho fan devices. (towards the itho firmware, either via the add-on or any other source!):
+
+* **type 1** - Stepless via PWM2I2C command (ie. slider/buttons on the add-on website, part of the API commands, speed commands to the itho/cmd topic)
+* **type 2** - Remote commands like high, med, low etc. (via virtual remote or RF remote directly joined to the itho)
+
+### Limitations
+Type 1 only works if: 
+1. the itho is in medium or auto mode 
+2. if your itho model is a CVE device or HRU200.
+
+Type 2 only works if:
+1. the specific itho device supports remotes 
+2. if the (virtual) remote is joined to the itho.
+
+There are many (more advanced) combinations possible to achieve a specific setup (depending on your goals) but everything ends up in either a type 1 command or type 2 command.
+
+### Help! A speed command does not work!
+If a type 1 command does not work, the itho is almost always not in the auto or medium mode setting.
+To check this:
+* go to the webpage of the add-on
+* go to "itho status" 
+* look for the label "FanInfo". The value should be "auto" or "medium".
+
+The correct mode setting can be forced by sending a type 2 auto or medium command before a type 1 command. The origin of this command can be either a physical remote or a virtual remote.
+
+This medium/auto mode setting can be automated by switching on the "Force medium mode" option. 
+For this to work, make sure the virtual remote with index 0 is registered with your itho. 
+
