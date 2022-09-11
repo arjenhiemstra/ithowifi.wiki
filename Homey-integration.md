@@ -39,6 +39,20 @@ This page covers the integration via MQTT to Homey
 8. You now should have a humidity and temperature sensor and a dimmer for the fan speed (CVE only). 
 Skip the sensor creation if you don't have a sensor that supports it. 
 
+### Optional capabilities
+In case you also have a CO2 sensor, you can add it to homey as well, but you need to know the name of the sensor (in the example code it's "woonkamer")
+
+```Javascript
+  "measure_co2": {
+    "capability": "measure_co2",
+    "stateTopic": "itho/remotesinfo",
+    "setTopic": "",
+    "valueTemplate": "$.woonkamer.co2",
+    "outputTemplate": "",
+    "displayName": "CO2"
+  }
+```
+
 ### Example flows by Pierre Vissers
 
 1. Set ventilation to high based on Aquara humidity sensor.  
