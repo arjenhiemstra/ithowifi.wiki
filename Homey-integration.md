@@ -43,6 +43,7 @@ Skip the sensor creation if you don't have a sensor that supports it.
 In case you also have a CO2 sensor, you can add it to homey as well, but you need to know the name of the sensor (in the example code it's "woonkamer")
 
 ```Javascript
+{
   "measure_co2": {
     "capability": "measure_co2",
     "stateTopic": "itho/remotesinfo",
@@ -51,6 +52,7 @@ In case you also have a CO2 sensor, you can add it to homey as well, but you nee
     "outputTemplate": "",
     "displayName": "CO2"
   }
+}
 ```
 
 ### Example flows by Pierre Vissers
