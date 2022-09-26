@@ -27,3 +27,12 @@ The correct mode setting can be forced by sending a type 2 auto or medium comman
 This medium/auto/3 mode setting can be automated by switching on the "Force medium mode" option. 
 For this to work, make sure the virtual remote with index 0 is registered with your itho. 
 
+### Help! Fan won't go lower than ie. 30%!
+Probably you have a newer itho model with built-in humidity sensor. 
+
+Those units have a standard minimum ventilation level in auto mode of 20% or 30%. This minimum level can be changed by altering the setting: "Minimum ventilation level in Auto (%)" on the "Itho settings" page of the add-on from 20 or 30 to 0.
+This will greatly reduce the minimum speed value.
+
+To be able to regulate the motor further (down to 0) you can switch the setting "Additional sensor support" to "on" on the "System settings" page of the add-on. 
+
+This will disable the humidity sensor in the itho firmware. Readouts are still possible through the add-on though.
