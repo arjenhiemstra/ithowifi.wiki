@@ -36,36 +36,34 @@ The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sens
 The below works with the current 2.3.5 version
 
 ```YAML
+mqtt:
+  broker: core-mosquitto
+  sensor:
+    - name: "Itho WPU CV Pressure"
+      state_topic: "itho/ithostatus"
+      value_template: "{{ value_json['CV pressure (Bar)'] }}"
+      unique_id: "itho_wpu_bar"
+      state_class: "measurement"
+      device_class: "pressure"
+      unit_of_measurement: "bar"
 
-  - platform: mqtt
-    name: Itho WPU CV Pressure
-    state_topic: "ithowpu/ithostatus"
-    value_template: "{{ value_json['CV pressure (Bar)'] }}"
-    unique_id: "itho_wpu_bar"
-    state_class: "measurement"
-    device_class: "pressure"
-    unit_of_measurement: "bar"
+    - name: "Itho WPU Flow rate (l/h)"
+      state_topic: "itho/ithostatus"
+      value_template: "{{ value_json['Flow sensor (lt_hr)'] }}"
+      unique_id: "itho_wpu_flowrate"
+      state_class: "measurement"
 
-  - platform: mqtt
-    name: Itho WPU Flow rate (l/h)
-    state_topic: "ithowpu/ithostatus"
-    value_template: "{{ value_json['Flow sensor (lt_hr)'] }}"
-    unique_id: "itho_wpu_flowrate"
-    state_class: "measurement"
+    - name: "Itho WPU CV Return"
+      state_topic: "itho/ithostatus"
+      value_template: "{{ value_json['CV return temp (°C)'] }}"
+      unique_id: "itho_wpu_cv_return"
+      state_class: "measurement"
+      device_class: "temperature"
+      unit_of_measurement: "°C"
 
-  - platform: mqtt
-    name: Itho WPU CV Return
-    state_topic: "ithowpu/ithostatus"
-    value_template: "{{ value_json['CV return temp (°C)'] }}"
-    unique_id: "itho_wpu_cv_return"
-    state_class: "measurement"
-    device_class: "temperature"
-    unit_of_measurement: "°C"
-
-  - platform: mqtt
-    name: Itho WPU Status
-    state_topic: "ithowpu/ithostatus"
-    value_template:  >
+    - name: "Itho WPU Status"
+      state_topic: "itho/ithostatus"
+      value_template:  >
           {% set st = value_json.Status| int %}
           {% if st == 0 %}
           init
@@ -80,103 +78,93 @@ The below works with the current 2.3.5 version
           {% elif st == 5 %}
           venting  
           {% endif %}
-    unique_id: "itho_wpu_status"
+      unique_id: "itho_wpu_status"
 
-  - platform: mqtt
-    name: Itho WPU Boiler temp
-    state_topic: "ithowpu/ithostatus"
-    value_template: "{{ value_json['Boiler temp up (°C)'] }}"
-    unique_id: "itho_wpu_boiler_temp"
-    state_class: "measurement"
-    device_class: "temperature"
-    unit_of_measurement: "°C"
+    - name: "Itho WPU Boiler temp"
+      state_topic: "itho/ithostatus"
+      value_template: "{{ value_json['Boiler temp up (°C)'] }}"
+      unique_id: "itho_wpu_boiler_temp"
+      state_class: "measurement"
+      device_class: "temperature"
+      unit_of_measurement: "°C"
   
-  - platform: mqtt
-    name: Itho WPU CV Supply
-    state_topic: "ithowpu/ithostatus"
-    value_template: "{{ value_json['CV supply temp (°C)'] }}"
-    unique_id: "itho_wpu_cv_supply"
-    state_class: "measurement"
-    device_class: "temperature"
-    unit_of_measurement: "°C"
+    - name: "Itho WPU CV Supply"
+      state_topic: "itho/ithostatus"
+      value_template: "{{ value_json['CV supply temp (°C)'] }}"
+      unique_id: "itho_wpu_cv_supply"
+      state_class: "measurement"
+      device_class: "temperature"
+      unit_of_measurement: "°C"
 
-  - platform: mqtt
-    name: Itho WPU Requested temp
-    state_topic: "ithowpu/ithostatus"
-    value_template: "{{ value_json['Requested room temp (°Csp)'] }}"
-    unique_id: "itho_wpu_cv_req_temp"
-    state_class: "measurement"
-    device_class: "temperature"
-    unit_of_measurement: "°C"
+    - name: "Itho WPU Requested temp"
+      state_topic: "itho/ithostatus"
+      value_template: "{{ value_json['Requested room temp (°Csp)'] }}"
+      unique_id: "itho_wpu_cv_req_temp"
+      state_class: "measurement"
+      device_class: "temperature"
+      unit_of_measurement: "°C"
 
-  - platform: mqtt
-    name: Itho WPU Temp from source
-    state_topic: "ithowpu/ithostatus"
-    value_template: "{{ value_json['Temp from source (°C)'] }}"
-    unique_id: "itho_wpu_temp_from_source"
-    state_class: "measurement"
-    device_class: "temperature"
-    unit_of_measurement: "°C"
+    - name: "Itho WPU Temp from source"
+      state_topic: "itho/ithostatus"
+      value_template: "{{ value_json['Temp from source (°C)'] }}"
+      unique_id: "itho_wpu_temp_from_source"
+      state_class: "measurement"
+      device_class: "temperature"
+      unit_of_measurement: "°C"
 
-  - platform: mqtt
-    name: Itho WPU Temp to source
-    state_topic: "ithowpu/ithostatus"
-    value_template: "{{ value_json['Temp to source (°C)'] }}"
-    unique_id: "itho_wpu_temp_to_source"
-    state_class: "measurement"
-    device_class: "temperature"
-    unit_of_measurement: "°C"
+    - name: "Itho WPU Temp to source"
+      state_topic: "itho/ithostatus"
+      value_template: "{{ value_json['Temp to source (°C)'] }}"
+      unique_id: "itho_wpu_temp_to_source"
+      state_class: "measurement"
+      device_class: "temperature"
+      unit_of_measurement: "°C"
     
-  - platform: mqtt
-    name: Itho WPU Total Power Used
-    state_topic: "ithowpu/ithostatus"
-    value_template: >
-      {% if is_number(value_json['E-consumption during stand-by (kWh)']) %}
-      {{ (value_json['E-consumption during stand-by (kWh)']| float + value_json['E-consumption during DHW (kWh)']| float + value_json['E-consumption during heating (kWh)']| float + value_json['E-consumption during cooling (kWh)']| float) | float }}
-      {% else %}
-      None
-      {% endif %}
-    unique_id: "itho_wpu_total_energy"
-    state_class: "total"
-    device_class: "energy"
-    unit_of_measurement: "kWh"
+    - name: "Itho WPU Total Power Used"
+      state_topic: "itho/ithostatus"
+      value_template: >
+        {% if is_number(value_json['E-consumption during stand-by (kWh)']) %}
+        {{ (value_json['E-consumption during stand-by (kWh)']| float + value_json['E-consumption during DHW (kWh)']| float + value_json['E-consumption during heating (kWh)']| float + value_json['E-consumption during cooling (kWh)']| float) | float }}
+        {% else %}
+        None
+        mqtt{% endif %}
+      unique_id: "itho_wpu_total_energy"
+      state_class: "total"
+      device_class: "energy"
+      unit_of_measurement: "kWh"
   
-  - platform: mqtt
-    name: Itho WPU Current Room temp
-    state_topic: "ithowpu/ithostatus"
-    value_template: "{{ value_json['Room temp (°C)'] }}"
-    unique_id: "itho_wpu_roomtemp"
-    state_class: "measurement"
-    device_class: "temperature"
-    unit_of_measurement: "°C"
+    - name: "Itho WPU Current Room temp"
+      state_topic: "itho/ithostatus"
+      value_template: "{{ value_json['Room temp (°C)'] }}"
+      unique_id: "itho_wpu_roomtemp"
+      state_class: "measurement"
+      device_class: "temperature"
+      unit_of_measurement: "°C"
 
-  - platform: mqtt
-    name: Itho WPU CV pump percent
-    state_topic: "ithowpu/ithostatus"
-    value_template: "{{ value_json['Cv pump (%)'] }}"
-    unique_id: "itho_wpu_cv_pump"
-    state_class: "measurement"
-    unit_of_measurement: '%'
+    - name: "Itho WPU CV pump percent"
+      state_topic: "itho/ithostatus"
+      value_template: "{{ value_json['Cv pump (%)'] }}"
+      unique_id: "itho_wpu_cv_pump"
+      state_class: "measurement"
+      unit_of_measurement: '%'
 
-  - platform: mqtt
-    name: Itho WPU Source pump percent
-    state_topic: "ithowpu/ithostatus"
-    value_template: "{{ value_json['Well pump (%)'] }}"
-    unique_id: "itho_wpu_well_pump"
-    state_class: "measurement"
-    unit_of_measurement: '%'
+    - name: "Itho WPU Source pump percent"
+      state_topic: "itho/ithostatus"
+      value_template: "{{ value_json['Well pump (%)'] }}"
+      unique_id: "itho_wpu_well_pump"
+      state_class: "measurement"
+      unit_of_measurement: '%'
 
-  - platform: mqtt
-    name: Itho WPU Thermostat mode
-    state_topic: "ithowpu/ithostatus"
-    value_template: >
+    - name: "Itho WPU Thermostat mode"
+      state_topic: "itho/ithostatus"
+      value_template: >
           {% if value_json['ECO selected on thermostat']  == 1 %}Eco{% endif %}
           {% if value_json['Comfort selected on thermostat'] == 1 %}Comfort{% endif %}
           {% if value_json['Boiler boost from thermostat'] == 1 %}Boost{% endif %}
           {% if value_json['Venting from thermostat']  == 1 %}Venting{% endif %}
           {% if value_json['Tariff low from thermostat'] == 1 %}Low{% endif %}
           {% if value_json['Boiler blocked from thermostat'] == 1 %}Off{% endif %}
-    unique_id: "itho_wpu_thermostat_mode"
+      unique_id: "itho_wpu_thermostat_mode"
 ```
 
 To report on daily usage in kWh, configure the utility meter in configuration.yaml
