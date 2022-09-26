@@ -20,10 +20,10 @@ If a type 1 command does not work, the itho is almost always not in the auto or 
 To check this:
 * go to the webpage of the add-on
 * go to "itho status" 
-* look for the label "FanInfo". The value should be "auto" or "medium".
+* look for the label "FanInfo" (or "Selection" on some itho models). The value should be "auto", "medium" or "3".
 
 The correct mode setting can be forced by sending a type 2 auto or medium command before a type 1 command. The origin of this command can be either a physical remote or a virtual remote.
 
-This medium/auto mode setting can be automated by switching on the "Force medium mode" option. 
+This medium/auto/3 mode setting can be automated by switching on the "Force medium mode" option. 
 For this to work, make sure the virtual remote with index 0 is registered with your itho. 
 
