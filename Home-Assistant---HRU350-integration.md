@@ -158,5 +158,9 @@ The latter two only exist if you have the CO2 configured.
 
 To control to fan there are multiple ways:
 - Via automation where you can use one of the presets (e.g. auto, high, low)
+<img src="https://github.com/jasperslits/ithowiki_content/blob/master/automation_hru.png" width="500" />
+
 - Manually via the UX. 
 Add the Fan to the UX so it appears on a dashboard. Click on the fan and select a new value from the dropdown with presets
+
+<img src="https://github.com/jasperslits/ithowiki_content/blob/master/HRU%20350%20preset.png" width="500" />
