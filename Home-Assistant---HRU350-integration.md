@@ -152,4 +152,11 @@ sensor.itho_beneden_co2
 sensor.itho_boven_co2
 ```
 
-The latter only exist if you have the CO2 configured. 
+The latter two only exist if you have the CO2 configured. 
+
+### Controlling the fan ###
+
+To control to fan there are multiple ways:
+- Via automation where you can use one of the presets (e.g. auto, high, low)
+- Manually via the UX. 
+Add the Fan to the UX so it appears on a dashboard. Click on the fan and select a new value from the dropdown with presets
