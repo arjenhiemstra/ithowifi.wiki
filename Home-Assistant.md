@@ -159,6 +159,21 @@ mqtt:
 ```
 Replace <unit> with the name given in the Add-on RF Remotes page. 
 
+### Extracting values from labels with special characters
+To ensure the correct parsing of JSON labels you can use the bracket notation. 
+ie. `value_json['Fan speed (rpm)']` for the value of label `'Fan speed (rpm)'`. 
+This also works nested. For a JSON `{"first level":{"nested level":10}}` the statement `value_json['first level']['nested level']` would pass the value 10 to home assistant.
+
+```
+mqtt:
+  sensor:
+    - name: "ITHO rpm sensor"
+      state_topic: "itho/ithostatus"
+      unit_of_measurement: "rpm"
+      value_template: "{{ value_json['Fan speed (rpm)'] }}"
+      unique_id: "itho_rpm"
+```
+
 ## Show in UI (Lovelace)
 While it is possible to add the sensors and fan via YAML to the dashboard, doing this via the UI is easier. 
 To add the Entities card to your user interface, click the Lovelace menu (three dots at the top right of the screen) and then Edit Dashboard. Click the “Add Card” button in the bottom right corner and select Entities from the card picker.
