@@ -36,7 +36,7 @@ This page covers the integration via MQTT to Homey
 }
 ```
 7. Restart your Homey device
-8. You now should have a humidity and temperature sensor and a dimmer for the fan speed (CVE only). If values for humidity and temperature remain 0, then chances are "temp" and "hum" don't exist in the message returned by the stateTopic "itho/ithostatus" for your model. As an example, HRU200 ECO currently contains keys like "Indoorhumidity (%)" and "OutdoorTemp (°C)" instead.
+8. You now should have a humidity and temperature sensor and a dimmer for the fan speed (CVE only). If values for humidity and temperature remain 0, then chances are "temp" and "hum" as specified for "valueTemplate" don't exist in the message returned by the stateTopic "itho/ithostatus" for your model. As an example, HRU200 ECO currently contains keys like "Indoorhumidity (%)" and "OutdoorTemp (°C)" instead.
 Skip the sensor creation if you don't have a sensor that supports it. 
 
 ### Optional capabilities
