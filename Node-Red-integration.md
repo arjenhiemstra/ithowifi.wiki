@@ -120,6 +120,26 @@ You get 2 nodes with flow down below that each listen to "state" and "sensor"
     }
 ]
 ```
+
+
+### Extracting values from MQTT when labels have special characters (and for normal labels this works as well)
+The most used notation to access elements of a JSON is using the dot notation. ie. to extract the key `temperature` from the payload in node-red: 
+`msg.payload.temperature`
+
+Although this works for normalized keys, this does not work for keys that have special characters. For this (but also for the mentioned example) the JavaScript bracket notation can be used.
+
+ie. `msg.payload['temperature']` instead of `msg.payload.temperature` or
+ie. `payload['Fan speed (rpm)']` for the value of label `'Fan speed (rpm)'` of the JSON on the MQTT topic itho/ithostatus
+
+This also works nested. For a msg of type JSON with the following content `{"first level":{"nested level":10}}` the statement `msg['first level']['nested level']` would pass the value 10 to the next node.
+
+
+Simple example flow:
+```json
+[{"id":"8d04620e7b4f9b97","type":"debug","z":"79360772.4553e8","name":"","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"true","targetType":"full","statusVal":"","statusType":"auto","x":1070,"y":1720,"wires":[]},{"id":"2cdc290bb8e51f85","type":"change","z":"79360772.4553e8","name":"","rules":[{"t":"set","p":"payload","pt":"msg","to":"itho_co2","tot":"global"}],"action":"","property":"","from":"","to":"","reg":false,"x":860,"y":1720,"wires":[["8d04620e7b4f9b97"]]},{"id":"fdca1683f90c9be8","type":"trigger","z":"79360772.4553e8","name":"","op1":"","op2":"","op1type":"date","op2type":"nul","duration":"1","extend":true,"overrideDelay":false,"units":"ms","reset":"","bytopic":"all","topic":"topic","outputs":1,"x":660,"y":1720,"wires":[["2cdc290bb8e51f85"]]},{"id":"a0b62caf5d330adb","type":"change","z":"79360772.4553e8","name":"","rules":[{"t":"set","p":"itho_co2","pt":"global","to":"payload['Highest CO2 concentration (ppm)']","tot":"msg"}],"action":"","property":"","from":"","to":"","reg":false,"x":390,"y":1720,"wires":[["fdca1683f90c9be8"]]},{"id":"7a57ac91d3cbc894","type":"mqtt in","z":"79360772.4553e8","name":"","topic":"itho/ithostatus","qos":"2","datatype":"json","broker":"b4eed736.102278","nl":false,"rap":true,"rh":0,"x":160,"y":1540,"wires":[["c12148d5d894edb0","6c21177deab25ac7","358ac2eb91d89950","c022aa4e833f686d","f5dc2e7677773603","dc906465f5ca55d8","a0b62caf5d330adb"]]},{"id":"b4eed736.102278","type":"mqtt-broker","name":"MQTT server","broker":"192.168.1.1","port":"1883","clientid":"","usetls":false,"compatmode":false,"protocolVersion":4,"keepalive":"60","cleansession":true,"birthTopic":"","birthQos":"0","birthPayload":"","closeTopic":"","closeQos":"0","closePayload":"","willTopic":"","willQos":"0","willPayload":""}]
+
+```
+
 ### Set values for Node-RED
 A function (node) contents to set values for Node-RED 
 
