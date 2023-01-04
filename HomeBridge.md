@@ -1,6 +1,6 @@
 # Homebridge configuration
 
-To integrate with Apple HomeKit use one of the following options:
+To integrate with Apple HomeKit use this [Homebridge Itho Daalderop plugin](https://github.com/jvandenaardweg/homebridge-itho-daalderop) or handle it yourself with one of the following options:
 1. MQTT based speed control
 2. HTTP Switch based control limited to on/off
 
