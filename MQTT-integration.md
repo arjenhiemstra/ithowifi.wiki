@@ -44,8 +44,8 @@ Example to set speed to high:
 Example to set speed for the CVE units to 150 for 15 minutes:
 ```Javascript
 {
-   "speed":"150",
-   "timer":"15"
+   "speed":150,
+   "timer":15
 }
 ```
 
