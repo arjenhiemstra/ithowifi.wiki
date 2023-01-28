@@ -30,7 +30,7 @@ includes .
 includes/mqtt .
 includes/mqtt/sensors .
 includes/mqtt/fan .
-includes/mqtt/binary_sensor .
+includes/mqtt/binary_sensors .
 ```
 
 Create includes/mqtt/fan/fan_hru350.yaml
@@ -72,7 +72,7 @@ Create includes/mqtt/fan/fan_hru350.yaml
        - "timer"
 ```
 
-Create includes/mqtt/binary_sensor/hru_350.yaml
+Create includes/mqtt/binary_sensors/hru_350.yaml
 ```YAML
  - name: "Itho Bypass"
    state_topic: "ithohru/ithostatus"
@@ -146,7 +146,7 @@ You can add the following to the dashboard in Home Assistant:
 sensor.itho_hru_actual_exhaust_fan
 sensor.itho_hru_actual_supply_fan
 fan.itho_hru_350
-sensor.itho_actual_hru_mode
+sensor.sensor.itho_hru_actual_mode
 binary_sensor.itho_bypass
 sensor.itho_beneden_co2
 sensor.itho_boven_co2
