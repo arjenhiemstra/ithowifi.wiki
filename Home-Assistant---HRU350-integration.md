@@ -118,6 +118,21 @@ Create includes/mqtt/sensors/hru_350.yaml
              {{ am }}
            {% endif %}
     unique_id: itho_hru_mode
+  - name: Itho HRU Supply temp
+    state_topic: "ithohru/ithostatus"
+    value_template: "{{ value_json['Supply temp (°C)'] }}"
+    unit_of_measurement: "°C"
+    unique_id: "itho_hru_supply_temp"
+    state_class: measurement
+
+  - name: Itho HRU Exhaust temp
+    state_topic: "ithohru/ithostatus"
+    value_template: "{{ value_json['Exhaust temp (°C)'] }}"
+    unit_of_measurement: "°C"
+    unique_id: "itho_hru_exhaust_temp"
+    state_class: measurement
+
+
 ```
 
 If you have remotes with built-in CO2 sensors, you can use this:
@@ -148,6 +163,8 @@ sensor.itho_hru_actual_supply_fan
 fan.itho_hru_350
 sensor.sensor.itho_hru_actual_mode
 binary_sensor.itho_bypass
+sensor.itho_hru_exhaust_temp
+sensor.itho_hru_supply_temp
 sensor.itho_beneden_co2
 sensor.itho_boven_co2
 ```
