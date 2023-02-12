@@ -153,6 +153,7 @@ mqtt:
  sensor: 
   - name: Itho <unit> CO2
     state_topic: "itho/remotesinfo"
+    unit_of_measurement: "ppm"
     value_template: "{{ value_json.<unit>.co2 }}"
     device_class: "carbon_dioxide"
     unique_id: "itho_<unit>_co2"
@@ -164,7 +165,7 @@ To ensure the correct parsing of JSON labels you can use the bracket notation.
 ie. `value_json['Fan speed (rpm)']` for the value of label `'Fan speed (rpm)'`. 
 This also works nested. For a JSON `{"first level":{"nested level":10}}` the statement `value_json['first level']['nested level']` would pass the value 10 to home assistant.
 
-```
+```yaml
 mqtt:
   sensor:
     - name: "ITHO rpm sensor"
