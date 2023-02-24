@@ -181,7 +181,9 @@ The result of the above payload is:
 }
 ```
 ## Example of bathroom humidity monitoring
-This script communicates with the add-on through the api.
+This script below communicates with the add-on through the api.
+An extended version has been published here: [Node-red itho ventilation flow](https://flows.nodered.org/flow/126c5409396061f1c3dfb21b215d4ae7)
+and monitors absolute humidity (shower) and presence (toilets), stops during the night, has night cooling and sends Telegram messages. Many variables are published to a Domoticz client. Interaction with the itho add-on is through web API calls.
 
 ![image](https://user-images.githubusercontent.com/35116372/156183375-69b7c5e2-120c-428c-8ee2-a34fbe29b8c3.png)
 
