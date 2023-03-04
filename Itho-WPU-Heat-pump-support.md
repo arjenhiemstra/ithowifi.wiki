@@ -21,6 +21,7 @@ There is no total counter of kWh usage so the kWh counters have to be added up f
 2) View current status for each parameter
 3) View device type / version (Under debug)
 4) View (selection of) parameters. 
+5) Experimental features (see below)
 
 ### Unsupported
 For now: 
@@ -176,4 +177,32 @@ utility_meter:
     name: Daily WPU power use
 ```
 
-This is generated daily and it can take a day before the calculation is available. 
+This is generated daily and it can take a day before the calculation is available.
+
+# Experimental features:
+
+## Outside temperature
+
+The WPU can recieve outside temperature information from a monitoring service, when no sensor is present. We can set the outside temp in the WPU by spoofing this i2c command (i2c message class `CE30`). The WPU main Spider will transmit this outdoor temperature to paired Autotemp units.
+
+Outside temperature can be set in de Debug menu using the CE30 button and via MQTT.
+Example MQTT command (topic: itho/cmd)
+```javascript
+{
+   "outside_temp": 12
+}
+```
+Optionally one can set a temporary temperature that will be valid until the specified unix timestamp. After the timestamp, the temperature will fall back to the specified outside temp.
+```javascript
+{
+   "outside_temp": 4
+   "temporary_outside_temp": 10
+   "valid_until": 1677936000
+}
+```
+This will set the outside temp to 10 degrees until timestamp `1677936000`. After that timestamp the outside temp will remain at 4 degrees.
+
+Behaviour of the outside temperature / outdoor sensor is controlled by the setting "Outdoor sensor" (usually setting number 8):
+* For WPU firmware below version 35, set setting "Outdoor sensor" to `2`.
+* For WPU firmware from version 35 and up this setting can be left at the default `0`.
+* When this setting is at `1`, the connected outdoor sensor will be read and CE30 commands will be ignored.
