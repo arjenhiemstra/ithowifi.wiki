@@ -28,6 +28,7 @@ To control the unit via MQTT, the following key & values can be used in the JSON
 |----------|:-------------:|:------|
 | vremote | low, medium, high, timer1, timer2, timer3, join, leave |   Sends the command to the device |
 | clearqueue | true |   Clear all timers on the queue, scheduled to run after all other commands have been processed. Speed will fallback to last value before items got enqueued |
+| outside_temp | temperature in degrees | WPU only. Sets outside temperature when no sensor is present. Refer to the WPU page for more information.
 
 ## MQTT topics and messages
 
@@ -46,6 +47,13 @@ Example to set speed for the CVE units to 150 for 15 minutes:
 {
    "speed":150,
    "timer":15
+}
+```
+
+Set the WPU outside temp to 4.75 degrees:
+```Javascript
+{
+   "outside_temp": 4.75
 }
 ```
 
