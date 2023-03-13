@@ -16,11 +16,10 @@ Do not connect a UTP cable from the WPU unit to your laptop!
 
 ## Functionality: 
 ### Supported
-1) View total kWh until now per status.  
-There is no total counter of kWh usage so the kWh counters have to be added up for correct reporting. 
-2) View current status for each parameter
-3) View device type / version (Under debug)
-4) View (selection of) parameters. 
+1) All operational parameters in the status page.
+2) Used electric energy (kWh) per mode (boiler, heating, cooling, standby)
+3) WPU counters: Runtime, number of compressor starts etc. Must be enabled separately (see below)
+4) View device type / version (Under debug)
 5) Experimental features (see below)
 
 ### Unsupported
@@ -28,6 +27,22 @@ For now:
 1) Control of temperature and heating preference   
 Use the existing Itho Spider for this or current thermostat. 
 2) Anything related to fan speed on the add-on web page. 
+
+## WPU Counters
+The WPU records counters (depending on firmware version), which can be viewed when enabled in system settings.
+
+Enable counters (4210) in i2c commands on the system settings page in the webinterface:
+
+![image](https://user-images.githubusercontent.com/6316468/224682816-ecd46aba-d196-47f0-bd40-00aabe8fc720.png)
+
+polling frequency can be set separately for counters in the system settings page. The default is 3600 seconds, one hour, as counter data does not need to be polled as frequently as other status info, and the i2c bus is quite overloaded as it is. It is recommended to keep the polling interval large. 
+
+When enabled the counter information is visible in the status page (after the first poll):
+
+![image](https://user-images.githubusercontent.com/6316468/224681430-97128b34-eb31-4671-b07f-39376a32c0fc.png)
+
+It is also added to the ithostatus MQTT message.
+If there is no counter information in the status page, you can use the "Query Counters" button on the Debug page to poll counters. When the command is succesful (reply is visible on the debug page) counters should be added to status page and MQTT.
 
 ## Home assistant integration
 Example config for sensors measuring pressure, temperature in boiler, room, CV supply and return temp, status, boiler mode (e.g. Eco / Comfort) and kWh total to date. 
