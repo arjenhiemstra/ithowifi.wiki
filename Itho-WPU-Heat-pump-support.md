@@ -37,11 +37,14 @@ Enable counters (4210) in i2c commands on the system settings page in the webint
 
 polling frequency can be set separately for counters in the system settings page. The default is 3600 seconds, one hour, as counter data does not need to be polled as frequently as other status info, and the i2c bus is quite overloaded as it is. It is recommended to keep the polling interval large. 
 
-When enabled the counter information is visible in the status page (after the first poll):
+When enabled the counter information is visible in the status page (after the first poll) and it is also added to the ithostatus MQTT message.
+
+Example:
 
 ![image](https://user-images.githubusercontent.com/6316468/224681430-97128b34-eb31-4671-b07f-39376a32c0fc.png)
 
-It is also added to the ithostatus MQTT message.
+Note that the used electrical energy is in kWh * 10, and is reported in normal kWh in the normal status message. This info can be considered obsolete and can be disregarded. The energy to/from source seems to be in kWh * 10 as well (MWh/100). 
+
 If there is no counter information in the status page, you can use the "Query Counters" button on the Debug page to poll counters. When the command is succesful (reply is visible on the debug page) counters should be added to status page and MQTT.
 
 ## Home assistant integration
