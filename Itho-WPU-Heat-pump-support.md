@@ -56,7 +56,6 @@ The below works with the current 2.3.5 version
 
 ```YAML
 mqtt:
-  broker: core-mosquitto
   sensor:
     - name: "Itho WPU CV Pressure"
       state_topic: "itho/ithostatus"
