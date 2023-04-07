@@ -39,9 +39,11 @@ polling frequency can be set separately for counters in the system settings page
 
 When enabled the counter information is visible in the status page (after the first poll) and it is also added to the ithostatus MQTT message.
 
-Example:
+Example: (note that depending on the WPU firmware version, not all rows may be visible)
 
 ![image](https://user-images.githubusercontent.com/6316468/224681430-97128b34-eb31-4671-b07f-39376a32c0fc.png)
+
+E-consumption and source energy are only available in WPU firmware >= 37.
 
 Note that the used electrical energy is in kWh * 10, and is reported in normal kWh in the normal status message. This info can be considered obsolete and can be disregarded. The energy to/from source seems to be in kWh * 10 as well (MWh/100). 
 
