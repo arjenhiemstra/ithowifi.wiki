@@ -118,7 +118,7 @@ mqtt:
 
     - name: "Itho WPU Requested temp"
       state_topic: "itho/ithostatus"
-      value_template: "{{ value_json['Requested room temp (°Csp)'] }}"
+      value_template: "{{ value_json['Requested room temp (°C)'] }}"
       unique_id: "itho_wpu_cv_req_temp"
       state_class: "measurement"
       device_class: "temperature"
