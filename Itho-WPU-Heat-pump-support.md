@@ -10,7 +10,7 @@ It seems 4th generation is giving some problems, t.b.c.
 Do not rely yet on the built-in updater as the WPU firmware is still **experimental** and not officially released
 
 ### Installation
-1) Connect the non-CVE add-on via a straight UTP cable (e.g. CAT5E/CAT6) to the black service socket on the head-pump.  
+1) Connect the non-CVE add-on via a straight UTP cable (e.g. CAT5E/CAT6) to the black service socket on the heat-pump.  
 Do not connect a UTP cable from the WPU unit to your laptop! 
 2) Perform further configuration via the web page of the add-on: join existing WiFi network, MQTT as per non-CVE guide. 
 
@@ -43,7 +43,8 @@ Example: (note that depending on the WPU firmware version, not all rows may be v
 
 ![image](https://user-images.githubusercontent.com/6316468/224681430-97128b34-eb31-4671-b07f-39376a32c0fc.png)
 
-E-consumption and source energy are only available in WPU firmware >= 37.
+E-consumption is only available in WPU firmware >= 34.
+Source energy is only available in WPU firmware >= 37.
 
 Note that the used electrical energy is in kWh * 10, and is reported in normal kWh in the normal status message. This info can be considered obsolete and can be disregarded. The energy to/from source seems to be in kWh * 10 as well (MWh/100). 
 
