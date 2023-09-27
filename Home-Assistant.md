@@ -80,10 +80,10 @@ mqtt:
     fan:
      - name: "Itho HRU 350 "
        unique_id: "Itho_hru_Fan"
-       state_topic: "ithohru/lwt"
+       state_topic: "itho/lwt"
        state_value_template: "{% if value == 'online' %}ON{% else %}OFF{% endif %}" 
-       command_topic: "ithohru/cmd"
-       preset_mode_state_topic: "ithohru/ithostatus"
+       command_topic: "itho/cmd"
+       preset_mode_state_topic: "itho/ithostatus"
        preset_mode_command_template: "{ vremote: '{{ value }}'}"
        preset_mode_value_template: >
         {% set am = value_json['Actual Mode'] | int %}
@@ -102,7 +102,7 @@ mqtt:
           {% else %}
             {{ am }}
           {% endif %}
-       preset_mode_command_topic: "ithohru/cmd"
+       preset_mode_command_topic: "itho/cmd"
        preset_modes:
         - "low"
         - "medium"
