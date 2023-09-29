@@ -57,14 +57,56 @@ mqtt:
     - name: nrg-itho-1_fan
       availability_topic: itho/lwt
       unique_id: nrg-itho-1
-      state_topic: itho/lwt
-      state_value_template: '{% if value == ''online'' %}ON{% else %}OFF{% endif %}'
       json_attributes_topic: itho/ithostatus
-      command_topic: itho/cmd/not_used/but_needed_for_HA
       percentage_command_topic: itho/cmd
       percentage_command_template: '{{ value * 2.54 }}'
       percentage_state_topic: itho/state
-      percentage_value_template: '{{ ((value | int) / 2.54) | round}}'  
+      percentage_value_template: '{{ ((value | int) / 2.54) | round}}'
+      device:
+        identifiers: "mv"
+        name: "Itho Box"
+        manufacturer: "Itho Daalderop"
+        model: "CVE-S ECO"
+      # ip adres of the wifi add-on
+      configuration_url: "http://192.168.4.37"
+      availability_topic: itho/lwt
+      state_topic: itho/state
+      # is de fan speed 0 dan is de state''off', bij groter dan 0 is ie 'on'
+      state_value_template: "{% if (value | int) > 0 %}ON{% else %}OFF{% endif %}"
+      command_topic: itho/cmd
+      # de on/off knop in HA zet de fan speed op 0 (off) of op "low" (on)
+      command_template: '{% if value == "OFF" %}{ "speed":"0" }{% else %}{ "command":"low" }{% endif %}'
+      speed_range_max: 4
+      speed_range_min: 2
+      percentage_command_topic: itho/cmd
+      percentage_state_topic: itho/state
+      percentage_value_template: "{{ ((value | int)*100/255) | round(0) }}"
+      preset_mode_command_template: >
+        {%- if value == "Low" %}{{"low"}}
+        {%- elif value == "Medium" %}{{"medium"}}
+        {%- elif value == "High" %}{{"high"}}
+        {%- elif value == "Timer 10min" %}{{"timer1"}}
+        {%- elif value == "Timer 20min" %}{{"timer2"}}
+        {%- elif value == "Timer 30min" %}{{"timer3"}}
+        {%- elif value == "Max" %}{{(100*255/100)|round(0)}}
+        {%- endif -%}
+      preset_modes:
+        - "Low"
+        - "Medium"
+        - "High"
+        - "Timer 10min"
+        - "Timer 20min"
+        - "Timer 30min"
+        - "Max"
+      preset_mode_state_topic: itho/state
+      preset_mode_value_template: >
+        {% set valuepct =  100*(value | int)/255|round(0) %}
+        {%- if valuepct >= 20 and valuepct <= 27 %}Low
+        {%- elif valuepct >= 46 and valuepct <= 53 %}Medium
+        {%- elif valuepct >= 77 and valuepct <= 83 %}High
+        {%- elif valuepct >= 97 %}Max
+        {%- endif -%}
+
 ```
 
 ### Option 3: Manual configuration (non-CVE only)
