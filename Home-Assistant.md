@@ -58,10 +58,6 @@ mqtt:
       availability_topic: itho/lwt
       unique_id: nrg-itho-1
       json_attributes_topic: itho/ithostatus
-      percentage_command_topic: itho/cmd
-      percentage_command_template: '{{ value * 2.54 }}'
-      percentage_state_topic: itho/state
-      percentage_value_template: '{{ ((value | int) / 2.54) | round}}'
       device:
         identifiers: "mv"
         name: "Itho Box"
@@ -81,6 +77,7 @@ mqtt:
       percentage_command_topic: itho/cmd
       percentage_state_topic: itho/state
       percentage_value_template: "{{ ((value | int)*100/255) | round(0) }}"
+      percentage_command_template: '{{ value * 2.54 }}'
       preset_mode_command_template: >
         {%- if value == "Low" %}{{"low"}}
         {%- elif value == "Medium" %}{{"medium"}}
