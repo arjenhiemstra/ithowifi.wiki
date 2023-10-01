@@ -65,8 +65,6 @@ mqtt:
         model: "CVE-S ECO"
         # ip adress of the wifi add-on
         configuration_url: "http://192.168.4.37"
-      # ip adres of the wifi add-on
-      configuration_url: "http://192.168.4.37"
       availability_topic: itho/lwt
       state_topic: itho/state
       # is de fan speed 0 dan is de state''off', bij groter dan 0 is ie 'on'
