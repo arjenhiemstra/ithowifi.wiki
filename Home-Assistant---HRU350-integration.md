@@ -37,6 +37,13 @@ Create includes/mqtt/fan/fan_hru350.yaml
 ```YAML
  - name: "Itho HRU 350 "
    unique_id: "Itho_hru_Fan"
+   device:
+     identifiers: "mv"
+     name: "Itho Box"
+     manufacturer: "Itho Daalderop"
+     model: "Itho HRU 350"
+     # ip adres van de wifi add-on
+     configuration_url: "http://192.168.4.37"
    state_topic: "ithohru/lwt"
    state_value_template: "{% if value == 'online' %}ON{% else %}OFF{% endif %}" 
    command_topic: "ithohru/cmd"
@@ -82,6 +89,8 @@ Create includes/mqtt/binary_sensors/hru_350.yaml
    payload_on: "1"
    payload_off: "0"
    icon: mdi:valve
+   device:
+     identifiers: "mv"
 ```
 
 Create includes/mqtt/sensors/hru_350.yaml
@@ -92,6 +101,8 @@ Create includes/mqtt/sensors/hru_350.yaml
     unit_of_measurement: "rpm"
     unique_id: "itho_hru_actual_supply"
     state_class: measurement
+    device:
+      identifiers: "mv"
 
   - name: Itho HRU Actual Exhaust Fan
     state_topic: "ithohru/ithostatus"
@@ -99,6 +110,8 @@ Create includes/mqtt/sensors/hru_350.yaml
     unit_of_measurement: "rpm"
     unique_id: "itho_hru_actual_exhaust"
     state_class: measurement
+    device:
+      identifiers: "mv"
 
   - name: Itho HRU Actual mode
     state_topic: "ithohru/ithostatus"
@@ -118,20 +131,24 @@ Create includes/mqtt/sensors/hru_350.yaml
              {{ am }}
            {% endif %}
     unique_id: itho_hru_mode
+    device:
+      identifiers: "mv"
   - name: Itho HRU Supply temp
     state_topic: "ithohru/ithostatus"
     value_template: "{{ value_json['Supply temp (°C)'] }}"
     unit_of_measurement: "°C"
     unique_id: "itho_hru_supply_temp"
     state_class: measurement
-
+    device:
+      identifiers: "mv"
   - name: Itho HRU Exhaust temp
     state_topic: "ithohru/ithostatus"
     value_template: "{{ value_json['Exhaust temp (°C)'] }}"
     unit_of_measurement: "°C"
     unique_id: "itho_hru_exhaust_temp"
     state_class: measurement
-
+    device:
+      identifiers: "mv"
 
 ```
 
@@ -144,6 +161,8 @@ Create includes/mqtt/sensors/CO2.yaml
     device_class: "carbon_dioxide"
     unit_of_measurement: "ppm"
     unique_id: "itho_beneden_co2"
+    device:
+      identifiers: "mv"
 
   - name: Itho Boven Co2
     state_topic: "ithohru/remotesinfo"
@@ -151,6 +170,8 @@ Create includes/mqtt/sensors/CO2.yaml
     unit_of_measurement: "ppm"
     device_class: "carbon_dioxide"
     unique_id: "itho_boven_co2"
+    device:
+      identifiers: "mv"
 ```
 Replace 'beneden' and 'boven' to match the name you gave in the Add-on remote configuration
 
