@@ -63,6 +63,8 @@ mqtt:
         name: "Itho Box"
         manufacturer: "Itho Daalderop"
         model: "CVE-S ECO"
+        # ip adress of the wifi add-on
+        configuration_url: "http://192.168.4.37"
       # ip adres of the wifi add-on
       configuration_url: "http://192.168.4.37"
       availability_topic: itho/lwt
@@ -118,6 +120,13 @@ The config below assumes:
 mqtt:
     fan:
      - name: "Itho HRU 350 "
+       device:
+         identifiers: "mv"
+         name: "Itho Box"
+         manufacturer: "Itho Daalderop"
+         model: "Itho HRU 350"
+         # ip adress of the wifi add-on
+         configuration_url: "http://192.168.4.37"
        unique_id: "Itho_hru_Fan"
        state_topic: "itho/lwt"
        state_value_template: "{% if value == 'online' %}ON{% else %}OFF{% endif %}" 
@@ -168,6 +177,8 @@ mqtt:
       value_template: "{{ value_json.temp }}"
       device_class: "temperature"
       unique_id: "itho_temp"
+      device:
+        identifiers: "mv"
 ```
 ### Humidity sensor
 To display humidity (if supported by the unit), add following to sensor configuration (e.g. sensors.yaml or configuration.yaml):
@@ -178,6 +189,8 @@ To display humidity (if supported by the unit), add following to sensor configur
       value_template: "{{ value_json.hum }}"
       device_class: "humidity"
       unique_id: "itho_hum"
+      device:
+        identifiers: "mv"
 ```
 
 ### CO2 sensor
@@ -192,6 +205,8 @@ mqtt:
     value_template: "{{ value_json.<unit>.co2 }}"
     device_class: "carbon_dioxide"
     unique_id: "itho_<unit>_co2"
+    device:
+      identifiers: "mv"
 ```
 Replace <unit> with the name given in the Add-on RF Remotes page. 
 
@@ -208,6 +223,8 @@ mqtt:
       unit_of_measurement: "rpm"
       value_template: "{{ value_json['Fan speed (rpm)'] }}"
       unique_id: "itho_rpm"
+      device:
+        identifiers: "mv"
 ```
 
 ## Show in UI (Lovelace)
