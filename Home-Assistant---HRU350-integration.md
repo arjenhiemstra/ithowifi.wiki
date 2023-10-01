@@ -177,7 +177,7 @@ Replace 'beneden' and 'boven' to match the name you gave in the Add-on remote co
 
 ### Home Assistant step ###
 
-You can add the following to the dashboard in Home Assistant:
+You can add the following entities to the dashboard in Home Assistant (through _Edit Dashboard_ for instance).
 ```
 sensor.itho_hru_actual_exhaust_fan
 sensor.itho_hru_actual_supply_fan
