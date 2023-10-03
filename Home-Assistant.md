@@ -77,6 +77,7 @@ mqtt:
       percentage_state_topic: itho/state
       percentage_value_template: "{{ ((value | int)*100/255) | round(0) }}"
       percentage_command_template: '{{ value * 2.54 }}'
+      preset_mode_command_topic: itho/cmd
       preset_mode_command_template: >
         {%- if value == "Low" %}{{"low"}}
         {%- elif value == "Medium" %}{{"medium"}}
