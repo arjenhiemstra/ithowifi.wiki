@@ -71,8 +71,6 @@ mqtt:
       command_topic: itho/cmd
       # de on/off knop in HA zet de fan speed op 0 (off) of op "low" (on)
       command_template: '{% if value == "OFF" %}{ "speed":"0" }{% else %}{ "command":"low" }{% endif %}'
-      speed_range_max: 4
-      speed_range_min: 2
       percentage_command_topic: itho/cmd
       percentage_state_topic: itho/state
       percentage_value_template: "{{ ((value | int)*100/255) | round(0) }}"
