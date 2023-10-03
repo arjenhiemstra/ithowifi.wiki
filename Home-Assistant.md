@@ -55,7 +55,6 @@ To manually add the fan, edit configuration.yaml and restart Home Assistant when
 mqtt:
   fan:  
     - name: nrg-itho-1_fan
-      availability_topic: itho/lwt
       unique_id: nrg-itho-1
       json_attributes_topic: itho/ithostatus
       device:
