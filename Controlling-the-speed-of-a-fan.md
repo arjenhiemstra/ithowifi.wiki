@@ -21,7 +21,7 @@ To check this:
 * go to the webpage of the add-on
 * go to "itho status" 
 * look for the label "FanInfo" (or "Selection" on older blue lid itho models). The value should be "auto", "medium" or "3".
-(if "FanInfo" is not available, activating the I2C function 31DA or 31D9 might solve this)
+(if "FanInfo" is not available, activating the I2C function 31DA should solve this)
 
 The correct mode setting can be forced by sending a type 2 auto or medium command before a type 1 command. The origin of this command can be either a physical remote or a virtual remote.
 
