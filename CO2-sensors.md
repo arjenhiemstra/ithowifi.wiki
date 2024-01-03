@@ -23,7 +23,8 @@ The status sensor however still lights orange when the CO<sub>2</sub> level is t
 For CVE units with built-in CO2 sensor (optima inside) a longer header is needed to be able to stack the CO2 sensor board on top of the add-on. 
 If you would like to order the add-on with these longer headers, please mention it during check out (on Tindie) or select the the corresponding itho model during order ("CVE Optima met ingebouwde CO2 sensor" on nrgwatch.nl).
 
-The I2C to PWM protocol is overruled by the CO2 sensor. Virtual remote commands work as expected. 
+The I2C to PWM protocol is overruled by the CO2 sensor, meaning it is not possible to persistently set a fan speed using the PWM2I2C protocol, as it is overruled by the CO2 sensor. Virtual remote commands, such as 'low', 'medium' and 'high' do work as expected.
+
 
 Some more info can be found on this tweakers.net forum post:
 [https://gathering.tweakers.net/forum/list_message/69403538#69403538](https://gathering.tweakers.net/forum/list_message/69403538#69403538)
