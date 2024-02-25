@@ -227,3 +227,36 @@ Behaviour of the outside temperature / outdoor sensor is controlled by the setti
 * For WPU firmware below version 35, set setting "Outdoor sensor" to `2`.
 * For WPU firmware from version 35 and up this setting can be left at the default `0`.
 * When this setting is at `1`, the connected outdoor sensor will be read and CE30 commands will be ignored.
+
+## Manual control
+
+Manual control ie. the 4030 command is low level "manual control" of your itho unit.
+Use with care and use only if you know what you are doing!
+Make sure you set the "Max manual operation time" setting in the settings page.
+The itho unit will remain in manual mode until the timer expires. 0 means unlimited.
+
+json keys explaination:<br>
+"manual_operation_index": manual_operation_index description (dataype uint16_t)
+"manual_operation_datatype": manual_operation_datatype description (dataype uint8_t)
+"manual_operation_value": manual_operation_value description (dataype uint16_t)
+"manual_operation_checked": manual_operation_checked description (dataype uint8_t)
+
+Example of an MQTT manual operation json:
+
+```javascript
+{
+            "manual_operation_index":34,
+            "manual_operation_datatype":0,
+            "manual_operation_value":0,
+            "manual_operation_checked":1
+}
+```            
+
+| Index | Description            | Value     | Datatype   | 
+| ----- | ---------------------- | --------- | -----------|
+|   0   | Outside temperature    | -25 - 50  | 146 (0x92) |
+|  15   | Enable low tariff      | 0/1       |   0        |
+|  15   | Enable low tariff      | 0/1       |   0        |
+|  15   | Enable low tariff      | 0/1       |   0        |
+|  15   | Enable low tariff      | 0/1       |   0        |
+| ----- | ---------------------- | --------- | -----------|
