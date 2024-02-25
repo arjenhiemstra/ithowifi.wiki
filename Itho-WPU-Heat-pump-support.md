@@ -26,7 +26,7 @@ _Note that electric energy is not (or may not be) available in units sold from 2
 ### Unsupported
 For now: 
 1) Control of temperature and heating preference   
-Use the existing Itho Spider for this or current thermostat. 
+Using manual control (see below) it is possible to block and enable heating/cooling/DHW at will.
 2) Anything related to fan speed on the add-on web page. 
 
 ## WPU Counters
