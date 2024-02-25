@@ -250,7 +250,8 @@ Example of an MQTT manual operation json:
             "manual_operation_value":0,
             "manual_operation_checked":1
 }
-```            
+``` 
+This example blocks cooling. (Set "enable cooling" to 0)           
 
 | Index | Description            | Value     | Datatype   | 
 | ----- | ---------------------- | --------- | -----------|
@@ -259,10 +260,30 @@ Example of an MQTT manual operation json:
 |  20   | Source pump speed      | 0 - 100   |   0        |
 |  30   | Set total heat demand  | 0 - 100   |   0        |
 |  31   | Enable electric element| 0/1       |   0        |
-|  32   | Enable CH heating      | 0/1       |   0        |
+|  33   | Enable CH heating      | 0/1       |   0        |
+|  34   | Enable Cooloing        | 0/1       |   0        |
 |  36   | Set DHW Mode           | 0=Eco     |   0        |
 |       |                        | 1=Reserved|            |
 |       |                        | 2=Comfort |            |
 |       |                        | 3=Blocked |            |
 |  37   | Reset All Faults       | 0/1       |   0        |
 
+### Examples:
+Set total heat demand to 0 to block heating:
+```javascript
+{
+    "manual_operation_index":30,
+    "manual_operation_datatype":0,
+    "manual_operation_value":0,
+    "manual_operation_checked":1
+}
+```
+Enable "tariff low" to trigger DHW. This will trigger the boiler, if boiler temps are below setpoints. 
+```javascript
+{
+    "manual_operation_index":15,
+    "manual_operation_datatype":0,
+    "manual_operation_value":1,
+    "manual_operation_checked":1
+}
+```
