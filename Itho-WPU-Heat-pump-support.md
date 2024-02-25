@@ -256,7 +256,13 @@ Example of an MQTT manual operation json:
 | ----- | ---------------------- | --------- | -----------|
 |   0   | Outside temperature    | -25 - 50  | 146 (0x92) |
 |  15   | Enable low tariff      | 0/1       |   0        |
-|  15   | Enable low tariff      | 0/1       |   0        |
-|  15   | Enable low tariff      | 0/1       |   0        |
-|  15   | Enable low tariff      | 0/1       |   0        |
-| ----- | ---------------------- | --------- | -----------|
+|  20   | Source pump speed      | 0 - 100   |   0        |
+|  30   | Set total heat demand  | 0 - 100   |   0        |
+|  31   | Enable electric element| 0/1       |   0        |
+|  32   | Enable CH heating      | 0/1       |   0        |
+|  36   | Set DHW Mode           | 0=Eco     |   0        |
+|       |                        | 1=Reserved|            |
+|       |                        | 2=Comfort |            |
+|       |                        | 3=Blocked |            |
+|  37   | Reset All Faults       | 0/1       |   0        |
+
