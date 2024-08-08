@@ -6,8 +6,7 @@ This is still in beta and MQTT field names are subject to change.
 Other versions / prior generations may work but have not been tested yet. 
 It seems 4th generation is giving some problems, t.b.c. 
 2) Non-CVE add-on obtained from [NRG Watch](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)
-3) Latest firmware for add-on [here](https://github.com/arjenhiemstra/ithowifi/issues/49) and look for most recent firmware.  
-Do not rely yet on the built-in updater as the WPU firmware is still **experimental** and not officially released
+3) In case of problems, check for a newer version of the add-on firmware, e.g. by using the [[Web-Interface]]
 
 ### Installation
 1) Connect the non-CVE add-on via a straight UTP cable (e.g. CAT5E/CAT6) to the black service socket on the heat-pump.  
