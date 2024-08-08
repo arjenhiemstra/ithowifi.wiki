@@ -11,7 +11,7 @@
 
 Time: About 10 minutes
 
-1. Pull the fan's power plug from the wall outlet and wait at least 15 seconds to let the capcitors discharge.
+1. Pull the fan's power plug from the wall outlet and wait at least 15 seconds to let the capacitors discharge.
 2. Remove the the blue or light gray cover of the itho case.
 3. There is either a blue, gray or black box inside which holds the main pcb.
    * In case of a blue or gray box: this can be opened by applying a little bit of force on the side of the box or by using the flat screwdriver.
@@ -33,19 +33,19 @@ Note: static energy discharge can damage electronic components. To prevent stati
 Note: Static energy discharge can damage electronic components. To prevent static electricity build-up touch a grounded metal surface regularly or use a special wrist band for grounding
 
 1. Take the add-on from the antistatic bag
-2. Find the COM / serivce port on your device, it is the port that accepts a RJ45 connector also used for ethernet.
+2. Find the COM / service port on your device, it is the port that accepts a RJ45 connector also used for ethernet.
 3. Connect a cat-5e or better (short) ethernet cable to the COM / Service port
 4. Connect the add-on to this port
 5. Lights next to the RJ45 connector on the add-on should light up.
 
-Note: The USB connector is not needed for power, only for serial monitoring or low level programming.
+Note: The USB connector is **NOT** needed for power, only for serial monitoring or low level programming.
 
 6. Continue with the wifi setup.
 
 
 # WiFi setup
 
-1. If no known wifi netwerk is found, the add-on will start an access point. After 15 minutes in this mode the add-on will restart en try to find a network again.
+1. If no known wifi network is found, the add-on will start an access point. After 15 minutes in this mode the add-on will restart en try to find a network again.
 2. Wifi access point mode is indicated by the wifi led which blinks once every second when in this mode.
 3. The built-in web server can be reached, by connecting to the add-on access point. This can be done via PC, tablet or mobile. The network name (SSID) starts with nrg-itho- followed by 4 numbers/letters. The password for the network is: **password**
 4. After connecting to the access point, use a browser to go to: 
