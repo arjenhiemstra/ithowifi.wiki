@@ -7,7 +7,7 @@ It seems 4th generation is giving some problems, t.b.c.
 
 ### Installation
 1) Connect the non-CVE add-on via a straight UTP cable (e.g. CAT5E/CAT6) to the black service socket on the heat-pump.  
-Do not connect a UTP cable from the WPU unit to your laptop! 
+Do **NOT** connect a UTP cable from the WPU unit to your laptop! 
 2) Perform further configuration via the web page of the add-on: join existing WiFi network, MQTT as per non-CVE guide. 
 
 ## Functionality: 
