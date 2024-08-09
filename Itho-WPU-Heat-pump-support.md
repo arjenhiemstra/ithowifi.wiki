@@ -13,9 +13,10 @@ Do not connect a UTP cable from the WPU unit to your laptop!
 ## Functionality: 
 ### Supported
 1) All operational parameters in the status page.
-2) Used electric energy (kWh) per mode (boiler, heating, cooling, standby)
-_Note that electric energy is not (or may not be) available in units sold from 2023 (hardware version 78). It is confirmed to work on hardware version 76 (2022)._ 
-3) WPU counters: Runtime, number of compressor starts etc. Must be enabled separately (see below)
+2) Used electric energy (kWh) per mode (boiler, heating, cooling, standby)<br />
+_Note: Electric energy is not (or may not be) available in units sold from 2023 (hardware version 78). It is confirmed to work on hardware version 76 (2022)._ 
+3) WPU counters: Runtime, number of compressor starts etc.<br />
+_Note: Must be enabled separately (see below)_
 4) View device type / version (Under debug)
 5) Experimental features (see below)
 
