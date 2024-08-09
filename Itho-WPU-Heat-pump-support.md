@@ -1,6 +1,3 @@
-## Status
-This is still in beta and MQTT field names are subject to change. 
-
 ## Requirements
 1) A supported Itho heat pump, e.g. WPU 5G 5.5kW.  
 Other versions / prior generations may work but have not been tested yet. 
