@@ -4,7 +4,8 @@
 
 - Have a stable Wi-Fi connection where the CVE / non-CVE device is placed.
 - Screwdriver flat (CVE only)
-- Cat5e or better ethernet cable (non-CVE only)
+- Cat5e or better ethernet cable (non-CVE only)  
+Do **NOT** connect a UTP cable from the WPU unit to your laptop! 
 - Phone to take pictures (optional)
 
 # Hardware installation CVE
