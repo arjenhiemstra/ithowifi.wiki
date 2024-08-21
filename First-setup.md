@@ -26,7 +26,7 @@ Note: static energy discharge can damage electronic components. To prevent stati
 7. Reconnect the main power connector to the main pcb.
 8. You can now test the installation by reconnecting the power plug to the wall outlet. The LEDs on the add-on should light up. 
 9. If this is the case, disconnect the main power connector again and place the removed covers back, then reconnect the main power connector.
-10. Plug the fan's power plug into the wall outlet and continue with the wifi setup.
+10. Plug the fan's power plug into the wall outlet and continue with the [wifi-setup](#wifi-setup).
 
 
 # Hardware installation Non-CVE
