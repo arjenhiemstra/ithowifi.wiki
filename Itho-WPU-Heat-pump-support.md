@@ -203,6 +203,9 @@ This is generated daily and it can take a day before the calculation is availabl
 
 The WPU can recieve outside temperature information from a monitoring service, when no sensor is present. We can set the outside temp in the WPU by spoofing this i2c command (i2c message class `CE30`). The WPU main Spider will transmit this outdoor temperature to paired Autotemp units.
 
+> [!NOTE]  
+> The WPU might already receive the outside temperature via a contract with a company, e.g. often Klimaatgarant for The Netherlands.
+
 Outside temperature can be set in de Debug menu using the CE30 button and via MQTT.
 Example MQTT command (topic: itho/cmd)
 ```javascript
