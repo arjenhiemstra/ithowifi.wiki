@@ -37,10 +37,8 @@ Note: Static energy discharge can damage electronic components. To prevent stati
 2. Find the COM / service port on your device, it is the port that accepts a RJ45 connector also used for ethernet.
 3. Connect a cat-5e or better (short) ethernet cable to the COM / Service port
 4. Connect the add-on to this port
-5. Lights next to the RJ45 connector on the add-on should light up.
-
-Note: The USB connector is **NOT** needed for power, only for serial monitoring or low level programming.
-
+5. Lights next to the RJ45 connector on the add-on should light up.  
+_Note_: The USB connector is **NOT** needed for power, only for serial monitoring or low level programming.
 6. Continue with the wifi setup.
 
 
