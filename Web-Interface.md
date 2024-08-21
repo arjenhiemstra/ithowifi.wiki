@@ -1,12 +1,7 @@
 This page covers the web interface which is reachable on http://192.168.4.1 in Access Point mode or http://nrg-itho-$deviceID.local, e.g. http://nrg-itho-df7d.local/ . The device id is unique to each device. 
 
 ## Key configuration steps
-For the initial configuration of the device, perform the following steps:
-1) Go to "Wifi setup"
-2) Enter the SSID of your wifi network or use the "Scan"
-3) Enter the password
-4) Use "DHCP" (recommended) or configure the IP-address, subnet, gateway and DNS server manually. 
-5) Optional: Go to "Update" menu item and update to the most recent firmware
+For the initial configuration of the device, see [[First-setup#wifi-setup]]
 
 ## Web interface sections
 
