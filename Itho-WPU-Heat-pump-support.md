@@ -1,7 +1,6 @@
 ## Requirements
-1) A supported Itho heat pump, e.g. WPU 5G 5.5kW.  
+1) A supported Itho heat pump, e.g. WPU 5G 5.5kW, WPU 4G.  
 Other versions / prior generations may work but have not been tested yet. 
-It seems 4th generation is giving some problems, t.b.c. 
 2) Non-CVE add-on obtained from [NRG Watch](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)
 3) In case of problems, check for a newer version of the add-on firmware, e.g. by using the [[Web-Interface]]
 
