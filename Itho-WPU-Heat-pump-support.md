@@ -9,6 +9,10 @@ Other versions / prior generations may work but have not been tested yet.
 Do **NOT** connect a UTP cable from the WPU unit to your laptop! 
 2) Perform further configuration via the web page of the add-on: join existing WiFi network, MQTT as per non-CVE guide. 
 
+## Tweakers forum about the add-on and WPU:
+There is a special topic about this add-on and usage with the WPU with a lot of information:
+[Tweakers.net WPU topic](https://gathering.tweakers.net/forum/list_messages/2154474)
+
 ## Functionality: 
 ### Supported
 1) All operational parameters in the status page.
