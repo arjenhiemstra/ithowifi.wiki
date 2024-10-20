@@ -66,7 +66,7 @@ mqtt:
         configuration_url: "http://192.168.4.37"
       availability_topic: itho/lwt
       state_topic: itho/state
-      # is de fan speed 0 dan is de state''off', bij groter dan 0 is ie 'on'
+      # is de fan speed 0 dan is de state''off', bij groter dan 0 is die 'on'
       state_value_template: "{% if (value | int) > 0 %}ON{% else %}OFF{% endif %}"
       command_topic: itho/cmd
       # de on/off knop in HA zet de fan speed op 0 (off) of op "low" (on)
