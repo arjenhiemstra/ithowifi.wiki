@@ -167,7 +167,7 @@ Add following to sensor configuration (e.g. sensors.yaml or configuration.yaml):
 ```YAML
 mqtt:
   sensor:
-    - name: "ITHO Temperaturee"
+    - name: "ITHO Temperature"
       state_topic: "itho/ithostatus"
       unit_of_measurement: "°C"
       value_template: "{{ value_json.temp }}"
