@@ -160,7 +160,9 @@ mqtt:
 
 ## Sensors in Home Assistant
 The above configuration only makes the fan available as entity. 
-Additional sensors might be available to report CO2 (via Remote), Humidity percentage and temperature. 
+Additional sensors might be available to report CO2 (via Remote), Humidity percentage and temperature.
+
+These can be installed using a custom integration (https://github.com/jasperslits/haithowifi) or can be configured manually using the yaml code below:
 
 ### Temperature sensor
 Add following to sensor configuration (e.g. sensors.yaml or configuration.yaml):
