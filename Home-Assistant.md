@@ -4,7 +4,7 @@
 The objective is to control the (non-)CVE fan within Home Assistant and show relevant sensors. 
 
 An example of the CVE unit with humidity and other sensors looks like this:  
-![Picture of configured Home Assistant entity card](https://i.imgur.com/g7GMRpv.png)
+![Picture of configured Home Assistant entity card]<img width="466" alt="image" src="https://github.com/user-attachments/assets/199f6102-8c55-4d3d-b8d6-325da0478b57">
 
 ## Pre-requisite
 1) The "medium" setting needs to be enabled (see main setup for CVE) 
