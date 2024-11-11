@@ -41,13 +41,17 @@ MQTT_PASSWORD: mysecretpassword
 ## Adding device to Home Assistant
 Integrating the add-on with Home Assistant can be done via different options. 
 
-### Option 1: Auto-discovery (CVE only)
+### Option 1: Custom Integration (all devices)
+If HACS is already installed or you know how to work with custom integrations, use the Itho Wifi- Add-on integration for Home Assistant at https://github.com/jasperslits/haithowifi
+This creates automatically all commonly used sensors for CVE/Non-CVE, WPU and Autotemp and does not require any YAML files to be created or updated. This should be used together with the MQTT auto-discovery at Option 2 to actually create a Fan entity. 
+
+### Option 2: Auto-discovery (CVE only)
 With MQTT Auto-discovery turned on in the "MQTT" menu of the add-on, the add-on should show up under Configuration -> Devices as a fan.
 Search for "Itho" and you should see 1 device. 
 After clicking on it, you should see the fan registered as entity. 
 Under "Device info" click on "MQTT Info" to see the received MQTT messages. 
 
-### Option 2: Manual configuration (CVE only)
+### Option 3: Manual configuration (CVE only)
 To manually add the fan, edit configuration.yaml and restart Home Assistant when done. 
 ***
 ```yaml
