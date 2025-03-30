@@ -3,6 +3,8 @@
 1) Show information on the HRU-350 in Home Assistant
 2) Be able to control the HRU-350 from Home Assistant
 
+Consider using the HACS (Home Assistant Community Store) integration at http://github.com/jasperslits/haithowifi for a quick and more user-friendly set up of the sensors without YAML code. 
+
 ## Addon configuration
 ### MQTT set up
 The below configuration assumes that the MQTT parameters for the add-on have the 'ithohru' prefix.  
@@ -12,6 +14,7 @@ Change itho/state to ithohru/state and repeat this for all other entries.
 Configure the virtual remote (requires 2.4.0+ firmware) to match the one you have. 
 
 ## Home Assistant
+
 ### Configuration.yaml
 
 This can be used as a reference. The directory structure avoids cluttering up the configuration.yaml
