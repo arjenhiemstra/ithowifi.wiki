@@ -1,17 +1,17 @@
 # Integration with Home Assistant using MQTT 
 
 ## Objective
-The objective is to control the (non-)CVE fan within Home Assistant and show relevant sensors. 
+The objective is to control or view the add-on (CVE/non-CVE/autotemp/WPU) within Home Assistant and show relevant sensors. 
 
-An example of the CVE unit with humidity and other sensors looks like this:  
+An example of the non-CVE unit with CO2 sensors looks like this:  
 <img width="466" alt="image" src="https://github.com/user-attachments/assets/199f6102-8c55-4d3d-b8d6-325da0478b57">
 
 ## Pre-requisite
+Note: the documentation here refers to the configuration via the UX. Home Assistant configuration can be maintained via YAML too.
 1) The "medium" setting needs to be enabled (see main setup for CVE) 
 2) MQTT broker must be running and reachable by the add-on
-3) MQTT must be activated in Home Assistant in configuration.yaml. 
+3) MQTT must be configured in Home Assistant's Integration page
 4) MQTT must be activated in "MQTT" page on the add-on Web interface
-Applies to pre-2.3 versions only: change "State topic" to itho/state and "Itho Status topic" to itho/ithostatus
 
 Recommendation is to leave all MQTT defaults as-is and only enter IP-address, username & password. 
 Username and password must match the one used for MQTT broker, add-on and Home Assistant. 
