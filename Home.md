@@ -58,10 +58,14 @@ This uses the non-CVE add-on but applies to Itho Daalderop WPU Heat Pump like 5G
 
 
 ## Integration
-Once the CVE or non-CVE add-on is installed, automation is a logical next step. 
-Use either the [Web API](https://github.com/arjenhiemstra/ithowifi/wiki/Web-API) or [MQTT](https://github.com/arjenhiemstra/ithowifi/wiki/MQTT-integration) for the basics. 
+The module can be controlled via [MQTT](https://github.com/arjenhiemstra/ithowifi/wiki/MQTT-integration) or [API calls](https://github.com/arjenhiemstra/ithowifi/wiki/Web-API). 
+Documentation is available for integration with the most popular home automation solutions: 
 
-Guidance for modern home automation systems Home Assistant, Node-RED, HomeBridge and Domoticz is covered [here](https://github.com/arjenhiemstra/ithowifi/wiki/Integration-with-domotica---home-automation)
+- [Home Assistant](https://github.com/arjenhiemstra/ithowifi/wiki/Home-Assistant)
+- [Node-RED](https://github.com/arjenhiemstra/ithowifi/wiki/Node-Red-integration)
+- [Domoticz](https://github.com/arjenhiemstra/ithowifi/wiki/Domoticz) 
+- [Homekit via HomeBridge](https://github.com/arjenhiemstra/ithowifi/wiki/HomeBridge)
+- [Homey](https://github.com/arjenhiemstra/ithowifi/wiki/Homey-integration)
 
 ### Issues?
 See here how to [report issues](https://github.com/arjenhiemstra/ithowifi/wiki/Reporting-issues) via GitHub.
