@@ -2,7 +2,7 @@ Welcome to the ithowifi wiki!
 
 **To buy** visit this page https://www.nrgwatch.nl/ (Dutch) or [https://www.tindie.com](https://www.tindie.com/products/19680/) (English).
 
-This Wiki covers the installation and configuration of the add-on for both the CVE and non-CVE units, integration with home automation software and more. 
+This Wiki covers the installation and configuration of the add-on for both the CVE and non-CVE units, WPU heatpump and autotemp floor heating integration with home automation software and more. 
 
 Note: the add-on hardware and software is the result of reverse engineering and endless hours of testing and debugging. It is not endorsed or supported by Itho Daalderop. 
 
@@ -10,7 +10,7 @@ The add-on covers various [use-cases](https://github.com/arjenhiemstra/ithowifi/
 
 ### With or without CC1101 module?
 When ordering add-on, you need to decide on CC1101 or not. 
-The add-on works fine without CC1101 but if you want to link existing remotes and monitor their status, you can use the CC1101 transceiver to pair the existing remotes and read its commands and - if applicable - CO2 values (itho RFT-CO2) and Humidity/Temperature values (itho RFT-RV). 
+The add-on works fine without CC1101 but if you want to link existing remotes and monitor their status, you can use the CC1101 transceiver to pair the existing remotes and read its commands and - if applicable - CO2 values (Itho RFT-CO2) and Humidity/Temperature values (Itho RFT-RV). 
 For HRU300 devices the CC1101 module is needed to control the speed of the fan. This is due to the limited support for the I2C protocol on these devices.
 
 ## Supported devices
