@@ -19,3 +19,5 @@ The level is measured in ppm (parts per million) and is a supported feature of t
 The HRU-350 considers 500-1500ppm range good CO2 level and 1501 to 2000 as bad. It turns on ventilation if the measured and reported CO2 level is about to exceed the threshold. 
 The add-on allows one to adjust the thresholds via the "Itho Settings" menu item (read the warnings!) or control via [MQTT](https://github.com/arjenhiemstra/ithowifi/wiki/MQTT-integration)/[Web API](https://github.com/arjenhiemstra/ithowifi/wiki/Web-API) the speed / mode if you want to follow a different pattern. 
 
+#Insights into WPU Heatpump and autotemp
+The WPU heatpump is a complex device and together with the autotemp responsible for delivering hot water throughout the home. Itho does not provide detailed insights into the operation of the device and the add-on exposes the relevant data for detailed monitoring by an end-user. Examples include temperature of the boiler, flow, temperature from and to source, operating mode etc. 
