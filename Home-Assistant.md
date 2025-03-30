@@ -4,7 +4,7 @@
 The objective is to control the (non-)CVE fan within Home Assistant and show relevant sensors. 
 
 An example of the CVE unit with humidity and other sensors looks like this:  
-![Picture of configured Home Assistant entity card]<img width="466" alt="image" src="https://github.com/user-attachments/assets/199f6102-8c55-4d3d-b8d6-325da0478b57">
+<img width="466" alt="image" src="https://github.com/user-attachments/assets/199f6102-8c55-4d3d-b8d6-325da0478b57">
 
 ## Pre-requisite
 1) The "medium" setting needs to be enabled (see main setup for CVE) 
@@ -22,28 +22,17 @@ Note: MQTT brokers can run without credentials but it's recommended as a best pr
 1) Install a broker (e.g. mosquitto) [manually](https://randomnerdtutorials.com/how-to-install-mosquitto-broker-on-raspberry-pi/) or via [Home Assistant Add-ons](https://github.com/home-assistant/addons/blob/master/mosquitto/README.md). 
 MQTT broker configuration is out of scope for this project as this is covered in many tutorials already. 
 
-2) Configure MQTT in Home Assistant by adding the following to configuration.yaml
-```YAML
-# Example configuration.yaml entry which assumes MQTT_USERNAME and mysecretpassword are the credentials for the MQTT broker and created via mosquitto_passwd
+2) Configure MQTT in Home Assistant
+Go to Integrations and add MQTT and follow the wizard. 
 
-mqtt:
-  broker: "IP_ADDRESS_BROKER"
-  username: "MQTT_USERNAME"
-  password: !secret MQTT_PASSWORD
-```
-
-Create or edit secrets.yaml and add:
-```YAML
-MQTT_PASSWORD: mysecretpassword
-```
 3) Restart Home Assistant and verify there is no connection error by checking the logs (Configuration / Logs). 
 
 ## Adding device to Home Assistant
 Integrating the add-on with Home Assistant can be done via different options. 
 
 ### Option 1: Custom Integration (all devices)
-If HACS is already installed or you know how to work with custom integrations, use the Itho Wifi- Add-on integration for Home Assistant at https://github.com/jasperslits/haithowifi
-This creates automatically all commonly used sensors for CVE/Non-CVE, WPU and Autotemp and does not require any YAML files to be created or updated. This should be used together with the MQTT auto-discovery at Option 2 to actually create a Fan entity. 
+If HACS is already installed or if you know how to work with custom integrations, use the Itho Wifi- Add-on integration for Home Assistant at https://github.com/jasperslits/haithowifi
+This creates automatically create all or selected sensors for CVE/Non-CVE, WPU and Autotemp and does not require any YAML files to be created or updated. It creates the Fan entity to allow control of the CVE/Non-CVE fan. 
 
 ### Option 2: Auto-discovery (CVE only)
 With MQTT Auto-discovery turned on in the "MQTT" menu of the add-on, the add-on should show up under Configuration -> Devices as a fan.
