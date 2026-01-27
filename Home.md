@@ -2,7 +2,10 @@ Welcome to the ithowifi wiki!
 
 **To buy** visit this page https://www.nrgwatch.nl/ (Dutch) or [https://www.tindie.com](https://www.tindie.com/products/19680/) (English).
 
-This Wiki covers the installation and configuration of the add-on for both the CVE and non-CVE units, WPU heatpump and autotemp floor heating integration with home automation software and more. 
+**This Wiki** covers the installation and configuration of the add-on for both the CVE and non-CVE units, WPU heatpump and autotemp floor heating integration with home automation software and more. It is created by users for users for which I'm very grateful!
+
+There is also an **AI generated Wiki** with a crazy amount of information:
+[https://deepwiki.com/arjenhiemstra/ithowifi](https://deepwiki.com/arjenhiemstra/ithowifi)
 
 Note: the add-on hardware and software is the result of reverse engineering and endless hours of testing and debugging. It is not endorsed or supported by Itho Daalderop. 
 
