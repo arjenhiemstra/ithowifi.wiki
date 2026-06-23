@@ -264,7 +264,7 @@ This example blocks cooling. (Set "enable cooling" to 0)
 |  30   | Set total heat demand  | 0 - 100   |   0        |
 |  31   | Enable electric element| 0/1       |   0        |
 |  33   | Enable CH heating      | 0/1       |   0        |
-|  34   | Enable Cooloing        | 0/1       |   0        |
+|  34   | Enable Cooling         | 0/1       |   0        |
 |  36   | Set DHW Mode           | 0=Eco     |   0        |
 |       |                        | 1=Reserved|            |
 |       |                        | 2=Comfort |            |
