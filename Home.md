@@ -26,18 +26,18 @@ The following Itho devices are supported or have been tested by the community. U
 |CVE-S ECO (SE/SP, HE/HP)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)||
 |CVE-S OPTIMA inside<br />(with built-in CO2 sensor)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|CO2 sensor only usable when extra long <br /> headers are used on the add-on|
 |CVE-S OPTIMA package <br />(with external CO2 sensor)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|To readout the CO2 sensor the CC1101 <br />module is needed|
-|HRU ECO 150E / 150P|Heat Exchanger|[CVE](https://nrgwatch.nl/products/itho-cve-rft-wifi-add-on)|03-00013, 03-00014|
-|HRU ECO 200E / 200P|Heat Exchanger|[CVE](https://nrgwatch.nl/products/itho-cve-rft-wifi-add-on)|03-00407, 03-00408. Also sold as 'Elektrodesign EHR 140 Akor BP' <br /> and 'Heatrae Sadia Advance Plus'|
+|HRU ECO 150E / 150P|Heat Exchanger|[CVE](https://nrgwatch.nl/products/itho-cve-rft-wifi-add-on)|03-0001x|
+|HRU ECO 200E / 200P|Heat Exchanger|[CVE](https://nrgwatch.nl/products/itho-cve-rft-wifi-add-on)|03-0040x. Also sold as 'Elektrodesign EHR 140 Akor BP' <br /> and 'Heatrae Sadia Advance Plus'|
 |DemandFlow|Fan| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Readout values and change settings only  |
 |QualityFlow|Fan|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Readout values and change settings only  |
-|HRU ECO 250R / 250P|Heat Exchanger|[HRU ECO 250/300 set](https://nrgwatch.nl/products/itho-non-cve-set-voor-hru-250-hru-300)|03-00214, 03-00210|
-|HRU ECO 300R / 300P|Heat Exchanger|[HRU ECO 250/300 set](https://nrgwatch.nl/products/itho-non-cve-set-voor-hru-250-hru-300)|03-00301, 03-00302, 03-00500, 03-00501|
+|HRU ECO 250R / 250P|Heat Exchanger|[HRU ECO 250/300 set](https://nrgwatch.nl/products/itho-non-cve-set-voor-hru-250-hru-300)|03-0021x|
+|HRU ECO 300R / 300P|Heat Exchanger|[HRU ECO 250/300 set](https://nrgwatch.nl/products/itho-non-cve-set-voor-hru-250-hru-300)|03-0030x, 03-00500, 03-00501|
 |HRU ECO 300 DUO Zone|Heat Exchanger|[HRU ECO 250/300 set](https://nrgwatch.nl/products/itho-non-cve-set-voor-hru-250-hru-300)|03-00502|
 |HRU 300V / 375V / 400 R|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module) with CC1101|03-00851, 03-00853, 03-00584. RF standalone|
-|HRU ECO 350 LR / LP / HR / HP|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|03-00389, 03-00390, 03-00391, 03-00392|
-|HRU ECO LE / HE / LP / HP BAL|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|545-4260, 545-4265, 545-4270, 545-4275|
-|HRU 3 (3)|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|See [Working models](Working-models)|
-|HRU 3 (2)|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|See [Working models](Working-models)|
+|HRU ECO 350 LR / LP / HR / HP|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|03-00389, 03-0039x|
+|HRU ECO LE / HE / LP / HP BAL|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|545-426x, 545-427x|
+|HRU 3 (3)|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|545-421x to 545-425x|
+|HRU 3 (2)|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|545-41xx, 542-0005|
 |WPU 5G |Heat pump| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Readout values and change settings only|
 |AutoTemp |Floor heating distributor| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Readout values and change settings only |
 
