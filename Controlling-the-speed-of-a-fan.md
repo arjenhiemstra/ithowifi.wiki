@@ -7,7 +7,7 @@ There are two ways to influence the speed of itho fan devices. (towards the itho
 ### Limitations
 Type 1 only works if: 
 1. the itho is in medium or auto mode 
-2. if your itho model is a CVE device or HRU200.
+2. if your itho model is a CVE device or HRU ECO 200.
 
 Type 2 only works if:
 1. the specific itho device supports remotes 

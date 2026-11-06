@@ -98,7 +98,7 @@ mqtt:
 ```
 
 ### Option 3: Manual configuration (non-CVE only)
-Auto-discovery for non-CVE (E.g. Demandflow/QualityFlow/HRU-350) today does not work as there is no fan speed.
+Auto-discovery for non-CVE (E.g. Demandflow/QualityFlow/HRU ECO 350) today does not work as there is no fan speed.
 Edit configuration.yaml and add the following and adjust where needed. Comment the preset_mode_command_template if you want to control the device via an RF remotes. This is useful when you don't have the CC1101 module. This example uses a virtual remote. 
 
 The config below assumes:

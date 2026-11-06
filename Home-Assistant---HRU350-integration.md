@@ -1,7 +1,7 @@
 # Objective
 
-1) Show information on the HRU-350 in Home Assistant
-2) Be able to control the HRU-350 from Home Assistant
+1) Show information on the HRU ECO 350 in Home Assistant
+2) Be able to control the HRU ECO 350 from Home Assistant
 
 Consider using the HACS (Home Assistant Community Store) integration at http://github.com/jasperslits/haithowifi for a quick and more user-friendly set up of the sensors without YAML code. 
 

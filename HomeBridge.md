@@ -13,7 +13,7 @@ To integrate with Apple HomeKit use this [Homebridge Itho Daalderop plugin](http
 
 ### Configuration
 
-Example configuration for CVE units and HRU200 only.
+Example configuration for CVE units and HRU ECO 200 only.
 
 ```JavaScript
 {

@@ -14,7 +14,7 @@ The add-on covers various [use-cases](https://github.com/arjenhiemstra/ithowifi/
 ### With or without CC1101 module?
 When ordering add-on, you need to decide on CC1101 or not. 
 The add-on works fine without CC1101 but if you want to link existing remotes and monitor their status, you can use the CC1101 transceiver to pair the existing remotes and read its commands and - if applicable - CO2 values (Itho RFT-CO2) and Humidity/Temperature values (Itho RFT-RV). 
-For HRU300 devices the CC1101 module is needed to control the speed of the fan. This is due to the limited support for the I2C protocol on these devices.
+For HRU ECO 250 and HRU ECO 300 devices the CC1101 module is needed to control the speed of the fan. This is due to the limited support for the I2C protocol on these devices.
 
 ## Supported devices
 The following Itho devices are supported or have been tested by the community. Use this table to select the right add-on. 
@@ -26,12 +26,18 @@ The following Itho devices are supported or have been tested by the community. U
 |CVE-S ECO (SE/SP, HE/HP)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)||
 |CVE-S OPTIMA inside<br />(with built-in CO2 sensor)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|CO2 sensor only usable when extra long <br /> headers are used on the add-on|
 |CVE-S OPTIMA package <br />(with external CO2 sensor)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|To readout the CO2 sensor the CC1101 <br />module is needed|
-|HRU 200 ECO|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|Also sold as 'Elektrodesign EHR 140 Akor BP' <br /> and 'Heatrae Sadia Advance Plus'|
+|HRU ECO 150E / 150P|Heat Exchanger|[CVE](https://nrgwatch.nl/products/itho-cve-rft-wifi-add-on)|03-00013, 03-00014|
+|HRU ECO 200E / 200P|Heat Exchanger|[CVE](https://nrgwatch.nl/products/itho-cve-rft-wifi-add-on)|03-00407, 03-00408. Also sold as 'Elektrodesign EHR 140 Akor BP' <br /> and 'Heatrae Sadia Advance Plus'|
 |DemandFlow|Fan| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Readout values and change settings only  |
 |QualityFlow|Fan|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Readout values and change settings only  |
-|HRU-300 |Heat Exchanger|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) | Adapter board and CC1101 needed for full control |
-|HRU-350 |Heat Exchanger|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) | WTW  |
-|HRU ECO |Heat Exchanger| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) | WTW |
+|HRU ECO 250R / 250P|Heat Exchanger|[HRU ECO 250/300 set](https://nrgwatch.nl/products/itho-non-cve-set-voor-hru-250-hru-300)|03-00214, 03-00210|
+|HRU ECO 300R / 300P|Heat Exchanger|[HRU ECO 250/300 set](https://nrgwatch.nl/products/itho-non-cve-set-voor-hru-250-hru-300)|03-00301, 03-00302, 03-00500, 03-00501|
+|HRU ECO 300 DUO Zone|Heat Exchanger|[HRU ECO 250/300 set](https://nrgwatch.nl/products/itho-non-cve-set-voor-hru-250-hru-300)|03-00502|
+|HRU 300V / 375V / 400 R|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module) with CC1101|03-00851, 03-00853, 03-00584. RF standalone|
+|HRU ECO 350 LR / LP / HR / HP|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|03-00389, 03-00390, 03-00391, 03-00392|
+|HRU ECO LE / HE / LP / HP BAL|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|545-4260, 545-4265, 545-4270, 545-4275|
+|HRU 3 (3)|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|See [Working models](Working-models)|
+|HRU 3 (2)|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|See [Working models](Working-models)|
 |WPU 5G |Heat pump| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Readout values and change settings only|
 |AutoTemp |Floor heating distributor| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Readout values and change settings only |
 
@@ -50,7 +56,7 @@ The add-on hardware and installation steps differs per unit type.
 This applies to the Itho Daalderop CVE-S and related units. 
 
 * [Addon for non-CVE](https://github.com/arjenhiemstra/ithowifi/wiki/Non-CVE-units-support)  
-This applies to DemandFlow, QualityFlow and HRU-350 and supported WTW units. 
+This applies to DemandFlow, QualityFlow and HRU ECO 350 and supported WTW units. 
 
 * [Addon for WPU Heat Pump](https://github.com/arjenhiemstra/ithowifi/wiki/Itho-WPU-Heat-pump-support)  
 This uses the non-CVE add-on but applies to Itho Daalderop WPU Heat Pump like 5G.
