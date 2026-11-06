@@ -38,8 +38,9 @@ The following Itho devices are supported or have been tested by the community. U
 |HRU ECO LE / HE / LP / HP BAL|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|545-426x, 545-427x|
 |HRU 3 (3)|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|545-421x to 545-425x|
 |HRU 3 (2)|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|545-41xx, 542-0005|
-|WPU 5G |Heat pump| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Works over I2C, no RF module needed. RF module optional, to control Spider thermostats|
-|AutoTemp |Floor heating distributor| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Works over I2C, no RF module needed. RF module optional, to control Spider thermostats|
+|WPU 4G |Heat pump| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Works over I2C, no RF module needed. RF module optional, to control Spider thermostats (from firmware 3.3.0)|
+|WPU 5G |Heat pump| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Works over I2C, no RF module needed. RF module optional, to control Spider thermostats (from firmware 3.3.0)|
+|AutoTemp |Floor heating distributor| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Works over I2C, no RF module needed. RF module optional, to control Spider thermostats (from firmware 3.3.0)|
 
 For HRU models, a CC1101 RF module can emulate an RFT CO2 remote, which controls the HRU stepless in 0.5% increments.
 
