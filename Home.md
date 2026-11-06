@@ -29,7 +29,7 @@ The following Itho devices are supported or have been tested by the community. U
 |HRU ECO 150E / 150P|Heat Exchanger|[CVE](https://nrgwatch.nl/products/itho-cve-rft-wifi-add-on)|03-0001x|
 |HRU ECO 200E / 200P|Heat Exchanger|[CVE](https://nrgwatch.nl/products/itho-cve-rft-wifi-add-on)|03-0040x. Also sold as 'Elektrodesign EHR 140 Akor BP' <br /> and 'Heatrae Sadia Advance Plus'|
 |DemandFlow|Fan| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Control and read-out over I2C, no RF module needed  |
-|QualityFlow|Fan|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Readout values and change settings only  |
+|QualityFlow|Fan|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Same product as DemandFlow: QualityFlow is the combination with an HRU, DemandFlow with a CVE. Control and read-out over I2C, no RF module needed|
 |HRU ECO 250R / 250P|Heat Exchanger|[HRU ECO 250/300 set](https://nrgwatch.nl/products/itho-non-cve-set-voor-hru-250-hru-300)|03-0021x|
 |HRU ECO 300R / 300P|Heat Exchanger|[HRU ECO 250/300 set](https://nrgwatch.nl/products/itho-non-cve-set-voor-hru-250-hru-300)|03-0030x, 03-00500, 03-00501|
 |HRU ECO 300 DUO Zone|Heat Exchanger|[HRU ECO 250/300 set](https://nrgwatch.nl/products/itho-non-cve-set-voor-hru-250-hru-300)|03-00502|
@@ -38,8 +38,10 @@ The following Itho devices are supported or have been tested by the community. U
 |HRU ECO LE / HE / LP / HP BAL|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|545-426x, 545-427x|
 |HRU 3 (3)|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|545-421x to 545-425x|
 |HRU 3 (2)|Heat Exchanger|[non-CVE](https://nrgwatch.nl/products/itho-non-cve-wifi-module)|545-41xx, 542-0005|
-|WPU 5G |Heat pump| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Readout values and change settings only|
-|AutoTemp |Floor heating distributor| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Readout values and change settings only |
+|WPU 5G |Heat pump| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Works over I2C, no RF module needed. RF module optional, to control Spider thermostats|
+|AutoTemp |Floor heating distributor| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)|Works over I2C, no RF module needed. RF module optional, to control Spider thermostats|
+
+For HRU models, a CC1101 RF module can emulate an RFT CO2 remote, which controls the HRU stepless in 0.5% increments.
 
 ## Non working devices
 The main print below is from a CVE ECO 2E article number 545-5020 version 110-0010-002 and doesn't have the 2x4 pins connector so the CVE addon won't work.
