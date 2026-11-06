@@ -28,7 +28,7 @@ The following Itho devices are supported or have been tested by the community. U
 |CVE-S OPTIMA package <br />(with external CO2 sensor)|Fan|[CVE](https://www.nrgwatch.nl/product/itho-cve-rft-wifi-add-on/)|To readout the CO2 sensor the CC1101 <br />module is needed|
 |HRU ECO 150E / 150P|Heat Exchanger|[CVE](https://nrgwatch.nl/products/itho-cve-rft-wifi-add-on)|03-0001x|
 |HRU ECO 200E / 200P|Heat Exchanger|[CVE](https://nrgwatch.nl/products/itho-cve-rft-wifi-add-on)|03-0040x. Also sold as 'Elektrodesign EHR 140 Akor BP' <br /> and 'Heatrae Sadia Advance Plus'|
-|DemandFlow|Fan| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Readout values and change settings only  |
+|DemandFlow|Fan| [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Control and read-out over I2C, no RF module needed  |
 |QualityFlow|Fan|  [non-CVE](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/) |Readout values and change settings only  |
 |HRU ECO 250R / 250P|Heat Exchanger|[HRU ECO 250/300 set](https://nrgwatch.nl/products/itho-non-cve-set-voor-hru-250-hru-300)|03-0021x|
 |HRU ECO 300R / 300P|Heat Exchanger|[HRU ECO 250/300 set](https://nrgwatch.nl/products/itho-non-cve-set-voor-hru-250-hru-300)|03-0030x, 03-00500, 03-00501|
