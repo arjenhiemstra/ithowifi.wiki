@@ -38,7 +38,7 @@ Note: Static energy discharge can damage electronic components. To prevent stati
 3. Connect a cat-5e or better (short) ethernet cable to the COM / Service port
 4. Connect the add-on to this port
 5. Lights next to the RJ45 connector on the add-on should light up.  
-_Note_: The USB connector is **NOT** needed for power, only for serial monitoring or low level programming.
+_Note_: The add-on is powered through the network cable by the Itho unit, so the USB connector is normally not needed; it is there for serial monitoring and low level programming. Exception: some revisions of the HRU ECO 300 cannot supply enough power, which shows as unstable communication with the HRU. In that case connect a USB power supply to the add-on.
 6. Continue with the wifi setup.
 
 
