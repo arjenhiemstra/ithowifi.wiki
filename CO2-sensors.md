@@ -2,7 +2,7 @@
 
 ## Itho RTF CO<sub>2</sub>  sensor 
 Integrates directly with the Itho unit and controls the unit:  
-https://www.ventilatieland.nl/artikel/25035/itho-daalderop-rft-co2-sensor-opbouw-met-bediening-230-volt-04-00045.html
+https://www.ventilatieland.nl/nl_NL/p/itho-daalderop-rft-co2-sensor-opbouw-met-bediening-230-volt-04-00045/8661/
 
 For pairing this external sensor to the Itho unit see the manual https://ithodaalderop.compano.com/Data/Environments/000001/Attachment/Bijlage/A04_Ventilatie/A04_80_Accessoires/A04_80_04_RF%20sensoren/A04_80_04_01_RF%20sensoren/B01_05_MAN/01-01354-011%20%20Handleiding%20RFT%20CO2-sensor%20incl.%20bediening%20230V.pdf
 

@@ -8,7 +8,7 @@ An example of the non-CVE unit with CO2 sensors looks like this:
 
 ## Pre-requisite
 Note: the documentation here refers to the configuration via the UX. Home Assistant configuration can be maintained via YAML too.
-1) The "medium" setting needs to be enabled (see main setup for CVE) 
+1) For PWM2I2C speed control (CVE and HRU ECO 200) the Itho must be in medium or auto mode, see [Controlling the speed of a fan](https://github.com/arjenhiemstra/ithowifi/wiki/Controlling-the-speed-of-a-fan). Remote commands do not need this 
 2) MQTT broker must be running and reachable by the add-on
 3) MQTT must be configured in Home Assistant's Integration page
 4) MQTT must be activated in "MQTT" page on the add-on Web interface
@@ -30,15 +30,16 @@ Go to Integrations and add MQTT and follow the wizard.
 ## Adding device to Home Assistant
 Integrating the add-on with Home Assistant can be done via different options. 
 
-### Option 1: Custom Integration (all devices)
-If HACS is already installed or if you know how to work with custom integrations, use the Itho Wifi- Add-on integration for Home Assistant at https://github.com/jasperslits/haithowifi
-This creates automatically create all or selected sensors for CVE/Non-CVE, WPU and Autotemp and does not require any YAML files to be created or updated. It creates the Fan entity to allow control of the CVE/Non-CVE fan. 
+### Option 1: Custom integrations (all devices, recommended)
+Two integrations exist, both installable via HACS:
 
-### Option 2: Auto-discovery (CVE only)
-With MQTT Auto-discovery turned on in the "MQTT" menu of the add-on, the add-on should show up under Configuration -> Devices as a fan.
-Search for "Itho" and you should see 1 device. 
-After clicking on it, you should see the fan registered as entity. 
-Under "Device info" click on "MQTT Info" to see the received MQTT messages. 
+* [NRG Itho WiFi add-on integration](https://github.com/arjenhiemstra/ithowifi-ha-integration): uses the REST API, finds the add-on automatically, no MQTT needed. Fan entity, sensors, per-remote sensors (for example an RFT CO2), Itho Spider thermostats as climate entities and a firmware update entity.
+* [Itho Wifi add-on integration by jasperslits](https://github.com/jasperslits/haithowifi): uses the MQTT API, creates all or selected sensors for CVE/non-CVE, WPU and AutoTemp and a fan entity.
+
+Neither needs YAML.
+
+### Option 2: MQTT auto-discovery (all devices)
+With "Home Assistant MQTT Discovery" turned on in the "MQTT" menu of the add-on, the add-on publishes a device based discovery message: the fan (CVE and non-CVE), the status values, the remotes and the firmware update entity. On the HA discovery page of the add-on you choose which entities are published. The device shows up under Settings -> Devices as "Itho"; under "Device info" click on "MQTT Info" to see the received MQTT messages. 
 
 ### Option 3: Manual configuration (CVE only)
 To manually add the fan, edit configuration.yaml and restart Home Assistant when done. 
@@ -98,8 +99,7 @@ mqtt:
 ```
 
 ### Option 3: Manual configuration (non-CVE only)
-Auto-discovery for non-CVE (E.g. Demandflow/QualityFlow/HRU ECO 350) today does not work as there is no fan speed.
-Edit configuration.yaml and add the following and adjust where needed. Comment the preset_mode_command_template if you want to control the device via an RF remotes. This is useful when you don't have the CC1101 module. This example uses a virtual remote. 
+Only needed if you do not want to use discovery or an integration. Edit configuration.yaml and add the following and adjust where needed. Comment the preset_mode_command_template if you want to control the device via an RF remotes. This is useful when you don't have the CC1101 module. This example uses a virtual remote. 
 
 The config below assumes:
 * Normalize keys is Off in the module’s System settings page
@@ -298,37 +298,7 @@ action:
 mode: single
 ```
 
-### 2. TODO: Why is this needed?
-
-```yaml
-- alias: "Set fan slider Itho F"
-  trigger:
-    platform: mqtt
-    topic: 'itho/state'
-  action:
-    service: input_number.set_value
-    data:
-      entity_id: input_number.itho_fan_nr
-      value: "{{ trigger.payload }}"
-- alias: "Fan slider itho<description> moved"
-  trigger:
-    platform: state
-    entity_id: input_number.itho_fan_nr
-  condition:
-    condition: template
-    value_template: "{{ states('sensor.itho_status_<unit2>_fan') | int != states('input_number.itho_0b08_fan') | int }}"
-  action:
-    service: mqtt.publish
-    data:
-      topic: 'itho/cmd'
-      retain: true
-      payload: "{{ states('input_number.itho_fan') | int }}"
-```
-
-When showering (rising humidity) increase fan speed 
-
-
-*** 
+### 2. Three button interface
 To create a 3 button interface (scripts.yml) 
 ```yaml
 #-----Mechanical ventilation presets

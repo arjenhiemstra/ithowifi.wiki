@@ -15,9 +15,11 @@ To control the unit via MQTT, the following key & values can be used in the JSON
 |----------|:-------------:|:------|
 | username | max 20 chars long | Username as configured under "System settings" add-on menu|
 | password | max 20 chars long | Password as configured under "System settings" add-on menu |
-| speed |  0-254 | Speed range|
+| speed |  0-255 | Speed range|
 | timer |    0-65535   |   only effective with "command" or "speed" key/param present, could overrule timer value of timer1, timer2, timer3. Highest speed setting on the queue will be active for the duration of the timer.|
-| vremote | low, medium, high, timer1, timer2, timer3, join, leave |   Comments to follow |
+| vremote (or vremotecmd) | away, low, medium, high, timer1, timer2, timer3, join, leave, auto, autonight, cook30, cook60 | Sends a virtual remote command, see the [Web API](https://github.com/arjenhiemstra/ithowifi/wiki/Web-API). Select the remote with vremoteindex or vremotename |
+| rfremotecmd | same commands | Sends the command with an RF remote (CC1101 module), select with rfremoteindex |
+| rfsetpoint | 5-30 | Setpoint of an Itho Spider thermostat, select with rfremoteindex |
 | clearqueue | true |   Clear all timers on the queue, scheduled to run after all other commands have been processed. Speed will fallback to last value before items got enqueued |
 | command | low, medium, high, timer1, timer2, timer3, clearqueue | Resulting speed/timer settings are configurable. Value without timer sets the base/fallback speed of the fan. Timers will be queued on highest speed setting first for the duration of the timer. |
 
@@ -26,7 +28,8 @@ To control the unit via MQTT, the following key & values can be used in the JSON
 
 | Key   |      Value      |  Description |
 |----------|:-------------:|:------|
-| vremote | low, medium, high, timer1, timer2, timer3, join, leave |   Sends the command to the device |
+| vremote (or vremotecmd) | away, low, medium, high, timer1, timer2, timer3, join, leave, auto, autonight, cook30, cook60 | Sends a virtual remote command, select the remote with vremoteindex or vremotename |
+| rfremotecmd | same commands | Sends the command with an RF remote (CC1101 module), select with rfremoteindex |
 | clearqueue | true |   Clear all timers on the queue, scheduled to run after all other commands have been processed. Speed will fallback to last value before items got enqueued |
 | outside_temp | temperature in degrees | WPU only. Sets outside temperature when no sensor is present. Refer to the WPU page for more information.
 
@@ -97,44 +100,36 @@ This shows the last issued command and its source.
 
 ### itho/ithostatus (Read Itho status)
 
-This topic returns a dictionary object with key and value pair for each entries shown on the Itho status page. 
+This topic returns a dictionary object with a key and value pair for each entry shown on the Itho status page. The keys depend on the Itho device; with "Normalize keys" on (System settings) they are lowercase without spaces.
 
-Example:
+Example (HRU ECO 350, shortened):
 ```Javascript
 {
-    "temp": 0,
-    "hum": 0,
-    "ppmw": 0,
-    "ReqFanspeed": 6552.6,
-    "Balance": 0,
-    "supply_fan_requested": 2205,
-    "supply_fan_actual": 2219,
-    "exhaust_fan_requested": 1472,
-    "exhaust_fan_actual": 1474,
-    "supplyTemp": 17.39,
-    "exhaustTemp": 14.05,
-    "status": 0,
-    "RoomTemp": 17.39,
-    "OutdoorTemp": 14.05,
-    "Valve_position": 0,
-    "Bypass_position": 0,
-    "Summercounter": 0,
-    "Summerday": 0,
-    "FrostTimer": 0,
-    "BoilTimer": 177,
-    "StartCounter": 120,
-    "CurPosition": 0,
-    "VKKswitch": 0,
-    "GroundHeatExchangerSwitch": 0,
-    "AirCounter": 2552,
-    "Global_fault_code": 0,
-    "Actual_Mode": 2,
-    "pir_fan_speed_level": 65535,
-    "Highest_received_CO2_value": 704,
-    "Highest_received_RH_value": 239,
-    "Air_Quality": 100,
-    "Remaining_override_timer": 0,
-    "Fallback_speed_timer": 1714,
-    "Exhaust_Constant_Ca0": 2
+    "Requested fanspeed (%)": 0.5,
+    "Balance (%)": 0,
+    "Supply fan (RPM)": 2205,
+    "Supply fan actual (RPM)": 2219,
+    "Exhaust fan (RPM)": 1472,
+    "Exhaust fan actual (RPM)": 1474,
+    "Supply temp (°C)": 17.39,
+    "Exhaust temp (°C)": 14.05,
+    "Status": 0,
+    "Room temp (°C)": 17.39,
+    "Outdoor temp (°C)": 14.05,
+    "Bypass position": 0,
+    "Global fault code": 0,
+    "Actual Mode": 2,
+    "Highest received CO2 value (Ppm)": 704,
+    "Highest received RH value (%RH)": 239,
+    "Air Quality (%)": 100
 }
 ```
+
+### itho/deviceinfo
+Detected Itho device type, firmware versions and add-on information.
+
+### itho/state and itho/lwt
+`state` carries the current PWM2I2C speed (0-255, CVE and HRU ECO 200 only); `lwt` is `online` or `offline`.
+
+### Home Assistant discovery
+With "Home Assistant MQTT Discovery" on, the add-on publishes a device based discovery message for all supported devices (CVE, non-CVE, WPU, AutoTemp), the remotes and the firmware update entity. Select the entities on the HA discovery page.

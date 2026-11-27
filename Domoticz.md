@@ -1,7 +1,7 @@
 # Integration with Domoticz
 
 ## Pre-requisite
-* The CVE/non-CVE unit must be in "standard" or "medium" mode before your Domoticz server can control the add-on
+* For speed (dimmer) control the CVE unit must be in "medium" or "auto" mode; this only applies to CVE units and the HRU ECO 200
 * An MQTT broker (e.g. Mosquitto) the running and available for the add-on to connect to
 * Domoticz connected to the MQTT broker
 * Domoticz MQTT must be enabled in the add-on web interface under "MQTT". 
@@ -13,7 +13,7 @@ If Domoticz MQTT support is on the command topic is domoticz/out; in this case c
 ## Integration steps
 - Add a virtual (MQTT) sensor  via the hardware setup in Domoticz you need to note the IDX for both 
 > - fan speed --> switch --> dimmer  (in mqtt: itho/state) 
-> - temperature / humidity  (in MQTT: itho/sensor)  only applicable if the sensor is enabled 
+> - temperature / humidity, filled from the Itho status values, only applicable if the unit has a sensor 
 - Go to the add-on webpage 
 - Select on the left menu "mqtt" 
 - Enable Domoticz option 
@@ -23,7 +23,7 @@ If Domoticz MQTT support is on the command topic is domoticz/out; in this case c
 
 ***
 FYI You can use Node-red to transform data from the Itho-add on to Domoticz 
-Listen to "itho/sensor" (MQTT in) outputs <br>
+Listen to "itho/ithostatus" (MQTT in); the temperature and humidity keys depend on the unit, for example <br>
 ```javascript
 {"temp":24.9,"hum":43.0}
 ```

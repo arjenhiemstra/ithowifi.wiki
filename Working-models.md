@@ -8,7 +8,7 @@ This page covers the Itho Daalderop units supported by non-CVE and CVE add-ons.
 -   HRU ECO 150E / 150P
 -   HRU ECO 200E / 200P (also sold as 'Elektrodesign EHR 140 Akor BP' and 'Heatrae Sadia Advance Plus')
 
-Older CVE (before 2010?) Itho models do not have the needed interface (2x4 pinheader) but a single strip if pins. These models are not compatible.
+Older CVE (before 2010?) Itho models do not have the needed interface (2x4 pinheader) but a single strip of pins. The CVE add-on does not fit on these. From firmware 3.3.0 they can be controlled over RF with the non-CVE add-on with CC1101 module in RF standalone mode and a remote of type "RF (old protocol)" (send only, no status). See [Devices without the 2x4 pin header](https://github.com/arjenhiemstra/ithowifi/wiki#devices-without-the-2x4-pin-header).
 
 ###  NON-CVE Models confirmed to work:
 -   HRU ECO 350 LR / LP / HR / HP

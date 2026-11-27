@@ -1,7 +1,7 @@
 ## Pre-requisites
 * Node-RED is installed and configured
 * MQTT broker (e.g. Mosquitto) is installed
-* The CVE unit must be in "standard" or "medium" setting as per Itho design.  
+* For speed control the CVE unit must be in "medium" or "auto" setting as per Itho design (remote commands do not need this).  
 
 ## Steps
 
@@ -9,7 +9,7 @@ Import the Node-RED flow
 
 You can also use "itho/#" where # is the wildcard for MQTT traffic so it captures all topics defined under "MQTT" in the add-on webpage, e.g. itho/ithostatus, itho/remotesinfo. 
 
-You get 2 nodes with flow down below that each listen to "state" and "sensor" 
+You get 2 nodes with flow down below that each listen to "ithostatus" and "state" 
 
 
 ```javascript 
@@ -25,8 +25,8 @@ You get 2 nodes with flow down below that each listen to "state" and "sensor"
         "id": "41bbb41dd8645b46",
         "type": "mqtt in",
         "z": "26a4fac610847e53",
-        "name": "sensor-output",
-        "topic": "Itho/sensor",
+        "name": "status-output",
+        "topic": "itho/ithostatus",
         "qos": "2",
         "datatype": "auto",
         "broker": "ff2de987.5f8a68",
@@ -45,7 +45,7 @@ You get 2 nodes with flow down below that each listen to "state" and "sensor"
         "id": "81c664d72f0c4396",
         "type": "debug",
         "z": "26a4fac610847e53",
-        "name": "debug-sensor-output",
+        "name": "debug-status-output",
         "active": false,
         "tosidebar": true,
         "console": false,
@@ -62,7 +62,7 @@ You get 2 nodes with flow down below that each listen to "state" and "sensor"
         "type": "mqtt in",
         "z": "26a4fac610847e53",
         "name": "state-output",
-        "topic": "Itho/state",
+        "topic": "itho/state",
         "qos": "2",
         "datatype": "auto",
         "broker": "ff2de987.5f8a68",

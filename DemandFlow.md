@@ -6,7 +6,7 @@ The DemandFlow sets per default the minimum flow of the bedrooms to 0. Increasin
 
 # Setup virtual remotes on a DemandFlow unit.
 ## Requirements
-An installed and configured Non-CVE on the DemandFlow unit.
+An installed and configured Non-CVE on the DemandFlow unit. The DemandFlow and QualityFlow are controlled over I2C only; an RF module is not needed.
 
 ## A step-by-step guide to link virtual remotes to independent rooms from the DemandFlow.
 

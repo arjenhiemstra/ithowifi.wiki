@@ -1,8 +1,9 @@
 ## Requirements
-1) A supported Itho heat pump, e.g. WPU 5G 5.5kW, WPU 4G.  
-Other versions / prior generations may work but have not been tested yet. 
-2) Non-CVE add-on obtained from [NRG Watch](https://www.nrgwatch.nl/product/itho-non-cve-wifi-module/)
-3) In case of problems, check for a newer version of the add-on firmware, e.g. by using the [[Web-Interface]]
+1) A supported Itho heat pump: WPU 4G or WPU 5G (all sizes), and from firmware 3.3.0 the Itho Air to Water heat pump.  
+The WPU 6G is not supported: it uses a different service interface. 
+2) Non-CVE add-on obtained from [NRG Watch](https://www.nrgwatch.nl/products/itho-non-cve-wifi-module)
+3) In case of problems, check for a newer version of the add-on firmware on the Update page of the [[Web-Interface]]
+4) Optional: with the CC1101 RF module the add-on reads and sets Itho Spider RF thermostats (from firmware 3.3.0). For Spiders on an AutoTemp the add-on can bind as gateway so a setpoint set from the add-on also shows on the Spider display. See the RF chapter of the [manual](https://www.nrgwatch.nl/en/pages/manual)
 
 ### Installation
 1) Connect the non-CVE add-on via a straight UTP cable (e.g. CAT5E/CAT6) to the black service socket on the heat-pump.  
@@ -24,9 +25,7 @@ _Note: Must be enabled separately (see below)_
 5) Experimental features (see below)
 
 ### Unsupported
-For now: 
-1) Control of temperature and heating preference   
-Using manual control (see below) it is possible to block and enable heating/cooling/DHW at will.
+1) Control of temperature and heating preference over I2C. Using manual control (see below) it is possible to block and enable heating/cooling/DHW at will. The room setpoint can be set on an Itho Spider RF thermostat with the RF module (see Requirements).
 2) Anything related to fan speed on the add-on web page. 
 
 ## WPU Counters
@@ -56,7 +55,7 @@ Example config for sensors measuring pressure, temperature in boiler, room, CV s
 It is possible to calculate via Home Assistant the daily kWh usage.   
 The WPU Power Used sensor can be used with the Energy dashboard too. Adjust sensors to meet your own requirements. 
 
-The below works with the current 2.3.5 version
+Both [Home Assistant integrations](https://github.com/arjenhiemstra/ithowifi/wiki/Home-Assistant) and the MQTT discovery create these sensors automatically; the YAML below is for manual configuration.
 
 ```YAML
 mqtt:

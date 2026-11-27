@@ -1,4 +1,6 @@
-This page covers the integration via MQTT to Homey
+There is an official [Homey app](https://homey.app/en-nl/app/nl.monkeysoft.nrgwatch/Itho-Daalderop/) that talks to the add-on over the REST API; that is the easiest route.
+
+This page covers the alternative: integration via MQTT with the MQTT Hub app.
 
 ## Installation
 1. Install homey app for MQTT client and MQTT Hub

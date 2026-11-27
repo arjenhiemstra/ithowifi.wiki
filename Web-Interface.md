@@ -1,41 +1,58 @@
-This page covers the web interface which is reachable on http://192.168.4.1 in Access Point mode or http://nrg-itho-$deviceID.local, e.g. http://nrg-itho-df7d.local/ . The device id is unique to each device. 
+This page covers the web interface which is reachable on http://192.168.4.1 in Access Point mode or http://nrg-itho-$deviceID.local, e.g. http://nrg-itho-df7d.local/ . The device id is unique to each device.
 
 ## Key configuration steps
-For the initial configuration of the device, see [[First-setup#wifi-setup]]
+For the initial configuration of the device, see [[First-setup#wifi-setup]]. From firmware 3.0 the Setup Wizard does this for you.
 
 ## Web interface sections
+Some entries only appear when the matching function is enabled.
 
-* Wifi setup.  
-Specify the Wifi Access point the add-on needs to connect to.  
-And configure either static IP-address or have it assigned via DHCP (preferred).
+* WiFi setup
+Specify the wifi network the add-on needs to connect to, static IP or DHCP (preferred), hostname and the access point timeout.
 
-* System settings  
-Configuration of generic system (security) settings
+* System settings
+Generic system settings: security (web, API and file editor authentication), API options, virtual remote defaults, speed presets, the I2C functions and update settings.
 
-* Itho settings  
-Low level control of the unit. Be careful!
+* RF settings
+Enable the CC1101 RF module, RF standalone mode, the RF status request and the RF CO2 control options.
 
-* Itho status  
-View runtime parameters like fan speed. 
+* Syslog
+System log and RF log, old RF protocol capture.
 
-* RF Remotes  
-Only appears if a CC1101 RF receiver is installed.  
+* Itho settings
+Low level settings of the Itho unit. Be careful!
 
-* MQTT  
-Configure the MQTT broker the add-on needs to connect to. 
+* Itho status
+View runtime parameters like fan speed, temperatures and counters.
 
-* API  
-Documentation on the API. 
+* RF
+Pair and manage RF remotes, Spider thermostats and other RF devices (only with the RF module enabled).
 
-* Help  
-Link to the Github page.
+* RF status
+Measurement data received over RF (only with the RF module enabled).
 
-* Update  
-Update of firmware by uploading the binary package. The system checks for new versions using github.com
-If your device is on a dedicated IoT Wifi network without internet access, download the firmware from https://github.com/arjenhiemstra/ithowifi and upload it manually
+* Virtual remotes
+Configure the virtual remotes the add-on emulates over I2C (not in RF standalone mode).
 
-* Reset   
+* MQTT
+Configure the MQTT broker, base topic, Home Assistant discovery and Domoticz settings.
+
+* HA discovery
+Choose which entities the Home Assistant MQTT discovery publishes (only with discovery enabled).
+
+* API
+Documentation on the API, with the interactive REST API explorer.
+
+* Help
+Link to the GitHub page.
+
+* Update
+Firmware update: the page lists the releases on GitHub and installs the chosen one. A `.bin` file can also be uploaded manually, for example when the add-on is on a network without internet access. The automatic update check can be switched off in System settings.
+
+* Reset
 Restart the device or restore settings.
 
-* Debug.  
-Debug information
+* Debug
+Debug information, coredump download after a crash, I2C and RF test commands.
+
+* I2C
+I2C bus debugging (only when enabled on the Debug page).

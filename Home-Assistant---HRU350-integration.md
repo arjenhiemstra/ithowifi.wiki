@@ -3,7 +3,7 @@
 1) Show information on the HRU ECO 350 in Home Assistant
 2) Be able to control the HRU ECO 350 from Home Assistant
 
-Consider using the HACS (Home Assistant Community Store) integration at http://github.com/jasperslits/haithowifi for a quick and more user-friendly set up of the sensors without YAML code. 
+Consider one of the integrations first: the [REST API integration](https://github.com/arjenhiemstra/ithowifi-ha-integration) or the [MQTT integration by jasperslits](https://github.com/jasperslits/haithowifi), both via HACS, give the same sensors and fan without YAML code. The YAML below is for people who prefer manual configuration. 
 
 ## Addon configuration
 ### MQTT set up
@@ -11,7 +11,7 @@ The below configuration assumes that the MQTT parameters for the add-on have the
 Change itho/state to ithohru/state and repeat this for all other entries. 
 
 ### Configure the virtual remote
-Configure the virtual remote (requires 2.4.0+ firmware) to match the one you have. 
+Configure the virtual remote on the Virtual remotes page to match the one you have and join it to the HRU. 
 
 ## Home Assistant
 

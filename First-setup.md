@@ -2,7 +2,7 @@
 
 ## Pre-requisites
 
-- Have a stable Wi-Fi connection where the CVE / non-CVE device is placed.
+- Have a stable wifi connection where the CVE / non-CVE device is placed.
 - Screwdriver flat (CVE only)
 - Cat5e or better ethernet cable (non-CVE only)  
 Do **NOT** connect a UTP cable from the WPU unit to your laptop! 
@@ -26,7 +26,7 @@ Note: static energy discharge can damage electronic components. To prevent stati
 7. Reconnect the main power connector to the main pcb.
 8. You can now test the installation by reconnecting the power plug to the wall outlet. The LEDs on the add-on should light up. 
 9. If this is the case, disconnect the main power connector again and place the removed covers back, then reconnect the main power connector.
-10. Plug the fan's power plug into the wall outlet and continue with the [wifi-setup](#wifi-setup).
+10. Plug the fan's power plug into the wall outlet and continue with the [wifi setup](#wifi-setup).
 
 
 # Hardware installation Non-CVE
@@ -42,15 +42,18 @@ _Note_: The add-on is powered through the network cable by the Itho unit, so the
 6. Continue with the wifi setup.
 
 
-# WiFi setup
+# Wifi setup
 
-1. If no known wifi network is found, the add-on will start an access point. After 15 minutes in this mode the add-on will restart en try to find a network again.
-2. Wifi access point mode is indicated by the wifi led which blinks once every second when in this mode.
-3. The built-in web server can be reached, by connecting to the add-on access point. This can be done via PC, tablet or mobile. The network name (SSID) starts with nrg-itho- followed by 4 numbers/letters. The password for the network is: **password**
-4. After connecting to the access point, use a browser to go to: 
+1. If no known wifi network is found, the add-on starts an access point. The access point stays active until the add-on is connected to your network; after that it switches off after the configured time (15 minutes by default, see the WiFi setup page).
+2. Access point mode is indicated by the wifi led which blinks once every second.
+3. Connect a PC, tablet or phone to the access point. The network name (SSID) starts with nrg-itho- followed by 4 numbers/letters. The password for the network is: **password**
+4. After connecting to the access point, use a browser to go to:
   http://nrg-itho-A1B2.local (replacing A1B2 with the 4 digits/letters of the SSID);
-  In the event that this does not work, browse to http://192.168.4.1
-5. On the web page you can further configure the add-on. Enter the network details of your own Wi-Fi network and then save these settings.
-6. Next, on the MQTT page, you can set and save the details of the MQTT environment if you wish (this does not require a reboot, yet)
-7. For modules delivered with the CC1101 RF module, it is also possible to activate RF support (if an RF module is present) under menu 'system settings' (or 'itho settings for firmware version < 2.3').
-8. Restart the add-on under menu 'reset'. After about 20 seconds the add-on will be connected to your own WiFi network and accessible again though http://nrg-itho-A1B2.local.
+  In the event that this does not work (for example on Android), browse to http://192.168.4.1
+5. From firmware 3.0 a **Setup Wizard** starts automatically and guides you through the configuration:
+   * Wifi: enter the name (SSID) and password of your own wifi network, optionally a custom hostname. Click Connect and note the IP address that is shown.
+   * Device: the wizard detects which Itho device is connected (for example CVE-Silent, HRU 350, DemandFlow) and applies the most common default settings. For devices without an I2C connection (for example the HRU 400) it offers RF standalone mode.
+   * Optional steps for MQTT and remotes.
+6. Reconnect your phone or computer to your own wifi network and open the IP address from the wizard, or http://nrg-itho-A1B2.local. All settings can be changed later in the web interface; the wizard does not need to be run again.
+
+The [manual](https://www.nrgwatch.nl/en/pages/manual) describes every wizard step with screenshots.

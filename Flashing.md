@@ -1,4 +1,9 @@
-When flashing is required, e.g. due to a brick or when flashing different firmware, the following steps can be achieved to reinstalled the official firmware.
+Normally you do not need a USB cable to (re)install firmware:
+
+* Working add-on: use the **Update** page in the web interface. It lists the releases on GitHub and installs the chosen one, or accepts a manually uploaded `.bin` file.
+* Add-on that no longer boots: start the failsafe/emergency firmware (see "Resetting the module" in the [manual](https://www.nrgwatch.nl/en/pages/manual)). It opens an access point with a page at http://192.168.4.1/update where a `.bin` file can be uploaded.
+
+Only when both fail, e.g. after a bad flash, the following steps reinstall the official firmware over USB.
 
 The application and bootloader are not packed into a single binary, and thus need to be downloaded separately.
 

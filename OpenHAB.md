@@ -1,3 +1,3 @@
-User Supersjellie made a great OpenHAD implementatie that can be found on his Github here:
+User Supersjellie made a great OpenHAB implementation that can be found on GitHub here:
 https://github.com/Supersjellie/openhab-itho-fan
 
