@@ -57,9 +57,10 @@ The main print below is from a CVE ECO 2E article number 545-5020 version 110-00
 
 From firmware 3.3.0 these older units can be controlled over RF instead, provided the Itho itself has an RF module (the small separate board for the RFT remote): use the **non-CVE add-on with the CC1101 RF module** in RF standalone mode, powered through its USB connector, with a remote of type "RF (old protocol)" on the RF page. This sends low, medium, high, the timers, join and leave, just like the original remote. These units send nothing back, so the add-on shows no status for them.
 
-<img src="https://user-images.githubusercontent.com/59142034/154858780-b83e54ac-863a-4370-8a33-5181f959c3c0.jpg" alt="Main Print 1" width="350" height="500">
-<img src="https://user-images.githubusercontent.com/59142034/154858785-08e90b36-b8ce-4c72-8bf4-f939704f546b.jpg" alt="Main Print 2" width="350" height="500"><br>
-The backside of the RF print.<br>
+Main board with 9 pins in a row; the small board mounted on it is the RF module, so this unit can be controlled over RF.<br>
+<img src="https://user-images.githubusercontent.com/59142034/154858780-b83e54ac-863a-4370-8a33-5181f959c3c0.jpg" alt="Main board with 9 pins in a row and RF module" width="350" height="500">
+<img src="https://user-images.githubusercontent.com/59142034/154858785-08e90b36-b8ce-4c72-8bf4-f939704f546b.jpg" alt="Main board, second view" width="350" height="500"><br>
+The backside of the RF module.<br>
 <img src="https://user-images.githubusercontent.com/59142034/154858786-3b5fde61-0b63-4479-bf10-be6bb084c763.jpg" alt="Main Print 3" width="350" height="500">
 
 ## Installation
