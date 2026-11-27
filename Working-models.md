@@ -1,4 +1,4 @@
-This page covers the Itho Daalderop units supported by non-CVE and CVE add-ons. 
+This page covers the Itho Daalderop and Orcon units supported by non-CVE and CVE add-ons. 
 
 ###  CVE Models confirmed to work:
 -   CVE ECO 2 (this unit is also sold by the brand 'Heatrae Sadia' in the uk)
@@ -20,6 +20,13 @@ Older CVE (before 2010?) Itho models do not have the needed interface (2x4 pinhe
 -   QualityFlow
 -   HeatPump WPU
 -   AutoTemp
+
+###  Orcon models (from firmware 3.3.0):
+-   Orcon Compact-10
+-   Orcon MVS-15
+-   Orcon HRC
+
+Non-CVE add-on with CC1101 RF module in RF standalone mode, powered via USB. The add-on acts as an Orcon 15RF remote and can emulate an Orcon CO2 sensor.
 
 ###  Models confirmed not to work:
 -   HRU 3 (1)

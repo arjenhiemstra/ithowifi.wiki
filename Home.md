@@ -19,7 +19,7 @@ The add-on works fine without CC1101 but if you want to link existing remotes an
 For HRU ECO 250 and HRU ECO 300 devices the CC1101 module is needed to control the speed of the fan. This is due to the limited support for the I2C protocol on these devices.
 
 ## Supported devices
-The following Itho devices are supported or have been tested by the community. Use this table to select the right add-on. 
+The following Itho and Orcon devices are supported or have been tested by the community. Use this table to select the right add-on. 
 
 | Device   |Type         |     Add-on      |  Comments |
 |----------|:------------|:---------------|:----------|
@@ -44,8 +44,13 @@ The following Itho devices are supported or have been tested by the community. U
 |WPU 5G |Heat pump| [non-CVE](https://www.nrgwatch.nl/products/itho-non-cve-wifi-module)|Works over I2C, no RF module needed. RF module optional: from firmware 3.3.0 it reads and sets Itho Spider RF thermostats|
 |AutoTemp |Floor heating distributor| [non-CVE](https://www.nrgwatch.nl/products/itho-non-cve-wifi-module)|Works over I2C, no RF module needed. RF module optional: from firmware 3.3.0 it reads and sets Itho Spider RF thermostats, also for Spiders bound to an AutoTemp zone|
 |WPU 6G |Heat pump| none |Not supported: the 6G uses a different service interface|
+|Orcon Compact-10|Fan|[non-CVE](https://www.nrgwatch.nl/products/itho-non-cve-wifi-module) with CC1101|RF standalone, USB powered. From firmware 3.3.0|
+|Orcon MVS-15|Fan|[non-CVE](https://www.nrgwatch.nl/products/itho-non-cve-wifi-module) with CC1101|RF standalone, USB powered. From firmware 3.3.0|
+|Orcon HRC|Heat Exchanger|[non-CVE](https://www.nrgwatch.nl/products/itho-non-cve-wifi-module) with CC1101|RF standalone, USB powered. From firmware 3.3.0|
 
 For HRU models, a CC1101 RF module can emulate an RFT CO2 remote, which controls the HRU stepless in 0.5% increments.
+
+**Orcon:** the Orcon units have no connection for the add-on and are controlled over RF only (RF standalone mode, from firmware 3.3.0). The add-on behaves like an Orcon 15RF remote (away, low, medium, high, auto, timers) and can emulate an Orcon CO2 sensor to set the ventilation demand steplessly.
 
 ## Devices without the 2x4 pin header
 The main print below is from a CVE ECO 2E article number 545-5020 version 110-0010-002 and doesn't have the 2x4 pins connector, so the CVE add-on does not fit.
