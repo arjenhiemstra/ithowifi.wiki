@@ -1,5 +1,9 @@
 # Integration with Domoticz
 
+There is a [Domoticz plugin](https://github.com/arjenhiemstra/ithowifi-domoticz-integration) that talks to the add-on over the REST API, no MQTT broker needed; that is the easiest route. It creates a selector for the fan mode and a dimmer for the speed, sensors for all status values, a selector per remote, and for a heat pump, AutoTemp or DemandFlow the mode, faults, rooms and zones as devices. Install: `git clone` the repository into the Domoticz plugins folder, restart Domoticz and add the hardware type "IthoWiFi (NRG.Watch add-on for Itho)" with the add-on's IP address. See the README of the plugin for the parameters.
+
+This page covers the alternative: integration via MQTT.
+
 ## Pre-requisite
 * For speed (dimmer) control the CVE unit must be in "medium" or "auto" mode; this only applies to CVE units and the HRU ECO 200
 * An MQTT broker (e.g. Mosquitto) the running and available for the add-on to connect to

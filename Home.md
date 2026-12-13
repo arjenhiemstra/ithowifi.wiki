@@ -87,6 +87,7 @@ Ready made integrations:
 - [Home Assistant integration](https://github.com/arjenhiemstra/ithowifi-ha-integration) (REST API, automatic discovery, Spider thermostats as climate entities)
 - [Home Assistant integration by jasperslits](https://github.com/jasperslits/haithowifi) (MQTT API, feature rich)
 - [Homey app](https://homey.app/en-nl/app/nl.monkeysoft.nrgwatch/Itho-Daalderop/) (REST API)
+- [Domoticz plugin](https://github.com/arjenhiemstra/ithowifi-domoticz-integration) (REST API, same device set as the Home Assistant integration)
 
 Documentation for other home automation solutions, mostly via MQTT: 
 
