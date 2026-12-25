@@ -45,7 +45,7 @@ The following Itho and Orcon devices are supported or have been tested by the co
 |AutoTemp |Floor heating distributor| [non-CVE](https://www.nrgwatch.nl/products/itho-non-cve-wifi-module)|Works over I2C, no RF module needed. RF module optional: from firmware 3.3.0 it reads and sets Itho Spider RF thermostats, also for Spiders bound to an AutoTemp zone|
 |WPU 6G |Heat pump| none |Not supported: the 6G uses a different service interface|
 |Orcon Compact-10|Fan|[non-CVE](https://www.nrgwatch.nl/products/itho-non-cve-wifi-module) with CC1101|RF standalone, USB powered. From firmware 3.3.0|
-|Orcon MVS-15|Fan|[non-CVE](https://www.nrgwatch.nl/products/itho-non-cve-wifi-module) with CC1101|RF standalone, USB powered. From firmware 3.3.0|
+|Orcon MVS-15xxx|Fan|[non-CVE](https://www.nrgwatch.nl/products/itho-non-cve-wifi-module) with CC1101|RF standalone, USB powered. From firmware 3.3.0. xxx names the fitted humidity or CO2 option|
 |Orcon HRC|Heat Exchanger|[non-CVE](https://www.nrgwatch.nl/products/itho-non-cve-wifi-module) with CC1101|RF standalone, USB powered. From firmware 3.3.0|
 
 For HRU models, a CC1101 RF module can emulate an RFT CO2 remote, which controls the HRU stepless in 0.5% increments.

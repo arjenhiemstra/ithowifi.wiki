@@ -23,7 +23,7 @@ Older CVE (before 2010?) Itho models do not have the needed interface (2x4 pinhe
 
 ###  Orcon models (from firmware 3.3.0):
 -   Orcon Compact-10
--   Orcon MVS-15
+-   Orcon MVS-15xxx (xxx names the fitted humidity or CO2 option)
 -   Orcon HRC
 
 Non-CVE add-on with CC1101 RF module in RF standalone mode, powered via USB. The add-on acts as an Orcon 15RF remote and can emulate an Orcon CO2 sensor.
